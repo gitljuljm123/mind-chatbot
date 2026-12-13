@@ -10,6 +10,8 @@ FRONTEND_DIR = ROOT_DIR / "frontend"
 TESTS_DIR = ROOT_DIR / "data" / "tests"
 load_dotenv(ROOT_DIR / ".env", encoding="utf-8-sig")
 
-APP_NAME = os.getenv("APP_NAME", "").strip() or "Mind Chatbot"
-GREETING = os.getenv("APP_GREETING", "").strip() or "오늘은 어떤 하루였나요?"
+APP_NAME = os.getenv("APP_NAME", "").strip() or "마음의 언어"
+GREETING = os.getenv("APP_GREETING", "").strip() or (
+    "안녕하세요. 오늘은 어떤 하루를 보내셨나요?\n편안하게 이야기해 주세요."
+)
 MESSAGE_LIMIT = 2000

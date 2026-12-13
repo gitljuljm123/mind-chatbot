@@ -1,0 +1,308 @@
+// 별도 패키지 없이 로컬 Chrome과 Node.js 22로 실행하는 화면 테스트.
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, dirname, join, resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { once } from "node:events";
+import assert from "node:assert/strict";
+
+const base = "http://127.0.0.1:" + Number(process.argv[2] || 8000);
+const profile = mkdtempSync(join(tmpdir(), "mind-check-"));
+const chrome = spawn(process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", [
+  "--headless", "--no-first-run", "--no-default-browser-check", "--disable-background-networking",
+  "--disable-extensions", "--disable-sync", "--remote-debugging-port=0", "--user-data-dir=" + profile,
+  "about:blank",
+], { windowsHide: true });
+const closed = once(chrome, "close");
+let client;
+let nextId = 0;
+const calls = new Map();
+const errors = [];
+
+async function connect() {
+  const port = await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(Error("Chrome 시작 시간 초과")), 15000);
+    chrome.stderr.on("data", data => {
+      const match = /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/.exec(data);
+      if (match) {
+        clearTimeout(timer);
+        resolve(match[1]);
+      }
+    });
+    chrome.once("error", reject);
+    chrome.once("exit", code => { clearTimeout(timer); reject(Error("Chrome 종료 " + code)); });
+  });
+  const tabs = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
+  client = new WebSocket(tabs.find(t => t.type === "page").webSocketDebuggerUrl);
+  client.onmessage = ({ data }) => {
+    const { id, method, result, error, params } = JSON.parse(data);
+    if (method === "Runtime.exceptionThrown") errors.push(params.exceptionDetails.text);
+    if (!calls.has(id)) return;
+    const { resolve, reject } = calls.get(id);
+    calls.delete(id);
+    if (error) reject(Error(error.message));
+    else resolve(result);
+  };
+  client.onclose = () => { for (const { reject } of calls.values()) reject(Error("Chrome 연결 종료")); };
+  await once(client, "open");
+  await call("Runtime.enable");
+}
+
+function call(method, params = {}) {
+  return new Promise((resolve, reject) => {
+    const id = ++nextId;
+    calls.set(id, { resolve, reject });
+    client.send(JSON.stringify({ id, method, params }));
+  });
+}
+
+async function run(expression) {
+  const value = await call("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+  if (value.exceptionDetails) throw Error(value.exceptionDetails.exception.description);
+  return value.result.value;
+}
+
+async function wait(expression) {
+  for (let i = 0; i < 100; i++) {
+    if (await run(expression)) return;
+    await delay(50);
+  }
+  throw Error("시간 초과 " + expression);
+}
+
+async function viewport(width, height) {
+  await call("Emulation.setDeviceMetricsOverride", { width, height, mobile: width < 850, deviceScaleFactor: 1 });
+  await delay(100);
+}
+
+async function click(selector) {
+  const { x, y } = await run(`(() => {
+    const node = by("${selector}");
+    if (!node || node.disabled) throw Error("클릭 불가 " + "${selector}");
+    node.scrollIntoView({block: "nearest"});
+    const rect = node.getBoundingClientRect();
+    return {x: rect.x + rect.width/2, y: rect.y + rect.height/2};
+  })()`);
+  for (const type of ["mousePressed", "mouseReleased"]) {
+    await call("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
+  }
+}
+
+async function enter(shift = false) {
+  for (const type of ["keyDown", "keyUp"]) {
+    await call("Input.dispatchKeyEvent", {
+      type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13,
+      modifiers: shift ? 8 : 0, text: type === "keyDown" ? "\r" : "",
+    });
+  }
+}
+
+async function type(text) {
+  await run("by('#message').focus(); by('#message').select()");
+  await call("Input.insertText", { text });
+}
+
+async function layout() {
+  assert.equal(await run(`["html","body","#scroll-area","#messages",".card","#test-list"].every(
+    s => [...document.querySelectorAll(s)].every(n => n.scrollWidth <= n.clientWidth + 1)
+  )`), true, "가로 넘침");
+}
+
+async function check() {
+  await viewport(1440, 900);
+  await call("Page.navigate", { url: base });
+  await wait("document.querySelectorAll('.catalog-item').length >= 5");
+  await run("window.by = s => document.querySelector(s); window.count = s => document.querySelectorAll(s).length; void 0");
+  await layout();
+  assert.equal(await run("count('#category option')"), 8);
+  await run("by('#category').value='감정'; by('#category').dispatchEvent(new Event('change'))");
+  assert.equal(await run("count('.catalog-item[data-test-id=today_cards]')"), 1);
+  assert.ok(await run("[...document.querySelectorAll('.catalog-item small')].every(n => n.textContent.startsWith('감정'))"));
+  await run("by('#category').value='연애'; by('#category').dispatchEvent(new Event('change'))");
+  assert.ok(await run("by('#test-list .hint') !== null || [...document.querySelectorAll('.catalog-item small')].every(n => n.textContent.startsWith('연애'))"));
+  await click("#new-chat");
+  await click("#starters button");
+  await wait("count('.assistant') === 2");
+  await type("첫 줄");
+  await enter(true);
+  await run("by('#message').dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', isComposing:true}))");
+  assert.equal(await run("by('#message').value"), "첫 줄\n");
+  await enter();
+  await wait("count('.assistant') === 3");
+  await run("window.savedFetch = window.fetch; window.fetch = () => Promise.reject(Error('offline'))");
+  await type("복원");
+  await click("#send");
+  await wait("by('#status').textContent.includes('전송하지')");
+  assert.equal(await run("by('#message').value"), "복원");
+  await run("window.fetch = window.savedFetch");
+  await click("#send");
+  await wait("count('.assistant') === 4");
+  await click("#new-chat");
+  console.log("PASS 목록, 일반 대화, 전송, Enter, Shift+Enter, 한글 조합, 오류 복구");
+
+  await click(".preview");
+  await click(".intro .actions button");
+  assert.equal(await run("count('.intro')"), 0);
+  await click(".catalog-item[data-test-id=free_hour]");
+  await click(".intro .primary");
+  await click(".catalog-item[data-test-id=rest_habits]");
+  assert.equal(await run("count('.question') + count('.intro')"), 1);
+  await type("산책 아니면 휴식");
+  await enter();
+  await wait("by('#status').textContent.includes('다시')");
+  assert.equal(await run("count('.user')"), 0);
+  await type("저는 산책을 선택할게요");
+  await enter();
+  await wait("count('.result') === 1");
+  assert.equal(await run("by('.result h2').textContent"), "산책으로 채우는 시간");
+  await layout();
+  await type("후속 대화");
+  await enter();
+  await wait("by('#messages').lastChild.textContent.includes('개발 모드')");
+  await click(".retry");
+  await click(".intro .primary");
+  await run("const first = by('.option'); first.click(); first.click()");
+  await wait("count('.result') === 2");
+  assert.equal(await run("by('#completed-count').textContent"), "1개");
+  await click(".related");
+  await click(".intro .primary");
+  await wait("[...document.querySelectorAll('.option img')].every(i=>i.naturalWidth>0)");
+  assert.equal(await run("count('.option img')"), 3);
+  await run("by('.option img').dispatchEvent(new Event('error'))");
+  assert.equal(await run("count('.option .fallback')"), 1);
+  await click(".option:nth-child(2)");
+  await wait("count('.result') === 3");
+  assert.equal(await run("by('#completed-count').textContent"), "2개");
+  console.log("PASS 단일 선택, 애매한 입력, 재검사, 중복 클릭, 관련 테스트, 그림과 대체 표시");
+
+  await click("#new-chat");
+  await click(".catalog-item[data-test-id=rest_habits]");
+  await click(".intro .primary");
+  await click(".option:nth-child(3)");
+  await wait("by('progress')?.value === 2");
+  await click(".back");
+  assert.equal(await run("by('.option:nth-child(3)').ariaPressed"), "true");
+  await type("1번");
+  await enter();
+  await wait("by('progress')?.value === 2");
+  await run("window.fetch = () => Promise.reject(Error('offline'))");
+  await click(".option");
+  await wait("by('#status').textContent.includes('전송하지')");
+  assert.equal(await run("by('progress').value"), 2);
+  await run("window.fetch = window.savedFetch");
+  await click(".pause");
+  await type("잠시 쉬어 볼까요");
+  await click("#send");
+  await wait("!by('#resume').disabled");
+  await click("#resume");
+  assert.equal(await run("by('progress').value"), 2);
+  await click(".option:nth-child(2)");
+  await wait("by('progress')?.value === 3");
+  await run("const last = by('.option:nth-child(4)'); last.click(); last.click()");
+  await wait("count('.result') === 1");
+  assert.match(await run("by('.result .eyebrow').textContent"), /합계 4점/);
+  assert.equal(await run("count('.summary p')"), 3);
+  await click("#new-chat");
+  assert.equal(await run("by('#completed-count').textContent"), "0개");
+  console.log("PASS 점수 수정, 일시 정지, 이어 하기, 중복 제출, 새 대화");
+
+  await viewport(390, 844);
+  await layout();
+  await click("#all-tests");
+  await click(".catalog-item[data-test-id=today_cards]");
+  await click(".intro .primary");
+  assert.equal(await run("by('.confirm').disabled"), true);
+  await click(".option");
+  await click(".option:nth-child(2)");
+  await click(".pause");
+  await click("#resume");
+  assert.equal(await run("count('.option[aria-pressed=true]')"), 2);
+  await click(".option:nth-child(3)");
+  assert.equal(await run("by('.option:nth-child(4)').disabled"), true);
+  await layout();
+  await click(".confirm");
+  await wait("count('.result h2') === 3");
+  await layout();
+  await click("#open-menu");
+  await click(".catalog-item[data-test-id=woodland_house]");
+  await click(".intro .primary");
+  await type("처음 답변");
+  await enter();
+  await wait("by('progress')?.value === 2");
+  await click(".stop");
+  await click(".restart");
+  await click(".intro .primary");
+  assert.equal(await run("by('progress').value"), 1);
+  await type("작은 집");
+  await enter();
+  await wait("by('progress')?.value === 2");
+  await click(".back");
+  assert.equal(await run("by('#message').value"), "작은 집");
+  await type("<b>창문</b>");
+  await click(".pause");
+  await click("#resume");
+  assert.equal(await run("by('#message').value"), "<b>창문</b>");
+  await click("#send");
+  await wait("by('progress')?.value === 2");
+  await type("불빛");
+  await enter();
+  await wait("by('progress')?.value === 3");
+  await type("문을 열어요");
+  await click(".back");
+  await click(".back");
+  assert.equal(await run("by('#message').value"), "<b>창문</b>");
+  await click("#send");
+  await wait("by('progress')?.value === 2");
+  assert.equal(await run("by('#message').value"), "불빛");
+  await click("#send");
+  await wait("by('progress')?.value === 3");
+  assert.equal(await run("by('#message').value"), "문을 열어요");
+  await click("#send");
+  await wait("count('.result') === 2");
+  assert.equal(await run("count('.summary b')"), 0);
+  assert.equal(await run("by('.result:last-of-type .summary p').textContent"), "<b>창문</b>");
+  await viewport(320, 640);
+  await layout();
+  console.log("PASS 모바일, 감정 카드 최소·최대, 중단과 재시작, 자유 응답 수정과 안전한 출력");
+
+  await click("#mobile-new");
+  await click("#open-menu");
+  await click(".catalog-item[data-test-id=free_hour]");
+  await click(".intro .primary");
+  await run(`window.fetch = () => new Promise(resolve => {
+    window.release = () => resolve({ok:true, json: () => ({display:'지연'})});
+  })`);
+  await click(".option");
+  await click("#mobile-new");
+  await run("release(); window.fetch = window.savedFetch");
+  await delay(100);
+  assert.equal(await run("by('#messages').childElementCount"), 0);
+  await click("#open-menu");
+  await click(".catalog-item[data-test-id=landscape]");
+  await click(".intro .primary");
+  await layout();
+  await call("Page.reload");
+  await wait("!window.by && document.querySelectorAll('.catalog-item').length >= 5");
+  assert.equal(await run("document.querySelector('#messages').childElementCount"), 0);
+  assert.equal(await run("document.querySelector('#message').value"), "");
+  assert.deepEqual(errors, []);
+  console.log("PASS 작은 화면, 이전 응답 차단, 새로고침");
+}
+
+try {
+  await connect();
+  await check();
+} finally {
+  if (client?.readyState === WebSocket.OPEN) {
+    client.send(JSON.stringify({ id: ++nextId, method: "Browser.close" }));
+    client.close();
+  }
+  await Promise.race([closed, delay(1500)]);
+  if (chrome.exitCode === null) chrome.kill();
+  await closed;
+  // 이 실행에서 만든 임시 브라우저 프로필만 정리한다.
+  assert.equal(dirname(resolve(profile)), resolve(tmpdir()));
+  assert.match(basename(profile), /^mind-check-[a-zA-Z0-9]{6}$/);
+  rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+}

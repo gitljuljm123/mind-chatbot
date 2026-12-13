@@ -91,3 +91,71 @@ class ApiTests(unittest.TestCase):
                      "/static/../backend/main.py", "/data/tests/free_hour.json"):
             with self.subTest(path=path):
                 self.assertEqual(self.request(path)[0], 404)
+
+    def test_list_tests_excludes_scoring_rules(self):
+        status, body = self.request("/api/tests")
+        self.assertEqual(status, 200)
+        data = json.loads(body)
+        self.assertEqual(len(data["categories"]), 7)
+        self.assertEqual({item["type"] for item in data["tests"]}, {
+            "score", "single_choice", "image_choice", "emotion_card", "free_text",
+        })
+        for item in data["tests"]:
+            self.assertNotIn("ranges", item)
+            self.assertNotIn("results", item)
+            for question in item["questions"]:
+                for option in question["choices"]:
+                    self.assertLessEqual(option.keys(), {"text", "image", "description"})
+
+    def test_answer_endpoint(self):
+        path = "/api/tests/rest_habits/answer"
+        previous = []
+        for question_id, text in (("break", "1번"), ("space", "네"), ("finish", "이틀")):
+            answer = {"question_id": question_id, "text": text}
+            status, body = self.request(path, {"previous": previous, "answer": answer})
+            self.assertEqual(status, 200)
+            data = json.loads(body)
+            if question_id != "finish":
+                self.assertIsNone(data["result"])
+            previous.append(data["answer"])
+        self.assertEqual(data["result"]["score"], 3)
+        self.assertEqual(data["result"]["sections"][0]["title"], "내게 맞는 쉼을 찾아가는 중")
+
+    def test_reject_extra_and_invalid_submissions(self):
+        choice = {"question_id": "activity", "numbers": [1]}
+        payloads = [
+            {}, {"answer": choice, "score": 50}, {"answer": choice, "result_id": "rest"},
+            {"answer": {**choice, "score": 100}}, {"answer": {**choice, "result_id": "walk"}},
+            {"answer": {**choice, "text": "산책"}}, {"answer": {"question_id": "activity"}},
+            {"previous": [choice], "answer": choice},
+            *({"answer": {**choice, "numbers": n}} for n in ([], [0], [True], ["1"], [1, 1], [4])),
+            *({"answer": {"question_id": "activity", "text": t}}
+              for t in ("  ", "가" * 2001, "산책 또는 휴식")),
+        ]
+        for payload in payloads:
+            with self.subTest(keys=payload.keys()):
+                status, _ = self.request("/api/tests/free_hour/answer", payload)
+                self.assertEqual(status, 422)
+        status, _ = self.request("/api/tests/unknown/answer", {"answer": choice})
+        self.assertEqual(status, 404)
+
+    def test_previous_answers_are_revalidated(self):
+        for previous in ({"question_id": "break", "numbers": [9]},
+                         {"question_id": "break", "numbers": [1], "score": 88}):
+            status, _ = self.request("/api/tests/rest_habits/answer", {
+                "previous": [previous], "answer": {"question_id": "space", "numbers": [1]},
+            })
+            self.assertEqual(status, 422)
+
+    def test_catalog_failure_keeps_chat_available(self):
+        from unittest.mock import patch
+
+        from backend.api import psychology_tests
+
+        psychology_tests._catalog.cache_clear()
+        with patch.object(psychology_tests, "load_tests", side_effect=ValueError("private_path")):
+            status, body = self.request("/api/tests")
+            self.assertEqual(status, 503)
+            self.assertNotIn(b"private_path", body)
+            self.assertEqual(self.request("/api/chat", {"message": "안녕하세요"})[0], 200)
+        self.assertEqual(self.request("/api/tests")[0], 200)

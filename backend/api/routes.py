@@ -1,10 +1,12 @@
 from fastapi import APIRouter
 
 from backend import config
+from backend.api.psychology_tests import router as tests_router
 from backend.schemas.chat import ChatRequest, ChatResponse
 from backend.services.chat import reply_to
 
 router = APIRouter()
+router.include_router(tests_router)
 
 
 @router.get("/health")
