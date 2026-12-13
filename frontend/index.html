@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마음 대화</title>
+  <link rel="icon" href="/static/assets/icons/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/chat.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <div class="brand">
+        <img src="/static/assets/icons/mark.svg" width="36" height="36" alt="">
+        <span id="app-name"></span>
+      </div>
+      <span class="mode">개발 모드</span>
+      <button id="new-chat" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        새 대화
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="scroll-area">
+      <section id="welcome" aria-labelledby="greeting">
+        <img class="sprout" src="/static/assets/images/sprout.svg" alt="" width="304" height="182">
+        <h1 id="greeting"></h1>
+        <p>지금 떠오르는 생각이나 감정을 편하게 들려주세요.</p>
+        <div id="starters" aria-label="대화 시작 문구">
+          <button type="button" disabled>
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1.5v2M12 20.5v2M22.5 12h-2M3.5 12h-2M4.5 4.5 6 6m12 12 1.5 1.5M4.5 19.5 6 18M18 6l1.5-1.5"/>
+            </svg>
+            기분이 좋아요
+          </button>
+          <button type="button" disabled>
+            <svg class="cloud" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.4 16a4.6 4.6 0 1 1 .3-9.2A6 6 0 0 1 18 8.3a3.9 3.9 0 1 1 .6 7.7Z"/>
+              <path d="m8 19-1 2m6-2-1 2m6-2-1 2"/>
+            </svg>
+            조금 지쳤어요
+          </button>
+          <button type="button" disabled>
+            <svg class="heart" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21S2 15 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 15 12 21 12 21Z"/>
+            </svg>
+            고민이 있어요
+          </button>
+        </div>
+      </section>
+      <section id="messages" role="log" aria-label="대화 내용" aria-live="polite" hidden></section>
+    </div>
+
+    <div class="composer">
+      <p id="status" role="status"></p>
+      <form id="chat-form">
+        <textarea id="message" rows="1" placeholder="메시지를 입력하세요" aria-label="메시지" aria-describedby="send-help" autocomplete="off" required disabled></textarea>
+        <span class="sr-only" id="send-help">Enter로 전송하고 Shift와 Enter로 줄을 바꿉니다.</span>
+        <button id="send" type="submit" title="전송 (Enter)" aria-label="전송" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </button>
+      </form>
+      <p class="notice">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="11" rx="3"/>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>
+        </svg>
+        대화는 저장되지 않으며, 개발 모드에서는 임시 답변만 제공해요.
+      </p>
+    </div>
+  </main>
+</body>
+</html>

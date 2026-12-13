@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "free_hour",
+  "type": "situation",
+  "title": "나에게 한 시간이 생긴다면",
+  "question": "예정보다 한 시간 일찍 일이 끝났어요. 지금 가장 끌리는 일은 무엇인가요?",
+  "choices": [
+    {
+      "text": "이어폰을 끼고 동네를 천천히 걸어요.",
+      "result_id": "walk"
+    },
+    {
+      "text": "친구에게 연락해서 함께 차를 마셔요.",
+      "result_id": "talk"
+    },
+    {
+      "text": "집에서 좋아하는 음악을 틀고 쉬어요.",
+      "result_id": "rest"
+    }
+  ],
+  "results": {
+    "walk": {
+      "title": "산책으로 채우는 시간",
+      "description": "걷다가 우연히 발견한 풍경 중 기억에 남는 것이 있나요?"
+    },
+    "talk": {
+      "title": "이야기를 나누는 시간",
+      "description": "지금 그 친구와 가장 먼저 나누고 싶은 이야기는 무엇인가요?"
+    },
+    "rest": {
+      "title": "혼자 쉬어 가는 시간",
+      "description": "오늘의 기분에 어울리는 노래 한 곡을 떠올려 보세요."
+    }
+  }
+}
