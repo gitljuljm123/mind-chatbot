@@ -5,3 +5,15 @@ __pycache__/
 .env.*
 !.env.example
 .vscode/
+
+# Training datasets
+data/training/raw/
+data/training/processed/
+
+# Trained models
+models/*.pkl
+models/*.joblib
+models/*.onnx
+
+# Model cache
+.cache/
