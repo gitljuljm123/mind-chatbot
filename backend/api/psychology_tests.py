@@ -4,7 +4,8 @@ from typing import get_args
 from fastapi import APIRouter, HTTPException, Response
 
 from backend.schemas.psychology_test import Category
-from backend.schemas.test_answer import Step, Submission
+from backend.schemas.test_answer import AnalyzedStep, Step, Submission
+from backend.services.language_analysis import analyze_message
 from backend.services.test_catalog import load_tests
 from backend.services.test_progress import submit_answer
 
@@ -38,12 +39,16 @@ def list_tests() -> dict:
 
 
 @router.post("/{test_id}/answer")
-def answer_test(test_id: str, submission: Submission, response: Response) -> Step:
+def answer_test(test_id: str, submission: Submission, response: Response,
+                analyze: bool = False) -> AnalyzedStep | Step:
     response.headers["Cache-Control"] = "no-store"
     test = _catalog().get(test_id)
     if test is None:
         raise HTTPException(404, "해당 테스트를 찾지 못했어요.")
     try:
-        return submit_answer(test, submission)
+        step = submit_answer(test, submission)
     except ValueError as error:
         raise HTTPException(422, str(error)) from error
+    if analyze and test.type == "free_text":
+        return AnalyzedStep(**step.model_dump(), analysis=analyze_message(step.answer.text))
+    return step

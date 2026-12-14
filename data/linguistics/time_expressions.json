@@ -1,0 +1,4 @@
+[
+  {"type": "time", "forms": ["요즘", "최근", "오늘", "어제"], "pos": ["NNG", "MAG"]},
+  {"type": "frequency", "forms": ["매일", "항상", "자주", "가끔", "계속"], "pos": ["NNG", "MAG"]}
+]

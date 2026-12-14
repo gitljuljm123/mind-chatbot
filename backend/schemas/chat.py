@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from backend.config import MESSAGE_LIMIT
+from backend.schemas.language import LanguageAnalysis
 
 
 class ChatRequest(BaseModel):
@@ -17,3 +18,7 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     reply: str
     mode: Literal["development"] = "development"
+
+
+class AnalyzedChatResponse(ChatResponse):
+    analysis: LanguageAnalysis | None

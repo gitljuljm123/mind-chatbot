@@ -1,0 +1,10 @@
+[
+  {"type": "negation", "pattern": ["고/EC", "싶/VX", "지/EC", "않/VX"], "normalized": "고 싶지 않다", "target": "previous"},
+  {"type": "negation", "pattern": ["지/EC", "않/VX"], "normalized": "지 않다", "target": "previous"},
+  {"type": "negation", "pattern": ["지/EC", "못하/VX"], "normalized": "지 못하다", "target": "previous"},
+  {"type": "negation", "pattern": ["지/EC", "못/MAG", "하/VV"], "normalized": "지 못하다", "target": "previous"},
+  {"type": "negation", "forms": ["안", "못"], "pos": ["MAG"], "target": "next"},
+  {"type": "negation", "forms": ["아니"], "pos": ["VCN"]},
+  {"type": "negation", "forms": ["없"], "pos": ["VA"]},
+  {"type": "negation", "forms": ["않", "못하"], "pos": ["VX", "VV", "VA"]}
+]

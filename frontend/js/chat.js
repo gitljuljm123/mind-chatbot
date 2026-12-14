@@ -1,4 +1,5 @@
 import { button, catalogItem, element, introCard, questionCard, resultCard } from "./cards.js";
+import { attachAnalysis, existingAnalysis, forgetAnalysis, resetAnalysis } from "./analysis.js";
 import { TestSession } from "./test-session.js";
 
 const $ = selector => document.querySelector(selector);
@@ -56,10 +57,11 @@ function updateComposer(status = "") {
 
 function showMenu(open) {
   const drawer = open && mobile.matches;
-  sidebar.inert = mobile.matches && !drawer;
+  const analysisOverlay = !$("#analysis-shade").hidden;
+  sidebar.inert = analysisOverlay || (mobile.matches && !drawer);
   sidebar.classList.toggle("open", drawer);
   $("#shade").hidden = !drawer;
-  $("main").inert = drawer;
+  $("main").inert = drawer || analysisOverlay;
   $("#open-menu").setAttribute("aria-expanded", String(drawer));
   if (drawer) $("#close-menu").focus();
 }
@@ -142,7 +144,10 @@ function startQuestion() {
 function previousQuestion() {
   if (pending || !session.index) return;
   session.previous(input.value);
-  for (const row of answerRows.pop()) row.remove();
+  for (const row of answerRows.pop()) {
+    forgetAnalysis(row);
+    row.remove();
+  }
   startQuestion();
 }
 
@@ -184,6 +189,7 @@ function endTest(restart) {
 }
 
 function resetChat() {
+  resetAnalysis();
   showMenu(false);
   pending?.abort();
   pending = null;
@@ -230,13 +236,16 @@ function sendAnswer(value, typed) {
   if (pending || session?.phase !== "active") return;
   const test = session.test;
   const body = session.submission(value);
-  post("/api/tests/" + test.id + "/answer", body, step => {
+  const freeText = test.type === "free_text";
+  const saved = freeText ? existingAnalysis(value.text) : null;
+  const query = freeText && !saved ? "?analyze=true" : "";
+  post("/api/tests/" + test.id + "/answer" + query, body, step => {
     currentCard.remove();
     currentCard = null;
-    answerRows.push([
-      addMessage("assistant", session.question.text),
-      addMessage("user", step.display),
-    ]);
+    const prompt = addMessage("assistant", session.question.text);
+    const row = addMessage("user", step.display);
+    answerRows.push([prompt, row]);
+    attachAnalysis(row, saved ?? step.analysis);
     session.accept(step);
     input.value = "";
     if (step.result) {
@@ -263,7 +272,9 @@ function sendMessage(text) {
   beginConversation();
   const row = addMessage("user", text);
   input.value = "";
-  post("/api/chat", { message: text }, data => {
+  const saved = existingAnalysis(text);
+  post(saved ? "/api/chat" : "/api/chat?analyze=true", { message: text }, data => {
+    attachAnalysis(row, saved ?? data.analysis);
     addMessage("assistant", data.reply);
     if (!mobile.matches) input.focus();
   }, () => {

@@ -64,7 +64,7 @@ async function run(expression) {
 }
 
 async function wait(expression) {
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 300; i++) {
     if (await run(expression)) return;
     await delay(50);
   }
@@ -104,9 +104,105 @@ async function type(text) {
 }
 
 async function layout() {
-  assert.equal(await run(`["html","body","#scroll-area","#messages",".card","#test-list"].every(
+  assert.equal(await run(`["html","body","#scroll-area","#messages",".card","#test-list","#analysis-panel","#analysis-details",".token-table",".bar"].every(
     s => [...document.querySelectorAll(s)].every(n => n.scrollWidth <= n.clientWidth + 1)
   )`), true, "가로 넘침");
+}
+
+async function checkAnalysis() {
+  assert.ok(await run("by('#analysis-panel').hidden"));
+  await click("#toggle-analysis");
+  assert.ok(await run("!by('#analysis-empty').hidden"));
+  await click("#toggle-analysis");
+  assert.ok(await run("by('#analysis-panel').hidden"));
+  await run(`window.callsToAnalysis = 0;
+    const originalFetch = window.fetch;
+    window.fetch = (url, options) => {
+      if (url.includes('analyze')) window.callsToAnalysis++;
+      return originalFetch(url, options);
+    };`);
+  await type("요즘 취업 준비가 너무 힘들어요.");
+  await enter();
+  await wait("count('.inspect') === 1");
+  await click("#toggle-analysis");
+  await wait("count('#analysis-tokens tr') === 8");
+  assert.match(await run("by('#analysis-tokens').textContent"), /VA형용사/);
+  assert.match(await run("by('#analysis-keywords').textContent"), /힘들다/);
+  assert.equal(await run("by('#analysis-source mark.time').textContent"), "요즘");
+  await type("기쁘지만 조금 불안해요.");
+  await click("#send");
+  await wait("count('.inspect') === 2");
+  assert.equal(await run("by('#analysis-source mark.mitigator').textContent"), "조금");
+  assert.equal(await run("by('#analysis-source mark.contrast').textContent"), "지만");
+  await click(".inspect");
+  assert.equal(await run("by('#analysis-source').textContent"), "요즘 취업 준비가 너무 힘들어요.");
+  await viewport(1024, 768);
+  assert.ok(await run("!by('main').inert"));
+  await layout();
+  await viewport(1440, 900);
+  await run("by('#analysis-history').selectedIndex = 0; by('#analysis-history').dispatchEvent(new Event('change'))");
+  assert.equal(await run("by('#analysis-source').textContent"), "기쁘지만 조금 불안해요.");
+  await type("요즘 취업 준비가 너무 힘들어요.");
+  await enter();
+  await wait("count('.inspect') === 3");
+  assert.equal(await run("callsToAnalysis"), 2);
+  await type("1번");
+  await enter();
+  await wait("!by('#message').readOnly");
+  assert.equal(await run("count('.inspect')"), 3);
+  await click(".catalog-item[data-test-id=landscape]");
+  await click(".intro .primary");
+  await click(".option");
+  await wait("count('.result') === 1");
+  assert.equal(await run("by('#analysis-source').textContent"), "요즘 취업 준비가 너무 힘들어요.");
+  await click(".catalog-item[data-test-id=free_hour]");
+  await click(".intro .primary");
+  await type("산책하고 싶지 않아요");
+  await enter();
+  await wait("by('#status').textContent.includes('다시')");
+  await type("산책보다는 집에서 쉬고 싶어요");
+  await enter();
+  await wait("count('.result') === 2");
+  assert.equal(await run("by('.result:last-of-type h2').textContent"), "혼자 쉬어 가는 시간");
+  assert.equal(await run("by('#analysis-source').textContent"), "요즘 취업 준비가 너무 힘들어요.");
+  await click(".catalog-item[data-test-id=woodland_house]");
+  await click(".intro .primary");
+  await type("전혀 슬프지 않아요.");
+  await enter();
+  await wait("by('progress')?.value === 2");
+  assert.equal(await run("by('#analysis-source .negation').textContent"), "지 않아요");
+  await click(".back");
+  assert.equal(await run("count('.inspect')"), 3);
+  assert.equal(await run("by('#analysis-source').textContent"), "요즘 취업 준비가 너무 힘들어요.");
+  await type("<b>작은 집</b>이 보여요.");
+  await enter();
+  await wait("by('progress')?.value === 2");
+  assert.equal(await run("count('#analysis-source b')"), 0);
+  await click(".stop");
+  await type("오늘 정말 행복해요. ".repeat(100));
+  await enter();
+  await wait("count('#analysis-tokens tr') > 500");
+  await layout();
+  await viewport(390, 844);
+  await layout();
+  assert.ok(await run("by('main').inert && !by('#analysis-shade').hidden"));
+  assert.match(await run("by('#analysis-expressions').textContent"), /100회/);
+  await click(".expression summary");
+  assert.equal(await run("count('.expression[open] .positions p')"), 100);
+  await click("#close-analysis");
+  assert.ok(await run("by('#analysis-panel').hidden && !by('main').inert"));
+  await viewport(320, 640);
+  await click("#toggle-analysis");
+  await layout();
+  await click("#close-analysis");
+  await click("#mobile-new");
+  assert.equal(await run("count('#analysis-history option') + count('#analysis-tokens tr')"), 0);
+  await viewport(1440, 900);
+  await click("#toggle-analysis");
+  await click("#new-chat");
+  assert.ok(await run("by('#analysis-panel').hidden"));
+  await run("window.fetch = originalFetch");
+  console.log("PASS 언어 분석 패널, 선택 변경, 자유 응답, 분석 재사용, 번호·선택 구분, 긴 문장, 초기화");
 }
 
 async function check() {
@@ -115,6 +211,7 @@ async function check() {
   await wait("document.querySelectorAll('.catalog-item').length >= 5");
   await run("window.by = s => document.querySelector(s); window.count = s => document.querySelectorAll(s).length; void 0");
   await layout();
+  await checkAnalysis();
   assert.equal(await run("count('#category option')"), 8);
   await run("by('#category').value='감정'; by('#category').dispatchEvent(new Event('change'))");
   assert.equal(await run("count('.catalog-item[data-test-id=today_cards]')"), 1);
@@ -181,6 +278,7 @@ async function check() {
   await click(".intro .primary");
   await click(".option:nth-child(3)");
   await wait("by('progress')?.value === 2");
+  assert.equal(await run("count('.inspect')"), 0);
   await click(".back");
   assert.equal(await run("by('.option:nth-child(3)').ariaPressed"), "true");
   await type("1번");
@@ -282,10 +380,16 @@ async function check() {
   await click(".catalog-item[data-test-id=landscape]");
   await click(".intro .primary");
   await layout();
+  await click(".pause");
+  await type("오늘 날씨가 좋아요.");
+  await enter();
+  await wait("count('.inspect') === 1");
   await call("Page.reload");
   await wait("!window.by && document.querySelectorAll('.catalog-item').length >= 5");
   assert.equal(await run("document.querySelector('#messages').childElementCount"), 0);
   assert.equal(await run("document.querySelector('#message').value"), "");
+  assert.equal(await run("document.querySelector('#analysis-history').length"), 0);
+  assert.ok(await run("document.querySelector('#analysis-panel').hidden"));
   assert.deepEqual(errors, []);
   console.log("PASS 작은 화면, 이전 응답 차단, 새로고침");
 }

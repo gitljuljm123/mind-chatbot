@@ -1,0 +1,4 @@
+[
+  {"type": "intensifier", "forms": ["너무", "정말", "진짜", "진짜로", "매우", "엄청", "굉장히", "상당히", "많이", "전혀"], "pos": ["MAG"], "target": "next"},
+  {"type": "mitigator", "forms": ["조금", "약간", "별로"], "pos": ["MAG"], "target": "next"}
+]

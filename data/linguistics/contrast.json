@@ -1,0 +1,7 @@
+[
+  {"type": "contrast", "forms": ["하지만", "그런데", "그래도"], "pos": ["MAJ", "MAG"]},
+  {"type": "contrast", "forms": ["반면"], "pos": ["NNG", "NNB", "MAJ"]},
+  {"type": "contrast", "forms": ["지만", "는데", "은데", "ᆫ데"], "pos": ["EC"]},
+  {"type": "contrast", "pattern": ["그러/VV", "어도/EC"], "normalized": "그래도"},
+  {"type": "contrast", "pattern": ["보다/JKB", "는/JX"], "normalized": "보다는"}
+]

@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 ROOT_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
 TESTS_DIR = ROOT_DIR / "data" / "tests"
+LINGUISTICS_DIR = ROOT_DIR / "data" / "linguistics"
 load_dotenv(ROOT_DIR / ".env", encoding="utf-8-sig")
 
 APP_NAME = os.getenv("APP_NAME", "").strip() or "마음의 언어"

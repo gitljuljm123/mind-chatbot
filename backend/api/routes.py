@@ -1,8 +1,11 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
+from fastapi.concurrency import run_in_threadpool
 
 from backend import config
 from backend.api.psychology_tests import router as tests_router
-from backend.schemas.chat import ChatRequest, ChatResponse
+from backend.schemas.chat import AnalyzedChatResponse, ChatRequest, ChatResponse
+from backend.schemas.language import AnalysisRequest, LanguageAnalysis
+from backend.services.language_analysis import analyze_message, analyze_text
 from backend.services.chat import reply_to
 
 router = APIRouter()
@@ -25,5 +28,17 @@ async def public_config() -> dict[str, str | int]:
 
 
 @router.post("/chat")
-async def chat(request: ChatRequest) -> ChatResponse:
-    return await reply_to(request.message)
+async def chat(request: ChatRequest, response: Response,
+               analyze: bool = False) -> AnalyzedChatResponse | ChatResponse:
+    response.headers["Cache-Control"] = "no-store"
+    reply = await reply_to(request.message)
+    if not analyze:
+        return reply
+    analysis = await run_in_threadpool(analyze_message, request.message)
+    return AnalyzedChatResponse(**reply.model_dump(), analysis=analysis)
+
+
+@router.post("/analyze")
+def analyze(request: AnalysisRequest, response: Response) -> LanguageAnalysis:
+    response.headers["Cache-Control"] = "no-store"
+    return analyze_text(request.text)

@@ -32,7 +32,7 @@ class ApiTests(unittest.TestCase):
             time.sleep(0.02)
 
     def request(self, path, payload=None):
-        conn = HTTPConnection("127.0.0.1", self.port, timeout=5)
+        conn = HTTPConnection("127.0.0.1", self.port, timeout=20)
         try:
             if payload is None:
                 conn.request("GET", path)
@@ -159,3 +159,50 @@ class ApiTests(unittest.TestCase):
             self.assertNotIn(b"private_path", body)
             self.assertEqual(self.request("/api/chat", {"message": "안녕하세요"})[0], 200)
         self.assertEqual(self.request("/api/tests")[0], 200)
+
+    def test_language_api(self):
+        text = "  요즘 취업 준비가 너무 힘들어요.  "
+        status, body = self.request("/api/analyze", {"text": text})
+        self.assertEqual(status, 200)
+        data = json.loads(body)
+        self.assertEqual(data["text"], text)
+        self.assertEqual(data["sentences"][0]["start"], 2)
+        self.assertEqual(data["morphology"][0]["form"], "요즘")
+        self.assertIn("힘들다", data["keywords"])
+        self.assertEqual(data["linguistic_expressions"][-1]["target"], "힘들다")
+        self.assertIsNone(data["modules"]["emotion_classification"])
+
+    def test_invalid_language_requests(self):
+        for payload in ({}, {"text": ""}, {"text": " \n  "}, {"text": 1}, {"text": None},
+                        {"text": "가" * 2001}, {"text": "문장", "extra": True}):
+            with self.subTest(keys=payload.keys()):
+                self.assertEqual(self.request("/api/analyze", payload)[0], 422)
+
+    def test_chat_opt_in_and_number_skip(self):
+        path = "/api/chat?analyze=true"
+        status, body = self.request(path, {"message": "오늘 정말 행복해요."})
+        self.assertEqual(status, 200)
+        data = json.loads(body)
+        self.assertEqual(data["mode"], "development")
+        self.assertIn("행복하다", data["analysis"]["keywords"])
+        self.assertIsNone(json.loads(self.request(path, {"message": "1번"})[1])["analysis"])
+
+    def test_opt_in_only_analyzes_current_free_text(self):
+        from unittest.mock import patch
+
+        from backend.nlp.morphology import analyzer
+
+        with patch.object(analyzer, "analyze", wraps=analyzer.analyze) as run:
+            path = "/api/tests/woodland_house/answer?analyze=true"
+            payload = {"previous": [{"question_id": "outside", "text": "작은 집이에요."}],
+                       "answer": {"question_id": "window", "text": "빛이 보여요."}}
+            status, body = self.request(path, payload)
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body)["analysis"]["text"], "빛이 보여요.")
+            for answer in ({"numbers": [1]}, {"text": "1번"}):
+                status, body = self.request("/api/tests/free_hour/answer?analyze=true", {
+                    "answer": {"question_id": "activity", **answer}
+                })
+                self.assertEqual(status, 200)
+                self.assertNotIn("analysis", json.loads(body))
+            run.assert_called_once_with("빛이 보여요.")

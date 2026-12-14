@@ -5,6 +5,7 @@ from typing import Annotated, Self
 from pydantic import Field, StringConstraints, model_validator
 
 from backend.config import MESSAGE_LIMIT
+from backend.schemas.language import LanguageAnalysis
 from backend.schemas.psychology_test import ContentModel, Identifier, Result
 
 
@@ -37,3 +38,7 @@ class Step(ContentModel):
     answer: Answer
     display: str
     result: Outcome | None
+
+
+class AnalyzedStep(Step):
+    analysis: LanguageAnalysis | None

@@ -2,7 +2,9 @@
 
 한국어 대화와 심리테스트를 통해 일상을 돌아보는 인공지능 언어학 기말 프로젝트입니다. 흰색과 녹색을 사용한 로컬 웹 앱으로, 일반 대화와 심리테스트를 비슷한 비중으로 구성했습니다. 재미와 자기 탐색을 위한 활동이며 의료 상담이나 진단을 제공하지 않습니다.
 
-**2차 개발 범위**는 채팅 안에서 진행하는 JSON 기반 테스트입니다. 일반 대화는 API 키 없이 고정된 두 문장으로 답하는 개발 모드입니다. 실제 AI 호출, 모델 다운로드, 감정·주제 분석, RAG 검색과 개인화 추천은 실행하지 않습니다.
+**3차 개발**에서 로컬 Kiwi로 한국어 문장을 분리하고 형태소와 품사를 분석합니다. 오른쪽 **언어 분석** 패널에서 원문, 품사와 기본형, 핵심 단어, 부정·강도·대조·시간 표현을 확인할 수 있습니다. 일반 채팅의 답변은 여전히 개발 모드의 고정 두 문장입니다. 감정·주제 분류, RAG 검색, 개인화 추천과 외부 AI 호출은 실행하지 않습니다.
+
+[3차 개발 인수인계와 시험 절차](docs/phase3-handoff.md) · [2차 심리테스트 기록](docs/phase2-handoff.md) · [테스트 JSON 작성법](docs/test-json.md)
 
 ## Windows에서 실행하기
 
@@ -14,7 +16,7 @@
 
 브라우저에서 [마음의 언어](http://127.0.0.1:8000/)를 여세요. 종료할 때는 터미널에서 Ctrl+C를 누르세요. 다른 포트를 쓰면 주소도 함께 바꿔 주세요.
 
-새로 복제한 환경에서 필요한 경우에만 가상환경과 패키지를 준비합니다. 직접 의존성은 FastAPI, Uvicorn, Pydantic, python-dotenv 네 가지입니다.
+새로 복제했거나 2차 버전에서 처음 넘어왔다면 서버 실행 전에 아래 명령으로 준비하세요. 기존 가상환경은 그대로 사용합니다. 직접 의존성은 FastAPI, Uvicorn, Pydantic, python-dotenv, kiwipiepy입니다. 최초 설치 시 Kiwi의 필수 모델 패키지와 하위 의존성도 설치됩니다. 이후 분석은 로컬에서 이루어지며 별도 학습 데이터와 API 키가 필요 없습니다.
 
 ```powershell
 if (-not (Test-Path -LiteralPath .venv)) { py -3.13 -m venv .venv }
@@ -32,6 +34,17 @@ if (-not (Test-Path -LiteralPath .venv)) { py -3.13 -m venv .venv }
 6. 결과 카드의 답변 요약, 해석과 관련 테스트를 확인합니다. 카드 아래 후속 질문부터 일반 대화로 돌아갑니다. 관련 테스트는 JSON에 작성한 연결입니다. 같은 테스트를 다시 완료해도 목록의 완료 개수에는 한 번만 포함됩니다.
 
 대화, 답변 초안, 결과 및 완료 표시는 현재 페이지 메모리에만 남습니다. **새 대화** 또는 새로고침으로 지워집니다. 서버는 콘텐츠만 캐시합니다. 회원가입, DB, 대화 파일, 브라우저 영구 저장소를 사용하지 않습니다.
+
+## 언어 분석 사용법
+
+1. 일반 대화에 `요즘 취업 준비가 너무 힘들어요.`를 보냅니다. 최초 요청에서 Kiwi를 준비하므로 몇 초 걸릴 수 있습니다.
+2. 오른쪽 위 **언어 분석**을 누릅니다. 처음에는 닫혀 있습니다. 넓은 화면에서는 패널을 열어 둔 채 채팅과 테스트를 진행할 수 있습니다. 1,024px 미만에서는 덮개형 패널이 열립니다. 닫기 버튼이나 Esc로 복귀합니다.
+3. **요즘**은 시간, **너무**는 강조 표현으로 표시됩니다. 표현을 펼치면 원문의 위치와 연결된 형태소가 보입니다. 화살표 뒤의 대상은 주변 용언으로 추정한 후보입니다. 긴 글에서 같은 표현과 대상은 횟수로 묶어 표시합니다.
+4. 아래 표에서 형태소와 원래 Kiwi 품사 코드, 한국어 이름, 기본형, 시작점과 길이를 확인합니다. `행복해요`의 원래 토큰은 `행복/NNG + 하/XSA + 어요/EF`로 보존하고 핵심 단어에는 `행복하다`로 묶습니다. 핵심 단어는 등장 순서대로 중복을 제거하며 TF-IDF 점수는 계산하지 않습니다.
+5. **숲속에서 발견한 집**의 문장 답변도 같은 방식으로 표시합니다. 버튼 선택, 선택형 테스트 답변, 번호만 적은 입력은 최근 문장을 덮어쓰지 않습니다. 이전 사용자 말풍선의 파형 버튼이나 패널의 메시지 목록에서 과거 결과를 조회할 수 있습니다.
+6. 같은 문장이 현재 화면에 남아 있으면 그 결과를 재사용합니다. 이전 문항으로 돌아가 삭제한 말풍선은 조회 목록에서도 제외됩니다. 새 대화와 새로고침으로 분석 기록도 초기화됩니다.
+
+선택 인식에서는 번호, 문구, 별칭을 먼저 검사합니다. 단일 선택에서 더 확인이 필요하면 Kiwi로 희망 표현과 동작 전체를 비교합니다. 예를 들어 `산책하고 싶어요`는 산책, `산책보다는 집에서 쉬고 싶어요`는 휴식으로 연결됩니다. `산책하고 싶지 않아요`처럼 부정이 있거나 대상을 특정하기 어려운 표현은 다시 확인합니다. 모든 문장의 의미와 부정 범위를 판정하지는 않습니다.
 
 ## 예제와 콘텐츠 추가
 
@@ -57,7 +70,7 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -D
 
 - `APP_NAME`은 서비스명, 탭, FastAPI 제목에 반영됩니다. `APP_GREETING`은 첫 인사와 첫 말풍선에 쓰입니다. 큰따옴표 안에서 `\n`으로 제목과 다음 줄을 나눕니다.
 - `OPENAI_API_KEY`는 비워 두세요. 실제 키를 프론트엔드, Git, 예시 파일에 넣지 마세요.
-- 색상은 `frontend/css/style.css`의 `:root`에 있습니다. 로고와 말풍선 아이콘은 `frontend/assets/icons/mark.svg`, 임시 캐릭터는 `frontend/assets/images/sprout.svg`입니다. 같은 경로의 파일을 교체하면 됩니다. 고양이 캐릭터와 오른쪽 언어 분석 패널은 추후 작업입니다. 패널은 `body` 그리드에서 `main` 뒤에 열을 추가해 연결할 수 있습니다.
+- 색상은 `frontend/css/style.css`의 `:root`에 있습니다. 로고와 말풍선 아이콘은 `frontend/assets/icons/mark.svg`, 임시 캐릭터는 `frontend/assets/images/sprout.svg`입니다. 같은 경로의 파일을 교체하면 됩니다. 고양이 캐릭터는 추후 교체합니다. 분석 패널의 표시와 메시지 선택은 `frontend/js/analysis.js`에서 담당합니다.
 
 ## HTTP API
 
@@ -69,8 +82,13 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -D
 | `GET /api/health` | `{"status":"ok"}` |
 | `GET /api/config` | 공개 설정 `name`, `greeting`, `message_limit` |
 | `POST /api/chat` | `{"message":"안녕하세요"}`를 받아 `reply`, `mode` 반환 |
+| `POST /api/analyze` | `{"text":"오늘 정말 행복해요."}`를 받아 언어 분석 결과 반환 |
+| `POST /api/chat?analyze=true` | 기존 응답에 `analysis` 추가 |
+| `POST /api/tests/{test_id}/answer?analyze=true` | 자유 응답형에서 현재 답변의 `analysis` 추가 |
 | `GET /api/tests` | `categories`, 소개와 문항을 담은 `tests` 반환. 배점과 결과 매핑은 제외 |
 | `POST /api/tests/{test_id}/answer` | 이전 답변과 현재 답변 검증, 선택 인식, 마지막 문항에서 결과 계산 |
+
+독립 분석 API는 원문 그대로 1~2,000자 문자열을 받으며 공백만 있는 값, 잘못된 타입과 추가 필드는 422로 거부합니다. 응답은 `text`, `sentences`, `morphology`, `keywords`, `linguistic_expressions`, `modules`로 구성됩니다. 미연결 모듈은 `null`입니다. 채팅과 테스트의 기존 응답 형식은 쿼리 옵션을 생략하면 유지됩니다. 채팅·자유 응답에서 단순 번호 전송 시 `analysis`는 `null`입니다. 선택형은 분석 필드를 추가하지 않습니다.
 
 일반 대화와 테스트 문장은 앞뒤 공백을 제외한 1~2,000자입니다. 일반 대화의 `mode`는 `development`입니다. 번호는 1부터 시작합니다. `numbers`와 `text` 중 하나만 보냅니다. 점수형 두 번째 문항의 요청 예시입니다.
 
@@ -94,7 +112,7 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -D
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Python 테스트는 임시 로컬 서버로 API와 정적 경로를 검증하고, 콘텐츠 오류, 선택 인식, 다섯 유형의 결과, 점수 경계와 사용자 간 분리를 확인합니다.
+Python 테스트는 임시 로컬 서버로 API와 정적 경로를 검증하고 콘텐츠 오류, 선택 인식, 다섯 유형의 결과, 점수 경계와 사용자 간 분리를 확인합니다. 실제 Kiwi 분석, 원문 위치, 품사, 규칙별 표현 탐지와 중복 분석 방지도 포함합니다.
 
 브라우저 검증은 선택 사항입니다. Windows에 Chrome과 Node.js 22가 있으면 서버가 실행되는 동안 별도 PowerShell에서 아래 명령을 실행합니다. 다른 포트를 사용한다면 숫자를 바꾸세요. Chrome 경로가 다르면 `CHROME_PATH` 환경변수로 실행 파일을 지정합니다.
 
@@ -112,9 +130,12 @@ node tests/browser.mjs 8000
 | `backend/schemas/psychology_test.py`, `test_answer.py` | 콘텐츠 및 답변 규격 |
 | `backend/services/test_catalog.py`, `test_progress.py`, `test_results.py` | 콘텐츠 로딩, 답변 순서와 검증, 결과 계산 |
 | `frontend/js/chat.js`, `test-session.js`, `cards.js` | 채팅과 요청 제어, 현재 진행 기록, 카드 렌더링 |
-| `backend/nlp/choice_matching.py` | 번호와 선택지 문구·별칭 인식. 형태소 기반 인식으로 확장할 위치 |
-| `backend/nlp/morphology.py`, `classification.py`, `embeddings.py` | 형태소, 감정·주제, 문장 임베딩을 위한 인터페이스 |
+| `backend/services/language_analysis.py`, `backend/schemas/language.py` | 통합 분석 순서, API 요청과 결과 규격 |
+| `backend/nlp/morphology.py`, `keywords.py`, `expressions.py` | 재사용하는 Kiwi 분석기, 규칙 기반 핵심 단어와 언어 표현 |
+| `data/linguistics/*.json` | 편집 가능한 불용어, 부정, 강조·완화, 대조, 시간·반복 규칙. 변경 후 서버 재시작 |
+| `backend/nlp/choice_matching.py` | 번호·선택지 문구·별칭 및 형태소 기반 선택 인식 |
+| `backend/nlp/classification.py`, `embeddings.py` | 감정·주제와 문장 임베딩을 위한 향후 인터페이스 |
 | `backend/rag/retrieval.py` | 허가된 자료 검색과 출처 처리 인터페이스 |
 | `backend/services/chat.py`, `backend/chatbot/` | 현재 개발 응답과 향후 생성 모델 연결. 프롬프트는 `prompts/`에 별도 관리 |
 
-개인화 기능을 도입할 때는 `calculate_result()`가 만든 기본 결과를 유지하고, `submit_answer()` 이후 서비스에서 현재 세션의 필요한 문맥과 함께 별도 설명을 생성할 수 있습니다. 지금은 일반 대화 이력을 테스트 API에 보내지 않습니다. 자유 응답은 입력한 문장을 그대로 모아 보여 주고 미리 작성한 후속 질문만 제공합니다. 순위형은 지원하지 않습니다.
+개인화 기능을 도입할 때는 `calculate_result()`가 만든 기본 결과를 유지하고, `submit_answer()` 이후 서비스에서 현재 세션의 필요한 문맥과 함께 별도 설명을 생성할 수 있습니다. 지금은 일반 대화 이력을 테스트 API에 보내지 않습니다. 자유 응답의 결과 카드는 입력 문장을 모아 보여 주고 미리 작성한 후속 질문을 제공합니다. 언어 분석은 별도 패널에서 볼 수 있습니다. 순위형은 지원하지 않습니다.

@@ -10,6 +10,9 @@
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wave" viewBox="0 0 24 24">
+      <path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/>
+    </symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
     <symbol id="single_choice" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>
@@ -60,6 +63,9 @@
       </button>
       <span class="app-name mobile"></span>
       <span class="mode">개발 모드</span>
+      <button id="toggle-analysis" aria-controls="analysis-panel" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#wave"/></svg>언어 분석
+      </button>
       <button class="icon mobile" id="mobile-new" aria-label="새 대화"><svg><use href="#plus"/></svg></button>
     </header>
     <div id="scroll-area">
@@ -120,5 +126,52 @@
       </p>
     </div>
   </main>
+
+  <div id="analysis-shade" hidden></div>
+  <aside id="analysis-panel" aria-labelledby="analysis-heading" hidden>
+    <header>
+      <svg aria-hidden="true"><use href="#wave"/></svg>
+      <h2 id="analysis-heading">언어 분석</h2>
+      <button class="icon" id="close-analysis" aria-label="언어 분석 닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div id="analysis-empty">
+      <svg aria-hidden="true"><use href="#wave"/></svg>
+      <h3>분석할 문장을 보내 주세요</h3>
+      <p>대화나 자유 응답에 적은 문장의<br>형태소와 표현을 여기에서 볼 수 있어요.</p>
+    </div>
+    <div id="analysis-content" hidden>
+      <label for="analysis-history">분석할 메시지</label>
+      <select id="analysis-history"></select>
+      <div id="analysis-details">
+        <section>
+          <h3>분석 대상 문장 <span id="sentence-count"></span></h3>
+          <p id="analysis-source"></p>
+        </section>
+        <section>
+          <h3>핵심 단어 <span id="keyword-count"></span></h3>
+          <div id="analysis-keywords" class="tags"></div>
+          <p class="analysis-note">품사와 불용어 규칙으로 고른 단어예요.</p>
+        </section>
+        <section>
+          <h3>언어 표현</h3>
+          <div id="analysis-expressions"></div>
+          <p class="analysis-note">표현 옆의 대상은 주변 형태소를 바탕으로 추정했어요.</p>
+        </section>
+        <section>
+          <h3>형태소와 품사 <span id="token-count"></span></h3>
+          <div class="token-table" tabindex="0" aria-label="형태소 목록">
+            <table>
+              <thead><tr><th>형태소</th><th>품사</th><th>기본형</th><th>위치</th></tr></thead>
+              <tbody id="analysis-tokens"></tbody>
+            </table>
+          </div>
+          <p class="analysis-note">위치는 0부터 센 시작점과 글자 수예요. 활용된 말의 형태소는 위치가 겹칠 수 있어요.</p>
+        </section>
+        <p class="analysis-note inactive">감정·주제 분류, 맞춤 추천과 자료 검색은 아직 연결되지 않았어요.</p>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>
