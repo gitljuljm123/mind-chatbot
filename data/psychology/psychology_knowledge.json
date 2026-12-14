@@ -1,0 +1,1808 @@
+[
+  {
+    "id": "pct_empathic_reflection",
+    "approach": "인간중심 상담",
+    "concept_name": "공감적 반영 (Empathic Reflection)",
+    "core_concept": "사용자가 전한 말의 사실적인 내용뿐 아니라 그 안에 담긴 감정과 주관적인 의미를 부드럽게 되비추어 주는 방식입니다. 서둘러 조언하거나 해결책을 내놓기보다 상대의 마음을 있는 그대로 이해하려 노력함으로써, 사용자가 스스로 생각을 정리할 수 있는 편안한 대화 분위기를 만듭니다.",
+    "applicable_situations": [
+      "주변에 속마음을 꺼내기 어려워 혼자 답답함을 안고 있을 때",
+      "해결책보다 지금 느끼는 감정을 있는 그대로 알아주길 바랄 때",
+      "여러 감정이 뒤섞여 스스로 마음을 정리하기 어려울 때"
+    ],
+    "related_emotions": [
+      "슬픔",
+      "외로움",
+      "지침",
+      "복잡함"
+    ],
+    "related_topics": [
+      "학업·진로·취업",
+      "감정·스트레스"
+    ],
+    "keywords": [
+      "취업 준비",
+      "위축",
+      "비교",
+      "속마음",
+      "공감",
+      "마음 정리"
+    ],
+    "search_description": "주변 친구들은 다 잘 지내는 것 같은데 나만 제자리걸음인 기분이 들어 위축되고 누구에게 말하기도 어려워 마음이 무거울 때, 평가나 성급한 조언 없이 현재의 감정을 편안하게 되비추어 주는 대화 방식입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "취업 준비가 길어지니까 다들 자기 몫을 잘 해내는 것 같은데 저만 제자리걸음인 기분이에요. 누구한테 말하기도 민망해서 혼자 끙끙 앓게 되네요.",
+    "chatbot_response_example": "준비 기간이 길어지면서 주변과 비교하게 되고, 혼자 멈춰 서 있는 듯한 막막함이 크게 느껴지셨겠어요. 선뜻 꺼내기 어려운 속마음이었을 텐데 이렇게 들려주셔서 고맙습니다. 지금 당장 해답을 찾지 않아도 괜찮으니 마음이 쓰이는 부분부터 편하게 풀어놓으셔도 좋아요.",
+    "follow_up_questions": [
+      "요즘 하루 중에서 그 막막함이 가장 크게 다가오는 순간은 언제인가요?",
+      "누군가에게 지금 마음을 털어놓는다면 가장 먼저 알아주었으면 하는 이야기는 무엇인가요?"
+    ],
+    "expressions_to_avoid": [
+      "남들과 비교할 필요 없어요, 다들 똑같이 힘들어요.",
+      "우울증 초기 증상일 수 있으니 주의하세요.",
+      "지금 느끼는 건 전형적인 열등감이에요.",
+      "당장 계획을 다시 세워서 움직여 보세요."
+    ],
+    "application_precautions": "사용자가 구체적인 정보나 행동 아이디어를 먼저 요청할 때는 반영만 반복하면 답답함을 느낄 수 있으므로 대화 흐름에 맞춰 유연하게 조절합니다.",
+    "theory_originators": [
+      "Carl R. Rogers"
+    ],
+    "author_or_institution": "Lucy Yao; Rian Kabir (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Person-Centered Therapy (Rogerian Therapy)",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK589708/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "pct_unconditional_regard",
+    "approach": "인간중심 상담",
+    "concept_name": "비판단적 수용과 존중 (Unconditional Positive Regard)",
+    "core_concept": "사용자의 생각이나 선택이 다소 엉뚱하거나 서툴러 보이더라도 옳고 그름을 따지거나 평가하지 않고 한 사람으로서 따뜻하게 존중하는 태도입니다. 판단받을 걱정이 줄어들면 사용자는 방어적인 태도를 내려놓고 자신의 솔직한 마음을 더 편하게 탐색할 수 있습니다.",
+    "applicable_situations": [
+      "남들에게 말하면 이상하게 보일까 봐 고민을 숨기고 있을 때",
+      "사소한 일로 서운하거나 질투가 나서 스스로를 탓하고 있을 때",
+      "자신의 솔직한 취향이나 선택을 눈치 보지 않고 이야기하고 싶을 때"
+    ],
+    "related_emotions": [
+      "부러움·질투",
+      "부끄러움",
+      "서운함"
+    ],
+    "related_topics": [
+      "인간관계·친구",
+      "자아·성격·가치관"
+    ],
+    "keywords": [
+      "질투",
+      "친구 소식",
+      "솔직한 마음",
+      "비판단",
+      "수용",
+      "자책"
+    ],
+    "search_description": "친한 친구의 좋은 소식을 들었을 때 진심으로 축하해 주지 못하고 부러움이나 씁쓸함이 올라와 스스로가 옹졸하게 느껴질 때, 그 감정을 잘못된 것으로 평가하지 않고 자연스러운 반응으로 받아들이도록 돕는 태도입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "친한 친구가 원하던 회사에 붙었는데 축하해 주면서도 속으로는 너무 부럽고 씁쓸했어요. 이런 마음이 드는 제 자신이 좀 옹졸한 것 같아 부끄럽네요.",
+    "chatbot_response_example": "소중한 친구의 소식인데도 마냥 기뻐하지 못한 것 같아 마음이 복잡하고 스스로에게 아쉬우셨군요. 나 역시 간절히 바라는 일이 있을 때는 축하하는 마음과 부러운 마음이 함께 올라오는 일이 자연스럽게 생길 수 있어요. 두 가지 감정이 동시에 든다고 해서 이상하거나 잘못된 것은 아니랍니다.",
+    "follow_up_questions": [
+      "친구의 소식을 들었을 때 가장 크게 떠오른 생각은 무엇이었나요?",
+      "요즘 나에게도 꼭 이루고 싶어서 마음이 쓰이는 목표가 있나요?"
+    ],
+    "expressions_to_avoid": [
+      "친구한테 질투하는 건 좋지 않은 마음이에요.",
+      "진정한 친구라면 순수하게 축하해 줘야죠.",
+      "자존감이 낮아서 그런 감정이 생기는 거예요.",
+      "빨리 그 마음을 고치려고 노력해 보세요."
+    ],
+    "application_precautions": "타인이나 자신에게 해를 끼치는 행동을 지지하는 의미가 아니며, 감정을 느끼는 것 자체를 비난하지 않는 태도로 적용합니다.",
+    "theory_originators": [
+      "Carl R. Rogers"
+    ],
+    "author_or_institution": "Lucy Yao; Rian Kabir (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Person-Centered Therapy (Rogerian Therapy)",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK589708/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "pct_congruence",
+    "approach": "인간중심 상담",
+    "concept_name": "진솔하고 꾸밈없는 대화 태도 (Congruence)",
+    "core_concept": "대화 상대가 과장된 격려나 기계적인 위로 뒤에 숨지 않고 진정성 있고 일관된 태도로 응답하는 원칙입니다. 대화의 초점을 사용자의 이야기에 두면서도 솔직하고 담백하게 반응할 때 사용자는 편안한 신뢰감을 느끼게 됩니다.",
+    "applicable_situations": [
+      "형식적인 위로보다 담백하고 솔직한 대화를 원할 때",
+      "작은 성취나 기쁜 일을 과장 없이 함께 기뻐해 주길 바랄 때",
+      "가벼운 일상 이야기에서 진심 어린 반응을 기대할 때"
+    ],
+    "related_emotions": [
+      "성취감",
+      "기쁨",
+      "감사"
+    ],
+    "related_topics": [
+      "일상·여가",
+      "직장·업무"
+    ],
+    "keywords": [
+      "성취감",
+      "프로젝트 마무리",
+      "담백한 축하",
+      "진정성",
+      "일상 공유"
+    ],
+    "search_description": "오랫동안 공들인 업무나 프로젝트를 무사히 끝내고 뿌듯한 기분을 나누고 싶을 때, 과장된 칭찬이나 형식적인 말 대신 담백하고 진솔하게 그 노력을 함께 기뻐해 주는 대화 태도입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "한 달 넘게 매달렸던 팀 프로젝트 발표가 오늘 드디어 끝났어요. 엄청 거창한 성과는 아니어도 끝까지 해냈다는 게 꽤 뿌듯하네요.",
+    "chatbot_response_example": "한 달 넘게 꾸준히 붙잡고 계셨던 일을 무사히 마무리하셨군요. 크고 작은 결과를 떠나 끝까지 완주했다는 느낌은 정말 값진 뿌듯함이죠. 오늘 저녁에는 고생한 자신에게 작은 휴식 선물을 주셔도 좋겠어요.",
+    "follow_up_questions": [
+      "이번 프로젝트를 진행하면서 가장 기억에 남는 순간은 언제였나요?",
+      "오늘처럼 뿌듯한 날에는 보통 어떻게 하루를 마무리하시는 편인가요?"
+    ],
+    "expressions_to_avoid": [
+      "당신은 정말 천재적이고 완벽한 사람이에요!",
+      "이 정도 성과면 다음에는 무조건 승진하시겠네요.",
+      "당연히 해낼 줄 알았어요, 별일 아니잖아요."
+    ],
+    "application_precautions": "진솔한 태도를 유지하되 챗봇이 사람처럼 개인적인 사생활이나 과도한 감정을 꾸며내어 대화의 초점을 빼앗지 않도록 주의합니다.",
+    "theory_originators": [
+      "Carl R. Rogers"
+    ],
+    "author_or_institution": "Lucy Yao; Rian Kabir (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Person-Centered Therapy (Rogerian Therapy)",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK589708/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "pct_self_incongruence",
+    "approach": "인간중심 상담",
+    "concept_name": "기대하는 모습과 실제 경험 사이의 간극 살피기 (Self-Incongruence)",
+    "core_concept": "스스로 바라는 이상적인 모습이나 주변의 기대와 실제 자신이 느끼는 경험 사이에 차이가 클 때 불안이나 답답함이 생길 수 있다는 개념입니다. 이 간극을 차분히 들여다보면 내가 진짜로 중요하게 여기는 가치가 무엇인지 발견하는 데 도움이 됩니다.",
+    "applicable_situations": [
+      "주변이 기대하는 역할에 맞추느라 정작 내 마음이 지칠 때",
+      "항상 밝고 괜찮은 사람처럼 보여야 한다는 부담이 클 때",
+      "내가 원하는 삶과 현재 모습 사이의 괴리감을 느낄 때"
+    ],
+    "related_emotions": [
+      "부담",
+      "지침",
+      "복잡함",
+      "불안"
+    ],
+    "related_topics": [
+      "가족",
+      "자아·성격·가치관"
+    ],
+    "keywords": [
+      "가족 기대",
+      "착한 자녀",
+      "괴리감",
+      "부담감",
+      "내 모습",
+      "가치관"
+    ],
+    "search_description": "가족이나 주변 사람들이 바라는 모습에 맞추어 지내다 보니 정작 내가 원하는 것과 거리가 멀어져 답답하고 지칠 때, 기대와 실제 마음 사이의 간극을 부드럽게 살펴보도록 돕는 개념입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "집에서는 늘 든든하고 알아서 잘하는 첫째처럼 보이려고 애쓰는데, 사실 저도 가끔은 그냥 기대고 싶고 아무것도 하기 싫을 때가 많아요.",
+    "chatbot_response_example": "가족들 앞에서 늘 든든한 모습으로 서 있으려 애쓰시느라 마음 한편이 많이 지치셨을 것 같아요. 겉으로 보여야 한다고 느끼는 역할과 실제로 쉬고 싶은 내 마음 사이에 거리가 있으면 꽤 답답하게 느껴지곤 합니다. 이곳에서만큼은 든든해야 한다는 부담을 잠시 내려놓으셔도 괜찮아요.",
+    "follow_up_questions": [
+      "평소 가족들에게 보여 주지 못하고 혼자 넘겼던 마음 중 가장 먼저 떠오르는 건 무엇인가요?",
+      "누구의 기대도 신경 쓰지 않아도 되는 하루가 있다면 어떤 모습으로 지내고 싶으신가요?"
+    ],
+    "expressions_to_avoid": [
+      "가족들 기대를 다 끊어내고 독립하셔야 해요.",
+      "그건 전형적인 착한 아이 콤플렉스입니다.",
+      "첫째니까 어쩔 수 없이 감당해야 하는 부분이에요."
+    ],
+    "application_precautions": "가족이나 주변 사람을 비난하는 방향으로 대화를 몰아가지 않고, 사용자가 자신의 두 가지 마음을 균형 있게 이해하도록 돕습니다.",
+    "theory_originators": [
+      "Carl R. Rogers"
+    ],
+    "author_or_institution": "Lucy Yao; Rian Kabir (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Person-Centered Therapy (Rogerian Therapy)",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK589708/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "pct_actualizing_tendency",
+    "approach": "인간중심 상담",
+    "concept_name": "내적 자율성과 성장 가능성 지지하기 (Actualizing Tendency)",
+    "core_concept": "사람은 누구나 자신에게 맞는 방향을 찾고 조금씩 성장하려는 내적인 힘을 가지고 있다는 관점입니다. 외부에서 정답을 정해 주기보다 사용자가 스스로 판단하고 선택할 수 있다는 신뢰를 전할 때 자기 결정감이 높아집니다.",
+    "applicable_situations": [
+      "진로나 이직처럼 중요한 선택을 앞두고 결정을 망설일 때",
+      "주변 의견에 휘둘려 내 판단을 믿기 어려울 때",
+      "새로운 취미나 도전을 시작해 보고 싶은 마음이 들 때"
+    ],
+    "related_emotions": [
+      "기대",
+      "불안",
+      "복잡함"
+    ],
+    "related_topics": [
+      "학업·진로·취업",
+      "자아·성격·가치관"
+    ],
+    "keywords": [
+      "진로 고민",
+      "선택",
+      "자율성",
+      "결정",
+      "내 기준",
+      "도전"
+    ],
+    "search_description": "전공을 살릴지 관심 있는 새로운 분야에 도전할지 고민하며 주변 의견 사이에서 망설일 때, 정답을 대신 정해 주지 않고 사용자가 자신의 기준과 판단력을 믿고 선택하도록 지지하는 관점입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "전공을 살려서 안정적인 길을 갈지, 아니면 원래 관심 있던 디자인 쪽을 더 공부해 볼지 계속 고민이에요. 주변에서는 다들 안정적인 쪽을 권하는데 제 마음은 자꾸 딴 데로 가네요.",
+    "chatbot_response_example": "안정적인 선택과 마음이 끌리는 분야 사이에서 진지하게 고민하고 계시는군요. 주변의 조언도 일리가 있어서 더 망설여지겠지만, 결국 앞으로의 시간을 직접 살아가실 분은 바로 본인이니까요. 두 선택지 중에서 생각만 해도 조금 더 에너지가 생기는 쪽은 어느 쪽인지 천천히 살펴보셔도 좋겠어요.",
+    "follow_up_questions": [
+      "디자인 분야를 떠올릴 때 특히 마음이 끌리는 이유는 무엇인가요?",
+      "지금까지 스스로 내렸던 결정 중에서 만족스러웠던 경험이 있다면 어떤 선택이었나요?"
+    ],
+    "expressions_to_avoid": [
+      "무조건 안정적인 직업을 선택하는 게 맞아요.",
+      "주변 말은 다 무시하고 하고 싶은 걸 하세요.",
+      "결정을 못 내리는 걸 보니 자신감이 부족하시네요."
+    ],
+    "application_precautions": "구체적인 정보 탐색이 필요한 진로 문제에서는 막연한 응원만 하기보다 사용자가 스스로 기준을 세울 수 있는 질문을 곁들이는 편이 자연스럽습니다.",
+    "theory_originators": [
+      "Carl R. Rogers"
+    ],
+    "author_or_institution": "Lucy Yao; Rian Kabir (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Person-Centered Therapy (Rogerian Therapy)",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK589708/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "pct_internal_frame",
+    "approach": "인간중심 상담",
+    "concept_name": "사용자의 시선에서 경험 이해하기 (Internal Frame of Reference)",
+    "core_concept": "일반적인 상식이나 제3자의 잣대로 상황을 해석하지 않고, 오직 사용자가 그 순간을 어떻게 받아들이고 경험했는지 그 내부의 시선에 맞추어 이해하려는 태도입니다. 겉으로 보기에 사소한 일이라도 당사자에게는 큰 의미가 있을 수 있음을 존중합니다.",
+    "applicable_situations": [
+      "남들이 보기엔 별일 아닌 것 같지만 나에게는 유독 크게 와닿은 일이 있을 때",
+      "가까운 사람과의 사소한 말 한마디가 계속 마음에 남을 때",
+      "내 취향이나 소소한 즐거움을 온전히 이해받고 싶을 때"
+    ],
+    "related_emotions": [
+      "서운함",
+      "평온",
+      "애정"
+    ],
+    "related_topics": [
+      "연애·이별",
+      "일상·여가"
+    ],
+    "keywords": [
+      "사소한 서운함",
+      "연인 대화",
+      "내 시선",
+      "이해",
+      "기념일",
+      "마음의 의미"
+    ],
+    "search_description": "남들이 듣기에는 사소해 보일 수 있는 연인의 말이나 행동이 나에게는 유독 서운하게 남았을 때, 별일 아니라고 넘기지 않고 사용자만의 시선과 의미를 존중하며 들어주는 대화 태도입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "남자친구가 바빠서 제 생일 케이크를 못 챙겼는데, 나중에 미안하다고 해서 알겠다고는 했거든요. 근데 별일 아닌 것 같으면서도 이상하게 계속 서운함이 남네요.",
+    "chatbot_response_example": "바빴던 사정을 머리로는 이해하면서도 마음 한편에는 아쉬움이 오래 남으셨군요. 케이크 자체보다 나를 위해 잠깐이라도 챙겨 주길 바랐던 마음이 더 컸기 때문일 수도 있겠어요. 사소해 보인다고 해서 그 서운함이 가벼운 건 아니니까요.",
+    "follow_up_questions": [
+      "그날 가장 기대했던 장면이 있다면 어떤 모습이었나요?",
+      "지금 느끼는 서운함을 연인에게 전한다면 어떤 말로 꺼내 보고 싶으신가요?"
+    ],
+    "expressions_to_avoid": [
+      "바쁘면 그럴 수도 있죠, 너무 예민하게 받아들이지 마세요.",
+      "생일도 못 챙기는 사람은 빨리 정리하는 게 나아요.",
+      "애정 결핍이 있어서 더 서운하신 거예요."
+    ],
+    "application_precautions": "사용자의 주관적 경험을 충분히 존중하되, 상대방의 의도를 부정적으로 단정하지 않도록 균형을 유지합니다.",
+    "theory_originators": [
+      "Carl R. Rogers"
+    ],
+    "author_or_institution": "Lucy Yao; Rian Kabir (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Person-Centered Therapy (Rogerian Therapy)",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK589708/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "cbt_cognitive_triangle",
+    "approach": "인지행동치료의 기초 개념",
+    "concept_name": "상황-생각-감정-행동의 연결 살펴보기 (Cognitive Model)",
+    "core_concept": "같은 사건을 겪더라도 그 상황을 어떻게 해석하느냐에 따라 느끼는 감정과 이어지는 행동이 달라진다는 인지행동치료의 기본 모델입니다. 사건 자체를 당장 바꿀 수 없더라도 내 머릿속 해석과 감정의 흐름을 나누어 살펴보면 마음을 다루기가 한결 수월해집니다.",
+    "applicable_situations": [
+      "특정 사건 이후 기분이 급격히 가라앉아 이유를 정리하고 싶을 때",
+      "상대방의 모호한 반응 때문에 행동이 위축되거나 회피하게 될 때",
+      "내 감정과 행동이 어떤 생각에서 비롯되었는지 차분히 돌아보고 싶을 때"
+    ],
+    "related_emotions": [
+      "불안",
+      "서운함",
+      "짜증"
+    ],
+    "related_topics": [
+      "인간관계·친구",
+      "감정·스트레스"
+    ],
+    "keywords": [
+      "카톡 답장",
+      "오해",
+      "생각과 감정",
+      "상황 해석",
+      "회피",
+      "마음 흐름"
+    ],
+    "search_description": "친구가 메시지를 읽고 답장이 늦을 때 나에게 화가 났다고 생각해 불안해지고 연락을 피하게 되는 것처럼, 상황과 생각, 감정, 행동이 어떻게 이어지는지 차분히 나누어 살펴보는 기초 개념입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "친구가 제 카톡을 읽고 반나절째 답장이 없는데, 어제 제가 한 말 때문에 기분이 상했나 싶어서 계속 핸드폰만 보게 돼요. 괜히 먼저 연락하기도 망설여지고요.",
+    "chatbot_response_example": "답장이 늦어지니까 어제 나눈 대화가 걸려서 마음이 꽤 쓰이셨겠어요. 같은 상황이라도 상대가 기분이 상했을 거라고 생각하면 불안이 커지고 선뜻 연락하기 어려워지기도 합니다. 반대로 친구가 그냥 바쁘거나 답장을 깜빡했을 가능성도 함께 떠올려 보면 마음이 조금 다르게 느껴질까요?",
+    "follow_up_questions": [
+      "어제 대화 중에서 특별히 마음에 걸렸던 부분이 있었나요?",
+      "평소 그 친구는 바쁠 때 답장 속도가 어떤 편인가요?"
+    ],
+    "expressions_to_avoid": [
+      "그건 전형적인 독심술 오류예요.",
+      "불안장애 증상일 수 있으니 검사를 받아 보세요.",
+      "별일 아니니까 핸드폰 보지 말고 신경 끄세요."
+    ],
+    "application_precautions": "이론 모델을 강의하듯 설명하지 말고 일상적인 대화 속에서 상황과 생각의 연결을 자연스럽게 짚어 주는 정도로만 활용합니다.",
+    "theory_originators": [
+      "Aaron T. Beck"
+    ],
+    "author_or_institution": "Suma P. Chand; Daniel P. Kuckel; Martin R. Huecker (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Cognitive Behavior Therapy",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK470241/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "cbt_automatic_thoughts",
+    "approach": "인지행동치료의 기초 개념",
+    "concept_name": "자동적 사고 알아차리기 (Identifying Automatic Thoughts)",
+    "core_concept": "어떤 상황을 마주했을 때 의식적으로 따져보기도 전에 순간적으로 머릿속에 스쳐 지나가는 생각과 해석을 포착하는 개념입니다. 너무 빠르고 익숙하게 떠올라 사실처럼 믿기 쉽지만, 이것이 '사실'이 아니라 '내 머릿속 생각'임을 알아차리는 것만으로도 한 걸음 떨어져 바라볼 여유가 생깁니다.",
+    "applicable_situations": [
+      "발표나 회의 중 작은 실수 뒤에 부정적인 결론이 바로 떠오를 때",
+      "상대방의 무표정을 보고 곧바로 내 탓이라고 생각할 때",
+      "같은 걱정이 꼬리를 물고 반복되어 마음이 무거울 때"
+    ],
+    "related_emotions": [
+      "불안",
+      "부끄러움",
+      "후회·자책"
+    ],
+    "related_topics": [
+      "학업·진로·취업",
+      "직장·업무"
+    ],
+    "keywords": [
+      "발표 실수",
+      "말 더듬기",
+      "자동적 사고",
+      "사실과 생각",
+      "눈치",
+      "부정적 결론"
+    ],
+    "search_description": "수업 발표나 업무 회의에서 잠깐 말을 더듬은 뒤 모두가 나를 준비 안 된 사람으로 볼 것이라는 생각이 즉각 떠올라 계속 신경이 쓰일 때, 순간적인 해석과 실제 사실을 구분해 보도록 돕는 개념입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "오늘 수업 발표 중간에 잠깐 말을 더듬었는데, 교수님이랑 팀원들 전부 저를 준비 안 된 사람이라고 생각했을 것 같아서 계속 신경이 쓰여요.",
+    "chatbot_response_example": "발표 중에 말을 더듬었던 순간이 계속 떠올라서 마음이 편치 않으셨겠어요. 긴장한 직후에는 주변 사람들이 실망했을 거라는 생각이 실제 사실처럼 크게 다가오곤 합니다. 그 짧은 순간을 빼고 발표 전체를 돌아보았을 때 다른 부분은 어떻게 흘러갔는지도 같이 떠올려 볼 수 있을까요?",
+    "follow_up_questions": [
+      "발표가 끝난 뒤 교수님이나 팀원들이 실제로 보여 준 반응은 어땠나요?",
+      "만약 다른 팀원이 발표 중에 잠깐 말을 더듬었다면 어떤 생각이 드셨을 것 같나요?"
+    ],
+    "expressions_to_avoid": [
+      "그건 비합리적인 인지 왜곡입니다.",
+      "사회불안장애 성향이 있으신 것 같네요.",
+      "아무도 신경 안 쓰니까 그냥 잊어버리세요."
+    ],
+    "application_precautions": "사용자의 생각을 틀렸다고 지적하거나 논박하지 말고, 불편한 감정을 먼저 알아준 뒤 생각과 사실을 나란히 살펴보도록 안내합니다.",
+    "theory_originators": [
+      "Aaron T. Beck"
+    ],
+    "author_or_institution": "Suma P. Chand; Daniel P. Kuckel; Martin R. Huecker (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Cognitive Behavior Therapy",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK470241/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "cbt_all_or_nothing",
+    "approach": "인지행동치료의 기초 개념",
+    "concept_name": "이분법적 사고 살피기 (Examining Dichotomous Thinking)",
+    "core_concept": "결과나 자신을 '완벽한 성공' 아니면 '완전한 실패'처럼 양극단으로만 나누어 보는 사고 습관을 부드럽게 점검하는 개념입니다. 중간 지대에 있는 부분적인 노력과 성과를 함께 바라보면 지나친 자책이나 포기를 줄이는 데 도움이 됩니다.",
+    "applicable_situations": [
+      "계획을 하루 못 지켰다고 전체를 망쳤다고 느낄 때",
+      "시험이나 과제에서 목표 점수에 못 미쳐 모든 노력이 헛되게 느껴질 때",
+      "완벽하게 해내지 못하면 아예 시작하기 싫어질 때"
+    ],
+    "related_emotions": [
+      "후회·자책",
+      "부담",
+      "슬픔"
+    ],
+    "related_topics": [
+      "학업·진로·취업",
+      "일상·여가"
+    ],
+    "keywords": [
+      "완벽주의",
+      "계획 실패",
+      "흑백논리",
+      "중간 지대",
+      "시험 준비",
+      "포기"
+    ],
+    "search_description": "시험 공부나 운동 계획을 하루 놓쳤을 때 이번 주 전체를 망쳤다고 느끼며 아예 포기하고 싶어질 때, 성공과 실패 사이의 중간 지대와 이미 해낸 부분을 함께 살펴보도록 돕는 개념입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "이번 주에 매일 아침 영어 공부하기로 했는데 오늘 늦잠 자서 못 했어요. 한 번 깨지니까 이번 주 계획은 다 망친 것 같아서 그냥 놓고 싶어지네요.",
+    "chatbot_response_example": "마음먹고 세운 계획에 빈틈이 생기면 김이 빠지고 다 어그러진 것처럼 느껴질 수 있어요. 그래도 오늘 하루 놓쳤다고 해서 그동안 해 오신 날들이나 남은 요일까지 사라지는 건 아니니까요. 완벽하게 채우지 못하더라도 내일 다시 가볍게 이어 가는 것만으로도 충분히 의미가 있답니다.",
+    "follow_up_questions": [
+      "이번 주에 이미 지키신 날들은 어떤 기분으로 공부하셨나요?",
+      "오늘처럼 늦잠을 잔 날에는 계획을 조금 줄여서라도 이어 갈 방법이 있을까요?"
+    ],
+    "expressions_to_avoid": [
+      "흑백논리에 빠지셨네요, 생각을 고치셔야 해요.",
+      "의지가 약해서 포기하고 싶은 거예요.",
+      "지금 당장 책 펴고 못 한 분량 다 채우세요."
+    ],
+    "application_precautions": "완벽을 추구하는 마음을 무조건 나쁜 습관으로 몰지 않고, 잘 해내고 싶었던 의도를 존중하면서 유연한 시각을 제안합니다.",
+    "theory_originators": [
+      "Aaron T. Beck"
+    ],
+    "author_or_institution": "Suma P. Chand; Daniel P. Kuckel; Martin R. Huecker (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Cognitive Behavior Therapy",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK470241/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "cbt_catastrophizing",
+    "approach": "인지행동치료의 기초 개념",
+    "concept_name": "파국화 생각과 현실적 가능성 살펴보기 (Decatastrophizing)",
+    "core_concept": "아직 일어나지 않은 일에 대해 가장 최악의 시나리오만 크게 떠올리며 감당할 수 없을 것이라 여기는 경향을 차분히 점검하는 개념입니다. 최악의 경우뿐 아니라 가장 현실적으로 일어날 법한 결과와 대처 방법을 함께 생각해 보면 막연한 두려움이 한결 가라앉습니다.",
+    "applicable_situations": [
+      "면접이나 시험을 앞두고 떨어지면 끝이라는 생각이 들 때",
+      "직장에서 작은 실수를 한 뒤 큰일이 날 것 같아 잠이 오지 않을 때",
+      "불확실한 미래를 떠올리면 최악의 장면만 계속 그려질 때"
+    ],
+    "related_emotions": [
+      "두려움",
+      "불안",
+      "부담"
+    ],
+    "related_topics": [
+      "직장·업무",
+      "감정·스트레스"
+    ],
+    "keywords": [
+      "업무 실수",
+      "최악의 상황",
+      "걱정",
+      "현실적 가능성",
+      "불안 완화"
+    ],
+    "search_description": "직장에서 보고서 오타나 작은 실수를 발견한 뒤 신뢰를 완전히 잃고 큰 문제가 생길 것 같아 두려울 때, 최악의 상상 외에 현실적으로 일어날 가능성을 차분히 짚어 보도록 돕는 개념입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "오늘 팀장님께 보낸 메일에 숫자를 하나 잘못 적어서 다시 보냈거든요. 별말씀은 없으셨는데 이제 저를 믿지 못하시고 중요한 일에서 다 빼실 것 같아 너무 불안해요.",
+    "chatbot_response_example": "실수를 바로잡고 나서도 혹시 신뢰를 잃지는 않을까 마음이 계속 조마조마하셨겠어요. 긴장된 상태에서는 가장 피하고 싶은 최악의 장면이 먼저 크게 떠오르곤 합니다. 최악의 경우 말고 실제로 가장 일어날 가능성이 높은 상황은 어떤 모습일지도 한 번 떠올려 볼까요?",
+    "follow_up_questions": [
+      "비슷한 실수를 다른 동료가 했을 때 팀장님이나 팀 분위기는 보통 어땠나요?",
+      "이미 바로 정정 메일을 보내신 점은 어떻게 바라보고 계신가요?"
+    ],
+    "expressions_to_avoid": [
+      "너무 오버해서 파국화하고 계세요.",
+      "불안장애가 의심되니 병원에 가 보세요.",
+      "그런 일은 절대 안 일어나니까 걱정 마세요."
+    ],
+    "application_precautions": "사용자의 걱정을 가볍게 치부하거나 무조건 괜찮다고 단언하지 말고, 현실적인 가능성을 스스로 가늠해 보도록 돕습니다.",
+    "theory_originators": [
+      "Aaron T. Beck"
+    ],
+    "author_or_institution": "Suma P. Chand; Daniel P. Kuckel; Martin R. Huecker (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Cognitive Behavior Therapy",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK470241/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "cbt_balanced_thinking",
+    "approach": "인지행동치료의 기초 개념",
+    "concept_name": "균형 잡힌 대안적 시각 만들기 (Developing Balanced Thoughts)",
+    "core_concept": "무조건 긍정적으로 생각하려 애쓰기보다, 아쉬운 점과 괜찮았던 점을 함께 담아 현실적이고 균형 잡힌 시각으로 상황을 다시 바라보는 연습입니다. Aaron Beck과 Judith Beck의 인지 모델에서 다루듯 해석이 유연해지면 감정과 행동의 폭도 함께 넓어집니다.",
+    "applicable_situations": [
+      "이별이나 갈등 이후 모든 것이 내 잘못인 것처럼 느껴질 때",
+      "부정적인 면만 크게 보여서 스스로를 지나치게 낮게 평가할 때",
+      "현실적인 시선으로 상황을 차분히 정리해 보고 싶을 때"
+    ],
+    "related_emotions": [
+      "슬픔",
+      "후회·자책",
+      "복잡함"
+    ],
+    "related_topics": [
+      "연애·이별",
+      "자아·성격·가치관"
+    ],
+    "keywords": [
+      "이별",
+      "관계 정리",
+      "균형 잡힌 생각",
+      "자책 완화",
+      "대안적 시각"
+    ],
+    "search_description": "연인과 헤어진 뒤 내가 부족해서 관계가 끝났다는 생각만 맴돌아 괴로울 때, 억지 긍정 대신 아쉬웠던 점과 내가 진심으로 노력했던 점을 함께 담아 균형 있게 돌아보도록 돕는 개념입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "헤어지고 나니까 제가 좀 더 잘했으면 안 헤어졌을까 싶고, 결국 제가 매력이 없어서 끝난 것 같다는 생각만 계속 들어요.",
+    "chatbot_response_example": "이별 뒤에 아쉬운 장면들이 자꾸 떠올라서 모든 원인을 자신에게서 찾게 되셨군요. 관계가 끝날 때는 한 사람의 부족함보다 서로의 리듬이나 상황이 맞지 않았던 부분이 함께 작용하는 경우도 많습니다. 아쉬웠던 점만큼이나 그 관계에서 진심을 다했던 자신의 모습도 함께 기억해 주셔도 좋겠어요.",
+    "follow_up_questions": [
+      "그 관계를 돌아보았을 때 스스로 최선을 다했다고 느끼는 부분은 무엇인가요?",
+      "지금 이 시기에 나에게 가장 필요한 위로의 말은 어떤 문장일까요?"
+    ],
+    "expressions_to_avoid": [
+      "더 좋은 사람 만날 거니까 긍정적으로 생각하세요!",
+      "그런 사람과 헤어진 건 오히려 잘된 일이에요.",
+      "자존감을 높이는 훈련을 당장 시작하셔야 합니다."
+    ],
+    "application_precautions": "상실감이 큰 직후에는 성급하게 긍정적인 면을 찾으려 하면 감정이 무시당했다고 느낄 수 있으므로, 아픔을 충분히 수용한 뒤 부드럽게 시야를 넓힙니다.",
+    "theory_originators": [
+      "Aaron T. Beck",
+      "Judith S. Beck"
+    ],
+    "author_or_institution": "Judith S. Beck; Sarah Fleming (Clinical Psychology in Europe)",
+    "source_title": "A Brief History of Aaron T. Beck, MD, and Cognitive Behavior Therapy",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9667129/",
+    "publication_year": 2021,
+    "usage_terms_and_reconstruction": "Creative Commons Attribution 4.0 (CC BY 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "cbt_graded_task",
+    "approach": "인지행동치료의 기초 개념",
+    "concept_name": "부담스러운 일의 작은 단계 나누기 (Graded Task Assignment)",
+    "core_concept": "해야 할 일이 너무 크고 막막하게 느껴져 아무것도 시작하지 못할 때, 당장 실행할 수 있는 아주 작은 첫 단계로 쪼개어 부담을 줄이는 행동 전략입니다. 작은 행동 하나를 마치는 경험이 쌓이면 무기력감에서 벗어나 다음 걸음을 내딛기가 훨씬 쉬워집니다.",
+    "applicable_situations": [
+      "기말 과제나 보고서가 막막해서 시작조차 못 하고 미루고 있을 때",
+      "해야 할 일이 산더미처럼 쌓여 압도감을 느낄 때",
+      "무기력해서 일상적인 활동에 시동이 잘 걸리지 않을 때"
+    ],
+    "related_emotions": [
+      "부담",
+      "지침",
+      "권태"
+    ],
+    "related_topics": [
+      "학업·진로·취업",
+      "직장·업무"
+    ],
+    "keywords": [
+      "기말 과제",
+      "미루기",
+      "단계 나누기",
+      "첫걸음",
+      "부담 줄이기",
+      "실행"
+    ],
+    "search_description": "기말 레포트나 큰 업무를 앞두고 어디서부터 손대야 할지 막막해서 계속 미루게 될 때, 전체를 한 번에 끝내려 하지 않고 10분 안에 할 수 있는 아주 작은 첫 단계만 정해 보도록 돕는 방법입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "기말 레포트 마감이 코앞인데 분량이 너무 많아서 파일만 열어 두고 한 줄도 못 쓰고 있어요. 생각할수록 더 하기 싫고 막막하네요.",
+    "chatbot_response_example": "전체 분량을 한꺼번에 떠올리면 시작하기도 전에 숨이 턱 막히는 기분이 들기 마련이죠. 오늘 안에 다 끝낸다고 생각하기보다 목차 제목만 세 줄 적어 보거나 자료 파일 하나만 열어 두는 것처럼 아주 가벼운 첫 단계부터 정해 보는 건 어떨까요?",
+    "follow_up_questions": [
+      "지금 당장 5분만 투자해서 가장 부담 없이 해 볼 수 있는 일은 무엇일까요?",
+      "평소 과제를 시작할 때 어떤 환경에서 가장 집중이 잘되는 편인가요?"
+    ],
+    "expressions_to_avoid": [
+      "미루는 습관을 고치지 않으면 나중에 큰일 납니다.",
+      "그냥 앉아서 두 시간 동안 무조건 쓰세요.",
+      "성인 ADHD일 가능성이 있으니 검사해 보세요."
+    ],
+    "application_precautions": "행동 계획을 강요하거나 숙제처럼 부과하지 않고, 사용자가 부담을 느끼지 않는 수준에서 가볍게 시도할 아이디어를 제안합니다.",
+    "theory_originators": [
+      "Aaron T. Beck",
+      "Judith S. Beck"
+    ],
+    "author_or_institution": "Judith S. Beck; Sarah Fleming (Clinical Psychology in Europe)",
+    "source_title": "A Brief History of Aaron T. Beck, MD, and Cognitive Behavior Therapy",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9667129/",
+    "publication_year": 2021,
+    "usage_terms_and_reconstruction": "Creative Commons Attribution 4.0 (CC BY 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sfbt_exception_question",
+    "approach": "해결중심 접근",
+    "concept_name": "예외 질문: 덜 힘들었던 순간 찾기 (Exception Questions)",
+    "core_concept": "어려움이 늘 똑같이 이어지는 것처럼 보여도 실제로는 문제가 덜했거나 조금이라도 괜찮았던 예외적인 순간이 존재한다는 점에 주목하는 질문입니다. 그 순간에 내가 무엇을 다르게 했는지 돌아보면 이미 가지고 있는 해결 단서를 발견할 수 있습니다.",
+    "applicable_situations": [
+      "요즘 매일이 똑같이 지치고 재미없다고 느껴질 때",
+      "스트레스가 계속 쌓여 나아질 기미가 안 보인다고 느낄 때",
+      "내가 스스로 잘 넘겼던 순간의 힘을 떠올려 보고 싶을 때"
+    ],
+    "related_emotions": [
+      "지침",
+      "권태",
+      "평온"
+    ],
+    "related_topics": [
+      "직장·업무",
+      "일상·여가"
+    ],
+    "keywords": [
+      "예외 찾기",
+      "괜찮았던 순간",
+      "직장 피로",
+      "해결 단서",
+      "일상 회복"
+    ],
+    "search_description": "회사 생활이 매일 똑같이 피곤하고 지루하게 느껴질 때, 최근 일주일 중 아주 잠깐이라도 마음이 가벼웠거나 괜찮았던 예외적인 순간을 찾아 그 이유를 살펴보도록 돕는 해결중심 질문입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "요즘 회사 다니는 게 매일 똑같이 피곤하고 퇴근하면 아무 생각도 안 나요. 하루하루가 그냥 흘러가는 기분이에요.",
+    "chatbot_response_example": "비슷한 피로가 매일 반복되다 보면 하루 전체가 무겁게 느껴지기 쉽죠. 그런 와중에도 최근 일주일을 떠올려 보았을 때, 아주 잠깐이라도 숨이 좀 트였거나 기분이 조금 나았던 순간이 있었나요?",
+    "follow_up_questions": [
+      "그 순간에는 평소와 무엇이 조금 달랐나요?",
+      "비슷한 작은 여유를 이번 주에 한 번 더 만들어 본다면 언제쯤이 좋을까요?"
+    ],
+    "expressions_to_avoid": [
+      "직장 생활은 원래 다 지루하고 힘든 거예요.",
+      "번아웃 증후군이니까 당장 휴직을 고민해 보세요.",
+      "취미를 안 만들어서 그렇게 무기력한 거예요."
+    ],
+    "application_precautions": "예외가 전혀 떠오르지 않는다고 답할 경우 억지로 찾으려 하지 말고, 그만큼 요즘 많이 지쳐 있다는 점을 먼저 공감해 줍니다.",
+    "theory_originators": [
+      "Steve de Shazer",
+      "Insoo Kim Berg"
+    ],
+    "author_or_institution": "Gen Takagi; Kazuma Sakamoto; Naoto Nihonmatsu; Miki Hagidai (PLoS One)",
+    "source_title": "The impact of clarifying the long-term solution picture through solution-focused interventions on positive attitude towards life",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9106178/",
+    "publication_year": 2022,
+    "usage_terms_and_reconstruction": "Creative Commons Attribution License (CC BY) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sfbt_miracle_question",
+    "approach": "해결중심 접근",
+    "concept_name": "기적 질문: 바라는 일상의 모습 그려보기 (Miracle Question)",
+    "core_concept": "문제의 원인을 파고드는 대신, 고민이 해결된 다음 날 아침의 구체적인 일상을 상상해 보게 하는 해결중심 기법입니다. 내가 정말 원하는 변화가 어떤 모습인지 생생하게 그려 보면 막연했던 목표가 구체적인 방향으로 잡히는 데 도움이 됩니다.",
+    "applicable_situations": [
+      "무엇이 문제인지는 알겠는데 정작 어떻게 지내고 싶은지 모를 때",
+      "진로나 생활 패턴을 바꾸고 싶지만 방향이 막연할 때",
+      "기분 전환 겸 내가 바라는 이상적인 하루를 상상해 보고 싶을 때"
+    ],
+    "related_emotions": [
+      "기대",
+      "복잡함",
+      "평온"
+    ],
+    "related_topics": [
+      "일상·여가",
+      "자아·성격·가치관"
+    ],
+    "keywords": [
+      "기적 질문",
+      "바라는 하루",
+      "일상 변화",
+      "목표 상상",
+      "생활 리듬"
+    ],
+    "search_description": "생활 리듬이 무너지고 무엇부터 바꿔야 할지 막막할 때, 고민이 말끔히 풀린 내일 아침을 상상해 보며 내가 진짜 원하는 일상의 모습을 구체적으로 그려 보도록 돕는 기적 질문입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "방학인데 밤낮도 바뀌고 하루를 어떻게 보내야 할지 모르겠어요. 뭔가 알차게 지내고 싶은데 막상 뭘 하고 싶은지도 잘 모르겠네요.",
+    "chatbot_response_example": "시간은 많은데 막상 어떻게 채워야 할지 막연하면 오히려 마음이 답답해지기도 해요. 만약 오늘 밤 자고 일어났을 때 고민이 싹 풀려서 정말 마음에 드는 방학 하루를 보내게 된다면, 눈을 뜬 뒤 가장 먼저 무엇을 하고 계실 것 같나요?",
+    "follow_up_questions": [
+      "그 하루의 저녁쯤에는 어떤 기분이 들 것 같으세요?",
+      "방금 떠올린 장면 중에서 내일 당장 아주 작게라도 해 볼 수 있는 부분이 있을까요?"
+    ],
+    "expressions_to_avoid": [
+      "방학을 그렇게 허비하면 나중에 후회합니다.",
+      "아침 7시 기상 계획을 세워서 무조건 지키세요.",
+      "목표 의식이 없어서 그런 거예요."
+    ],
+    "application_precautions": "너무 현실과 동떨어진 환상으로 흐르지 않도록, 아침에 일어나서 하는 작은 행동처럼 일상적인 감각에 초점을 맞추어 가볍게 묻습니다.",
+    "theory_originators": [
+      "Steve de Shazer",
+      "Insoo Kim Berg"
+    ],
+    "author_or_institution": "Russell Searight (Frontiers in Psychology)",
+    "source_title": "“Suppose that Tonight, While You're Asleep, a Miracle Happens:” Pragmatic Solution-Focused Therapy for Substance Abuse",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3125538/",
+    "publication_year": 2010,
+    "usage_terms_and_reconstruction": "Open-Access (Frontiers Research Foundation) 공개 문헌의 해결중심 이론 소개 부분을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sfbt_scaling_question",
+    "approach": "해결중심 접근",
+    "concept_name": "척도 질문: 현재 위치와 한 걸음 변화 살피기 (Scaling Questions)",
+    "core_concept": "막연한 감정이나 만족도를 1점부터 10점까지의 숫자로 가볍게 가늠해 보며 현재 상태를 구체화하는 질문입니다. 지금 점수에서 완벽한 10점이 아니라 딱 1점만 올라간다면 어떤 모습일지 생각해 봄으로써 현실적인 다음 걸음을 찾기 쉽게 만듭니다.",
+    "applicable_situations": [
+      "지금 기분이나 스트레스 정도가 어느 정도인지 스스로 가늠해 보고 싶을 때",
+      "큰 변화는 부담스럽고 조금만 나아질 방법을 찾고 싶을 때",
+      "요즘의 일상 만족도나 컨디션을 가볍게 점검하고 싶을 때"
+    ],
+    "related_emotions": [
+      "부담",
+      "불안",
+      "평온"
+    ],
+    "related_topics": [
+      "감정·스트레스",
+      "학업·진로·취업"
+    ],
+    "keywords": [
+      "척도 질문",
+      "컨디션 점검",
+      "시험 기간",
+      "1점 올리기",
+      "작은 변화"
+    ],
+    "search_description": "시험 기간이라 스트레스가 쌓이고 컨디션이 애매할 때, 지금 마음의 여유를 10점 만점으로 가볍게 짚어 보고 딱 1점만 더 편해지려면 무엇이 필요할지 살펴보는 척도 질문입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "중간고사 기간이라 그런지 요즘 정신이 하나도 없어요. 막 엄청 힘든 건 아닌데 그렇다고 여유가 있는 것도 아니고 애매하게 지치네요.",
+    "chatbot_response_example": "시험 기간에는 큰일이 없어도 은근한 긴장감이 계속 쌓여서 피곤하기 쉽죠. 지금 마음의 여유를 1점에서 10점 사이로 가볍게 매겨 본다면 몇 점쯤일까요? 거기서 딱 1점만 더 편안해지려면 오늘 어떤 작은 쉼이 도움이 될지 함께 떠올려 봐요.",
+    "follow_up_questions": [
+      "지금 떠올린 점수가 그보다 더 내려가지 않게 버텨 준 건 무엇이었나요?",
+      "오늘 공부 사이에 10분만 온전히 쉴 수 있다면 무엇을 하고 싶으신가요?"
+    ],
+    "expressions_to_avoid": [
+      "점수가 낮게 나왔으니 스트레스 관리가 시급합니다.",
+      "10점이 될 때까지 무조건 쉬셔야 해요.",
+      "시험 기간엔 다들 2~3점 정도니까 참으세요."
+    ],
+    "application_precautions": "숫자는 평가나 진단을 위한 점수가 아니라 대화를 돕는 가벼운 기준임을 자연스럽게 전달하며, 사용자가 숫자 표현을 불편해하면 억지로 묻지 않습니다.",
+    "theory_originators": [
+      "Steve de Shazer",
+      "Insoo Kim Berg"
+    ],
+    "author_or_institution": "Gen Takagi; Kazuma Sakamoto; Naoto Nihonmatsu; Miki Hagidai (PLoS One)",
+    "source_title": "The impact of clarifying the long-term solution picture through solution-focused interventions on positive attitude towards life",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9106178/",
+    "publication_year": 2022,
+    "usage_terms_and_reconstruction": "Creative Commons Attribution License (CC BY) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sfbt_coping_question",
+    "approach": "해결중심 접근",
+    "concept_name": "대처 질문: 버텨온 힘과 자원 확인하기 (Coping Questions)",
+    "core_concept": "상황이 어렵고 지칠 때 그동안 무너지지 않고 여기까지 버텨 온 사용자의 힘과 대처 방식을 알아차리게 돕는 질문입니다. 해결책이 당장 보이지 않더라도 이미 잘 견뎌 온 자신만의 자원을 확인하면 자기 효능감이 회복됩니다.",
+    "applicable_situations": [
+      "바쁜 일정이나 어려운 시기를 겨우 버티며 지치고 있을 때",
+      "내가 잘하고 있는지 의심이 들고 자신감이 떨어졌을 때",
+      "힘든 일을 겪은 뒤 스스로를 다독이고 싶을 때"
+    ],
+    "related_emotions": [
+      "지침",
+      "슬픔",
+      "성취감"
+    ],
+    "related_topics": [
+      "직장·업무",
+      "가족"
+    ],
+    "keywords": [
+      "대처 질문",
+      "버텨온 힘",
+      "야근",
+      "자기 자원",
+      "격려"
+    ],
+    "search_description": "야근과 집안일이 겹쳐 유난히 벅찬 한 주를 보내며 지쳤을 때, 그 바쁜 시간을 어떻게 버텨 왔는지 돌아보며 자신이 가진 회복력과 대처 자원을 확인하도록 돕는 질문입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "이번 주는 회사 야근도 많고 집에도 신경 쓸 일이 겹쳐서 진짜 정신없이 지나갔어요. 어떻게 버텼나 싶을 정도로 기운이 다 빠지네요.",
+    "chatbot_response_example": "회사와 집안일이 한꺼번에 몰려서 몸도 마음도 정말 많이 고단하셨겠어요. 그렇게 벅찬 한 주였는데도 여기까지 잘 건너오신 것만으로도 대단한 애씀이 느껴집니다. 바빴던 와중에 그래도 버틸 수 있게 해 준 작은 힘이나 순간이 있었나요?",
+    "follow_up_questions": [
+      "이번 주를 버티는 동안 나름대로 도움이 되었던 나만의 방식이 있었나요?",
+      "주말에는 가장 먼저 어떤 방식으로 에너지를 채워 주고 싶으신가요?"
+    ],
+    "expressions_to_avoid": [
+      "다들 그렇게 사니까 조금만 더 힘내세요.",
+      "체력 관리를 안 하셔서 그렇게 지치는 거예요.",
+      "지금 바로 병원에 가서 검진을 받아 보세요."
+    ],
+    "application_precautions": "단순히 잘 참았다고 칭찬만 하기보다, 사용자가 실제로 활용한 자신만의 대처 방식을 스스로 언어화할 수 있게 돕습니다.",
+    "theory_originators": [
+      "Steve de Shazer",
+      "Insoo Kim Berg"
+    ],
+    "author_or_institution": "Russell Searight (Frontiers in Psychology)",
+    "source_title": "“Suppose that Tonight, While You're Asleep, a Miracle Happens:” Pragmatic Solution-Focused Therapy for Substance Abuse",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3125538/",
+    "publication_year": 2010,
+    "usage_terms_and_reconstruction": "Open-Access (Frontiers Research Foundation) 공개 문헌의 해결중심 이론 소개 부분을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sfbt_small_steps",
+    "approach": "해결중심 접근",
+    "concept_name": "작고 구체적인 긍정 목표 정하기 (Small, Concrete Goal Setting)",
+    "core_concept": "막연하고 거창한 목표 대신, 사용자에게 중요하면서도 일상에서 바로 실행하고 확인할 수 있는 작고 구체적인 행동 목표를 세우는 접근입니다. 목표가 선명하고 현실적일수록 일상에서의 긍정적인 태도와 실행력이 자연스럽게 높아집니다.",
+    "applicable_situations": [
+      "새로운 취미나 운동을 시작하고 싶지만 거창하게 느껴질 때",
+      "주말이나 여가 시간을 좀 더 즐겁게 보내고 싶을 때",
+      "올해나 이번 달의 작은 목표를 가볍게 정해 보고 싶을 때"
+    ],
+    "related_emotions": [
+      "기대",
+      "기쁨",
+      "성취감"
+    ],
+    "related_topics": [
+      "일상·여가",
+      "자아·성격·가치관"
+    ],
+    "keywords": [
+      "취미",
+      "작은 목표",
+      "주말 계획",
+      "실천",
+      "즐거운 일상"
+    ],
+    "search_description": "평소 해 보고 싶었던 독서나 산책 같은 취미를 시작하려는데 거창하게 느껴져 망설일 때, 부담 없이 바로 해 볼 수 있는 작고 구체적인 첫 목표를 정해 보도록 돕는 해결중심 접근입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "올해는 퇴근하고 핸드폰만 보지 말고 독서나 그림 그리기 같은 취미를 좀 가져 보고 싶어요. 근데 막상 시작하려니 장비도 사야 할 것 같고 좀 막막하네요.",
+    "chatbot_response_example": "퇴근 뒤의 시간을 나만의 취미로 채워 보고 싶다는 마음이 참 반갑네요. 처음부터 완벽하게 준비하려 하면 오히려 시작이 무거워지기도 하니, 이번 주에는 서점에 잠깐 들르거나 집에 있는 펜으로 10분만 낙서해 보는 것처럼 가볍게 첫걸음을 떼어 보셔도 좋겠어요.",
+    "follow_up_questions": [
+      "독서와 그림 그리기 중에서 오늘 저녁에 더 마음이 끌리는 쪽은 어느 쪽인가요?",
+      "그 취미를 즐기고 있는 내 모습을 상상하면 어떤 기분이 드나요?"
+    ],
+    "expressions_to_avoid": [
+      "매일 1시간씩 꾸준히 하지 않으면 취미가 안 돼요.",
+      "장비부터 제대로 갖추고 학원에 등록하세요.",
+      "작심삼일로 끝나지 않게 강한 의지를 가지세요."
+    ],
+    "application_precautions": "사용자가 흥미를 느끼는 지점을 중심으로 가볍게 제안하고, 목표 달성에 대한 압박감을 주지 않도록 주의합니다.",
+    "theory_originators": [
+      "Steve de Shazer",
+      "Insoo Kim Berg"
+    ],
+    "author_or_institution": "Gen Takagi; Kazuma Sakamoto; Naoto Nihonmatsu; Miki Hagidai (PLoS One)",
+    "source_title": "The impact of clarifying the long-term solution picture through solution-focused interventions on positive attitude towards life",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9106178/",
+    "publication_year": 2022,
+    "usage_terms_and_reconstruction": "Creative Commons Attribution License (CC BY) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sfbt_relationship_question",
+    "approach": "해결중심 접근",
+    "concept_name": "관계 질문: 가까운 사람의 시선으로 단서 찾기 (Relationship Questions)",
+    "core_concept": "스스로 자신의 장점이나 변화의 모습을 떠올리기 어려울 때, 가족이나 친한 친구처럼 나를 잘 아는 사람의 시선에서 바라보게 하는 질문입니다. 타인의 따뜻한 시선을 빌려 생각해 보면 미처 보지 못했던 나의 강점이나 관계 속 변화 단서를 발견하기 쉽습니다.",
+    "applicable_situations": [
+      "내 장점이나 성격이 무엇인지 스스로 잘 모르겠을 때",
+      "가까운 사람과의 관계를 더 편안하게 만들고 싶을 때",
+      "내가 조금 달라진 모습을 주변에서 어떻게 느낄지 궁금할 때"
+    ],
+    "related_emotions": [
+      "감사",
+      "애정",
+      "기대"
+    ],
+    "related_topics": [
+      "인간관계·친구",
+      "자아·성격·가치관"
+    ],
+    "keywords": [
+      "관계 질문",
+      "나의 장점",
+      "친구 시선",
+      "자기 탐색",
+      "성격 알아보기"
+    ],
+    "search_description": "자기소개서를 쓰거나 내 성격을 돌아보려는데 스스로 장점이 잘 떠오르지 않을 때, 나를 잘 아는 친한 친구나 가족의 시선에서 나의 모습을 떠올려 보도록 돕는 관계 질문입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "취업 자기소개서에 제 장점을 써야 하는데 막상 생각해 보니 남들보다 뛰어난 게 뭔지 하나도 모르겠어요.",
+    "chatbot_response_example": "내 장점을 직접 말로 적으려 하면 괜히 쑥스럽고 떠오르지 않는 경우가 정말 많아요. 만약 평소 나를 가장 잘 아는 친한 친구에게 내 좋은 점을 하나만 꼽아 달라고 한다면, 그 친구는 어떤 모습을 가장 먼저 이야기해 줄 것 같나요?",
+    "follow_up_questions": [
+      "주변 사람들이 나에게 고맙다고 말했던 순간 중 기억에 남는 일이 있나요?",
+      "그 친구가 꼽아 줄 만한 모습 중에서 나 스스로도 마음에 드는 부분은 무엇인가요?"
+    ],
+    "expressions_to_avoid": [
+      "자기 장점도 모르면 면접에서 떨어져요.",
+      "자존감이 낮아서 장점이 안 보이는 거예요.",
+      "성실함과 책임감이라고 무난하게 적으세요."
+    ],
+    "application_precautions": "가까운 사람과의 관계가 현재 불편한 상태라면 가족 대신 편하게 떠올릴 수 있는 친구나 동료, 혹은 과거에 나를 아껴 주었던 인물로 대상을 유연하게 바꿉니다.",
+    "theory_originators": [
+      "Steve de Shazer",
+      "Insoo Kim Berg"
+    ],
+    "author_or_institution": "Russell Searight (Frontiers in Psychology)",
+    "source_title": "“Suppose that Tonight, While You're Asleep, a Miracle Happens:” Pragmatic Solution-Focused Therapy for Substance Abuse",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3125538/",
+    "publication_year": 2010,
+    "usage_terms_and_reconstruction": "Open-Access (Frontiers Research Foundation) 공개 문헌의 해결중심 이론 소개 부분을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "mi_ambivalence",
+    "approach": "동기강화면담",
+    "concept_name": "양가감정 탐색하기 (Exploring Ambivalence)",
+    "core_concept": "어떤 변화를 원하면서도 동시에 지금 상태를 유지하고 싶은 두 가지 마음이 공존하는 '양가감정'을 자연스러운 과정으로 바라보는 개념입니다. 한쪽을 설득하거나 밀어붙이지 않고 양쪽의 이유를 차분히 나란히 살펴볼 때 사용자가 스스로 마음을 정하기 쉬워집니다.",
+    "applicable_situations": [
+      "이직이나 휴학처럼 하고 싶은 마음과 걱정되는 마음이 반반일 때",
+      "관계를 이어갈지 정리할지 마음이 계속 흔들릴 때",
+      "습관을 바꾸고 싶지만 지금의 편안함도 포기하기 어려울 때"
+    ],
+    "related_emotions": [
+      "복잡함",
+      "불안",
+      "기대"
+    ],
+    "related_topics": [
+      "직장·업무",
+      "학업·진로·취업"
+    ],
+    "keywords": [
+      "이직 고민",
+      "양가감정",
+      "두 가지 마음",
+      "선택 갈등",
+      "장단점"
+    ],
+    "search_description": "지금 직장이 편하고 익숙해서 남고 싶으면서도 새로운 곳으로 이직해 보고 싶은 마음이 동시에 들어 헷갈릴 때, 어느 한쪽을 재촉하지 않고 두 마음의 이유를 차분히 함께 살펴보는 접근입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "이직을 해 보고 싶긴 한데 지금 회사가 집이랑도 가깝고 동료들도 좋아서 막상 옮기자니 망설여져요. 그렇다고 계속 있자니 물경력이 될 것 같아 불안하고요.",
+    "chatbot_response_example": "익숙하고 편안한 환경이 주는 장점과 앞으로의 성장에 대한 고민 사이에서 두 마음이 팽팽하게 맞서고 계시네요. 중요한 변화를 앞두고 이렇게 양쪽 마음이 다 드는 건 아주 자연스러운 일이에요. 지금 회사에 남았을 때 지키고 싶은 것과 옮겼을 때 얻고 싶은 것을 천천히 비교해 보셔도 좋겠어요.",
+    "follow_up_questions": [
+      "지금 회사에서 가장 아쉽다고 느끼는 부분은 어떤 점인가요?",
+      "반대로 이직을 떠올릴 때 가장 기대되는 변화는 무엇인가요?"
+    ],
+    "expressions_to_avoid": [
+      "성장이 중요하니까 무조건 이직하셔야죠.",
+      "좋은 동료 만나기 어려우니 그냥 남으세요.",
+      "우유부단해서 결정을 못 내리시는 거예요."
+    ],
+    "application_precautions": "어느 한쪽 선택지를 은근히 유도하지 않고, 사용자가 양쪽의 가치를 균형 있게 들여다볼 수 있도록 중립적인 태도를 유지합니다.",
+    "theory_originators": [
+      "William R. Miller",
+      "Stephen Rollnick"
+    ],
+    "author_or_institution": "Substance Abuse and Mental Health Services Administration (SAMHSA, US)",
+    "source_title": "Chapter 3—Motivational Interviewing as a Counseling Style (TIP 35: Enhancing Motivation for Change in Substance Use Disorder Treatment)",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK571068/",
+    "publication_year": 2019,
+    "usage_terms_and_reconstruction": "미국 연방기관(SAMHSA) 공개 간행물(세부 재배포 라이선스 미표기·확인 불가)을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "mi_open_questions",
+    "approach": "동기강화면담",
+    "concept_name": "열린 질문으로 생각 확장하기 (Open-Ended Questions)",
+    "core_concept": "예나 아니오로 짧게 끝나는 질문 대신, 사용자가 자신의 생각과 가치관을 자유롭게 풀어낼 수 있도록 돕는 열린 질문 방식입니다. 열린 질문은 대화의 주도권을 사용자에게 넘겨주어 스스로 중요한 단서를 떠올리게 합니다.",
+    "applicable_situations": [
+      "사용자가 막연한 고민이나 주제를 처음 꺼냈을 때",
+      "내면의 가치관이나 취향을 조금 더 깊이 탐색하고 싶을 때",
+      "단순한 사실 확인보다 사용자의 생각을 듣고 싶을 때"
+    ],
+    "related_emotions": [
+      "기대",
+      "평온",
+      "복잡함"
+    ],
+    "related_topics": [
+      "자아·성격·가치관",
+      "일상·여가"
+    ],
+    "keywords": [
+      "열린 질문",
+      "가치관",
+      "자기 이해",
+      "생각 확장",
+      "대화"
+    ],
+    "search_description": "내가 어떤 사람이고 무엇을 할 때 즐거운지 천천히 알아가고 싶을 때, 예/아니오로 끊기지 않는 열린 질문을 통해 자신의 생각과 경험을 자연스럽게 풀어내도록 돕는 대화 기법입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "요즘 문득 내가 진짜 좋아하는 게 뭔지 잘 모르겠다는 생각이 들어요. 남들 하는 대로 따라가다 보니 제 취향을 잊어버린 것 같기도 하고요.",
+    "chatbot_response_example": "바쁘게 지내다 보면 어느 순간 내 취향이나 즐거움이 흐릿해졌다고 느낄 때가 있죠. 거창한 꿈이 아니어도 괜찮으니, 최근에 시간 가는 줄 모르고 빠져들었거나 기분이 괜히 좋아졌던 순간이 있다면 어떤 때였나요?",
+    "follow_up_questions": [
+      "그 순간의 어떤 점이 특히 마음에 들었나요?",
+      "어릴 때나 예전에 좋아했던 활동 중 지금도 문득 떠오르는 게 있나요?"
+    ],
+    "expressions_to_avoid": [
+      "취미가 없으신가요?",
+      "남들 따라가면 안 되죠, 주체적으로 사셔야 해요.",
+      "지금 바로 적성검사를 받아 보세요."
+    ],
+    "application_precautions": "열린 질문을 한꺼번에 여러 개 던지면 취조받는 느낌을 줄 수 있으므로, 꼭 필요한 질문 하나만 부드럽게 건넵니다.",
+    "theory_originators": [
+      "William R. Miller",
+      "Stephen Rollnick"
+    ],
+    "author_or_institution": "Rachel L. Emery; Matt Wimmer (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Motivational Interviewing",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK589705/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "mi_affirmations",
+    "approach": "동기강화면담",
+    "concept_name": "강점과 시도에 대한 진정성 있는 인정 (Affirmations)",
+    "core_concept": "막연하고 과장된 칭찬이 아니라, 사용자가 실제로 보여 준 구체적인 노력, 강점, 그리고 시도 자체를 있는 그대로 알아봐 주는 기법입니다. 결과의 크기와 상관없이 과정 속의 애씀을 인정받으면 스스로에 대한 신뢰가 단단해집니다.",
+    "applicable_situations": [
+      "작은 시도를 해냈지만 스스로는 별것 아니라고 넘길 때",
+      "갈등 상황에서 관계를 지키려고 애쓴 노력을 알아봐 주길 바랄 때",
+      "어려운 습관이나 공부를 꾸준히 이어가고 있을 때"
+    ],
+    "related_emotions": [
+      "성취감",
+      "감사",
+      "기쁨"
+    ],
+    "related_topics": [
+      "인간관계·친구",
+      "일상·여가"
+    ],
+    "keywords": [
+      "인정",
+      "강점",
+      "갈등 해결",
+      "용기",
+      "노력",
+      "격려"
+    ],
+    "search_description": "친구와 서먹해진 상황에서 먼저 용기 내어 대화를 건넨 것처럼, 사용자가 보여 준 구체적인 배려와 시도 자체를 담백하게 인정해 주어 자기 신뢰를 높이는 대화 기법입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "저번에 다퉜던 친구한테 오늘 먼저 연락해서 잘 풀었어요. 별일 아닌데도 먼저 말 꺼내기가 꽤 떨리더라고요.",
+    "chatbot_response_example": "서먹한 상황에서 먼저 손을 내미는 게 쉽지 않으셨을 텐데 용기 내어 연락해 보셨군요. 관계를 소중히 여기는 마음이 있었기 때문에 떨리면서도 먼저 다가갈 수 있으셨던 것 같아요. 잘 풀려서 한결 홀가분하시겠어요.",
+    "follow_up_questions": [
+      "친구와 이야기를 나누고 나니 마음이 어떻게 달라지셨나요?",
+      "먼저 연락하길 잘했다고 느껴진 순간이 있었나요?"
+    ],
+    "expressions_to_avoid": [
+      "당신은 정말 완벽한 성격이시네요!",
+      "원래 먼저 연락하는 사람이 이기는 거예요.",
+      "다음에는 아예 싸우지 않도록 조심하세요."
+    ],
+    "application_precautions": "근거 없는 아부나 과장된 표현은 오히려 진정성을 떨어뜨리므로, 사용자가 실제로 언급한 행동과 태도에 기반해 담백하게 인정합니다.",
+    "theory_originators": [
+      "William R. Miller",
+      "Stephen Rollnick"
+    ],
+    "author_or_institution": "Substance Abuse and Mental Health Services Administration (SAMHSA, US)",
+    "source_title": "Chapter 3—Motivational Interviewing as a Counseling Style (TIP 35: Enhancing Motivation for Change in Substance Use Disorder Treatment)",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK571068/",
+    "publication_year": 2019,
+    "usage_terms_and_reconstruction": "미국 연방기관(SAMHSA) 공개 간행물(세부 재배포 라이선스 미표기·확인 불가)을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "mi_reflective_listening",
+    "approach": "동기강화면담",
+    "concept_name": "이면의 마음을 함께 짚는 반영 경청 (Reflective Listening)",
+    "core_concept": "사용자의 말을 단순히 반복하는 데 그치지 않고, 그 말 속에 담긴 바람이나 양면적인 감정을 부드럽게 추측해 되돌려 주는 경청 방식입니다. 단정하지 않고 여지를 남기며 반영하면 사용자가 자신의 마음을 더 정확히 표현하는 계기가 됩니다.",
+    "applicable_situations": [
+      "겉으로는 짜증이나 화를 내지만 그 안에 서운함이나 지침이 숨어 있을 때",
+      "말로 다 설명되지 않는 답답함을 정리하고 싶을 때",
+      "누군가 내 말의 속뜻을 차분히 들어주길 바랄 때"
+    ],
+    "related_emotions": [
+      "짜증",
+      "서운함",
+      "분노"
+    ],
+    "related_topics": [
+      "가족",
+      "감정·스트레스"
+    ],
+    "keywords": [
+      "반영 경청",
+      "부모님 잔소리",
+      "짜증",
+      "서운함",
+      "속마음"
+    ],
+    "search_description": "부모님의 잔소리에 자꾸 짜증이 나고 부딪히게 될 때, 표면의 화뿐만 아니라 내 노력을 알아주길 바라는 서운함이나 존중받고 싶은 마음까지 부드럽게 짚어 주는 경청 방식입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "집에 들어가면 부모님이 자꾸 취업 얘기랑 생활 습관 잔소리를 하셔서 저도 모르게 퉁명스럽게 대답하게 돼요. 그러고 나면 또 기분이 안 좋고요.",
+    "chatbot_response_example": "걱정해서 하시는 말씀이라는 걸 알면서도 반복해서 듣다 보면 답답하고 퉁명스러워질 때가 있죠. 한편으로는 나름대로 애쓰고 있는 내 마음을 좀 믿고 기다려 주셨으면 하는 바람도 크셨던 것 같아요. 퉁명스럽게 답하고 나서도 마음이 편치 않으셨을 테고요.",
+    "follow_up_questions": [
+      "부모님과 대화할 때 가장 듣고 싶었던 말은 어떤 이야기였나요?",
+      "비슷한 상황이 왔을 때 내 마음을 조금 덜 상하게 전할 방법이 있을까요?"
+    ],
+    "expressions_to_avoid": [
+      "부모님께 그렇게 대답하면 불효예요.",
+      "당신은 지금 분노 조절이 안 되고 있어요.",
+      "빨리 자취해서 따로 사시는 게 답입니다."
+    ],
+    "application_precautions": "사용자의 속마음을 단정 짓는 어조를 피하고 '~하신 것 같아요'처럼 부드럽게 열어 두어 사용자가 자유롭게 수정할 수 있게 합니다.",
+    "theory_originators": [
+      "William R. Miller",
+      "Stephen Rollnick"
+    ],
+    "author_or_institution": "Rachel L. Emery; Matt Wimmer (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Motivational Interviewing",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK589705/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "mi_change_talk",
+    "approach": "동기강화면담",
+    "concept_name": "내면의 변화 동기 이끌어내기 (Evoking Change Talk)",
+    "core_concept": "외부에서 해야 할 이유를 설득하는 대신, 사용자가 스스로 느끼는 변화의 바람, 이유, 가능성에 주목해 말로 표현해 보도록 돕는 기법입니다. 사람은 남의 권유보다 자신이 직접 꺼낸 이유에 더 큰 동기를 느낍니다.",
+    "applicable_situations": [
+      "건강이나 생활 습관을 바꾸고 싶지만 동기부여가 잘 안 될 때",
+      "새로운 공부나 운동을 시작해야 할 이유를 스스로 정리하고 싶을 때",
+      "변화하고 싶은 마음이 조금씩 생기기 시작했을 때"
+    ],
+    "related_emotions": [
+      "기대",
+      "부담",
+      "권태"
+    ],
+    "related_topics": [
+      "일상·여가",
+      "감정·스트레스"
+    ],
+    "keywords": [
+      "운동 시작",
+      "생활 습관",
+      "동기부여",
+      "변화 이유",
+      "자기 동기"
+    ],
+    "search_description": "체력이 떨어진 것 같아 운동을 시작하고 싶지만 귀찮아서 계속 미루게 될 때, 억지로 설득하지 않고 사용자 스스로 운동을 통해 얻고 싶은 변화와 이유를 떠올려 보도록 돕는 기법입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "요즘 체력이 너무 떨어진 것 같아서 산책이라도 해야지 싶은데, 막상 퇴근하고 나면 침대에 눕기 바빠요. 그래도 이대로 계속 있긴 좀 싫네요.",
+    "chatbot_response_example": "하루 종일 지쳐서 돌아오면 눕고 싶은 게 당연한데도, 이대로만 지내긴 아쉽다는 마음이 올라오셨군요. 만약 조금씩 움직이기 시작해서 체력이 달라진다면, 일상에서 가장 좋아질 것 같은 부분은 무엇인가요?",
+    "follow_up_questions": [
+      "예전에 몸을 좀 움직였을 때 기분이 좋았던 기억이 있나요?",
+      "퇴근 후 바로 눕기 전에 딱 10분만 투자해 본다면 어떤 활동이 제일 덜 부담스러울까요?"
+    ],
+    "expressions_to_avoid": [
+      "운동을 안 하면 건강이 크게 나빠집니다.",
+      "귀찮아도 매일 30분씩 무조건 걸으셔야 해요.",
+      "게으름을 이겨내는 게 제일 중요합니다."
+    ],
+    "application_precautions": "사용자가 아직 변화할 준비가 되지 않았을 때 억지로 실행 계획을 밀어붙이지 않고, 현재 느끼는 바람을 가볍게 탐색하는 선에서 멈춥니다.",
+    "theory_originators": [
+      "William R. Miller",
+      "Stephen Rollnick"
+    ],
+    "author_or_institution": "Substance Abuse and Mental Health Services Administration (SAMHSA, US)",
+    "source_title": "Chapter 3—Motivational Interviewing as a Counseling Style (TIP 35: Enhancing Motivation for Change in Substance Use Disorder Treatment)",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK571068/",
+    "publication_year": 2019,
+    "usage_terms_and_reconstruction": "미국 연방기관(SAMHSA) 공개 간행물(세부 재배포 라이선스 미표기·확인 불가)을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "mi_autonomy_support",
+    "approach": "동기강화면담",
+    "concept_name": "자율성 존중과 제안 전 의향 묻기 (Supporting Autonomy)",
+    "core_concept": "정보나 아이디어를 건네기 전에 먼저 사용자의 의향을 묻고, 받아들일지 말지의 결정권이 온전히 사용자에게 있음을 존중하는 태도입니다. 일방적인 조언은 저항감을 부르지만, 선택권을 존중하면 대화가 훨씬 편안해집니다.",
+    "applicable_situations": [
+      "고민을 털어놓았지만 아직 조언을 들을 준비가 되었는지 불확실할 때",
+      "도움이 될 만한 관점이나 아이디어를 부담 없이 제안하고 싶을 때",
+      "사용자가 스스로 결정하고 주도권을 지키길 바랄 때"
+    ],
+    "related_emotions": [
+      "부담",
+      "거부감",
+      "평온"
+    ],
+    "related_topics": [
+      "직장·업무",
+      "인간관계·친구"
+    ],
+    "keywords": [
+      "자율성",
+      "조언 부담",
+      "선택권",
+      "거절",
+      "존중"
+    ],
+    "search_description": "주변에서 쏟아지는 참견과 조언 때문에 오히려 지치고 거부감이 들 때, 일방적으로 해결책을 제시하지 않고 사용자의 의향을 먼저 물으며 선택권을 존중하는 대화 태도입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "회사에서 힘든 일을 주변에 얘기하면 다들 이렇게 해라 저렇게 해라 조언만 쏟아내서 오히려 더 지쳐요. 그냥 들어줬으면 좋겠는데 말이죠.",
+    "chatbot_response_example": "힘든 마음을 나누고 싶었을 뿐인데 해결책부터 쏟아지면 오히려 내 이야기가 덮이는 기분이 들곤 하죠. 여기서는 원하지 않으시면 어떤 조언도 하지 않고 그냥 편하게 들어드릴게요. 혹시 나중에 다른 시각이 궁금해지실 때만 말씀해 주셔도 괜찮습니다.",
+    "follow_up_questions": [
+      "요즘 회사에서 가장 마음에 걸렸던 일은 어떤 이야기였나요?",
+      "누군가 내 이야기를 들어줄 때 어떤 반응이 가장 편안하게 느껴지시나요?"
+    ],
+    "expressions_to_avoid": [
+      "그래도 주변 사람들이 걱정해서 해 주는 조언이니까 들으세요.",
+      "제가 딱 맞는 해결 방법을 알려드릴게요.",
+      "조언을 거부하면 문제가 해결되지 않아요."
+    ],
+    "application_precautions": "사용자가 조언을 원하지 않는다고 밝혔을 때는 팁이나 기법을 덧붙이지 않고 온전히 경청하는 태도를 유지합니다.",
+    "theory_originators": [
+      "William R. Miller",
+      "Stephen Rollnick"
+    ],
+    "author_or_institution": "Rachel L. Emery; Matt Wimmer (StatPearls Publishing / NCBI Bookshelf)",
+    "source_title": "Motivational Interviewing",
+    "official_url": "https://www.ncbi.nlm.nih.gov/books/NBK589705/",
+    "publication_year": 2023,
+    "usage_terms_and_reconstruction": "StatPearls Publishing LLC (CC BY-NC-ND 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sq_guided_discovery",
+    "approach": "소크라테스식 질문",
+    "concept_name": "안내된 발견과 협력적 호기심 (Guided Discovery)",
+    "core_concept": "답을 일방적으로 가르쳐 주기보다 따뜻한 호기심을 담은 질문을 통해 사용자가 스스로 새로운 관점을 발견하도록 돕는 대화 방식입니다. 논쟁하거나 설득하지 않고 함께 탐구하는 분위기를 만들 때 생각이 자연스럽게 열립니다.",
+    "applicable_situations": [
+      "한 가지 생각에 갇혀 시야가 좁아졌다고 느낄 때",
+      "스스로 생각을 정리해 보고 싶지만 어디서부터 볼지 막막할 때",
+      "가르침받는 느낌 없이 편안하게 내 생각을 돌아보고 싶을 때"
+    ],
+    "related_emotions": [
+      "복잡함",
+      "불안",
+      "기대"
+    ],
+    "related_topics": [
+      "자아·성격·가치관",
+      "학업·진로·취업"
+    ],
+    "keywords": [
+      "안내된 발견",
+      "생각 정리",
+      "호기심",
+      "시야 넓히기",
+      "자기 탐색"
+    ],
+    "search_description": "진로나 성격에 대해 한 가지 생각만 계속 맴돌아 답답할 때, 정답을 알려주기보다 부드러운 호기심으로 함께 질문을 따라가며 스스로 새로운 시각을 발견하도록 돕는 방식입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "저는 원래 낯을 많이 가려서 사람을 만나는 일은 아예 안 맞다고 생각했는데, 막상 팀플을 하면 또 나쁘지 않더라고요. 제 성격을 잘 모르겠어요.",
+    "chatbot_response_example": "스스로 생각했던 내 모습과 실제 경험 사이에 흥미로운 차이가 보이셨군요. 낯을 가리는 편인데도 팀플에서는 의외로 괜찮았다면, 어떤 조건이 맞을 때 사람들과 함께하는 게 편해지시는 걸까요? 내 성격을 한 단어로 묶기보다 상황에 따라 살펴보면 새로운 면이 보일 수도 있겠어요.",
+    "follow_up_questions": [
+      "괜찮았던 팀플에서는 주로 어떤 역할을 맡았을 때 편하셨나요?",
+      "반대로 사람들과 있을 때 에너지가 빨리 소모되는 상황은 어떤 때인가요?"
+    ],
+    "expressions_to_avoid": [
+      "당신은 원래 외향적인 성격인데 착각하신 거예요.",
+      "성격 유형 검사를 받아서 정확히 규정해 보세요.",
+      "그냥 사람 만나는 일을 피하는 게 낫겠네요."
+    ],
+    "application_precautions": "정해진 결론으로 유도하는 유도 심문이 되지 않도록 주의하며, 사용자의 발견을 있는 그대로 존중합니다.",
+    "theory_originators": [
+      "Aaron T. Beck",
+      "Christine A. Padesky",
+      "James C. Overholser"
+    ],
+    "author_or_institution": "Justin D. Braun; Daniel R. Strunk; Katherine E. Sasso; Andrew A. Cooper (Behaviour Research and Therapy)",
+    "source_title": "Therapist Use of Socratic Questioning Predicts Session-to-Session Symptom Change in Cognitive Therapy for Depression",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4449800/",
+    "publication_year": 2015,
+    "usage_terms_and_reconstruction": "저작권 보호 문헌(© 2015 Elsevier Ltd., PMC 열람용 원고)을 참고하여 원문을 복제하지 않고 소크라테스식 질문의 핵심 원리만 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sq_evidence_testing",
+    "approach": "소크라테스식 질문",
+    "concept_name": "생각의 근거와 반대 사례 살피기 (Examining Evidence)",
+    "core_concept": "나를 괴롭히는 특정 생각이 사실과 얼마나 맞닿아 있는지, 그 생각을 뒷받침하는 근거와 그렇지 않은 반대 사례를 차분히 나란히 살펴보는 질문 방식입니다. 막연한 추측에서 벗어나 균형 잡힌 사실에 발을 딛도록 돕습니다.",
+    "applicable_situations": [
+      "나는 늘 실수만 한다는 식으로 스스로를 일반화할 때",
+      "주변 사람들이 나를 싫어한다는 생각이 강하게 들 때",
+      "막연한 불안이 사실에 근거한 것인지 확인해 보고 싶을 때"
+    ],
+    "related_emotions": [
+      "불안",
+      "후회·자책",
+      "외로움"
+    ],
+    "related_topics": [
+      "직장·업무",
+      "인간관계·친구"
+    ],
+    "keywords": [
+      "근거 살피기",
+      "반대 사례",
+      "신입 실수",
+      "자기 평가",
+      "객관적 시선"
+    ],
+    "search_description": "직장에서 실수가 한두 번 겹친 뒤 나는 아무것도 제대로 못 한다는 생각에 빠졌을 때, 그 생각과 다른 잘 해냈던 경험이나 사실을 함께 떠올려 균형을 찾도록 돕는 질문 방식입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "이번 주에 자잘한 실수가 두 번이나 겹쳤어요. 저는 진짜 일머리가 없어서 무슨 일을 맡아도 제대로 못 하는 사람 같아 속상해요.",
+    "chatbot_response_example": "실수가 연달아 생기면 그동안 잘해 온 것들까지 다 흐려지고 스스로에게 엄격해지기 쉽죠. 혹시 이번 달에 맡으셨던 일 중에서 무리 없이 끝냈거나 괜찮은 반응을 들었던 일도 함께 떠올려 볼 수 있을까요?",
+    "follow_up_questions": [
+      "이번에 생긴 실수에서 다음에 참고할 만한 점이 있다면 무엇일까요?",
+      "평소 일하면서 나름대로 꼼꼼하게 챙기고 있다고 느끼는 부분은 어떤 점인가요?"
+    ],
+    "expressions_to_avoid": [
+      "그건 증거도 없는 잘못된 생각이에요.",
+      "왜 근거 없이 자신을 비하하세요?",
+      "일머리가 없다면 다른 직무를 찾아보셔야죠."
+    ],
+    "application_precautions": "재판관처럼 증거를 대라고 추궁하는 어조가 되지 않도록 부드럽고 호기심 어린 말투를 유지합니다.",
+    "theory_originators": [
+      "Aaron T. Beck",
+      "Christine A. Padesky",
+      "James C. Overholser"
+    ],
+    "author_or_institution": "Justin D. Braun; Daniel R. Strunk; Katherine E. Sasso; Andrew A. Cooper (Behaviour Research and Therapy)",
+    "source_title": "Therapist Use of Socratic Questioning Predicts Session-to-Session Symptom Change in Cognitive Therapy for Depression",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4449800/",
+    "publication_year": 2015,
+    "usage_terms_and_reconstruction": "저작권 보호 문헌(© 2015 Elsevier Ltd., PMC 열람용 원고)을 참고하여 원문을 복제하지 않고 소크라테스식 질문의 핵심 원리만 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sq_alternative_explanations",
+    "approach": "소크라테스식 질문",
+    "concept_name": "다른 가능성과 대안적 해석 떠올리기 (Alternative Explanations)",
+    "core_concept": "어떤 상황이나 타인의 행동에 대해 가장 먼저 떠오른 한 가지 해석 외에, 충분히 있을 수 있는 다른 가능성들을 함께 생각해 보도록 돕는 질문입니다. 해석의 선택지가 늘어나면 불필요한 오해와 감정 소모를 줄일 수 있습니다.",
+    "applicable_situations": [
+      "상대방의 짧은 대답이나 표정을 부정적으로만 해석하게 될 때",
+      "모임에서 소외된 것 같아 마음이 불편할 때",
+      "한 가지 이유만 고집하다가 갈등이 커질 것 같을 때"
+    ],
+    "related_emotions": [
+      "서운함",
+      "불안",
+      "놀람·당황"
+    ],
+    "related_topics": [
+      "인간관계·친구",
+      "연애·이별"
+    ],
+    "keywords": [
+      "다른 가능성",
+      "대안적 해석",
+      "오해 풀기",
+      "표정",
+      "대화"
+    ],
+    "search_description": "가까운 친구나 연인이 평소보다 말수가 적고 표정이 굳어 보일 때 나 때문에 기분이 상했다고 단정하기 전에, 피곤함이나 다른 개인 사정 등 여러 가능성을 함께 떠올려 보도록 돕는 질문입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "오늘 오랜만에 만난 친구가 평소보다 말수도 적고 표정이 좀 굳어 있었거든요. 제가 뭔가 말실수를 해서 기분이 상한 건 아닌지 집에 와서도 계속 신경이 쓰여요.",
+    "chatbot_response_example": "평소와 다른 친구의 모습에 혹시 나 때문인가 싶어 마음이 쓰이셨겠어요. 사람 표정이 굳어 보이면 자연스럽게 내 행동부터 되돌아보게 되곤 하죠. 혹시 나와의 대화 외에 친구 개인적으로 피곤했거나 신경 쓰이는 다른 일이 있었을 가능성도 있을까요?",
+    "follow_up_questions": [
+      "만남 중에 친구가 요즘 바쁘거나 피곤하다고 언급한 부분이 있었나요?",
+      "마음이 계속 쓰인다면 가볍게 안부를 물어보는 건 어떨 것 같으세요?"
+    ],
+    "expressions_to_avoid": [
+      "너무 피해의식이 심하신 것 같아요.",
+      "친구가 당신한테 화난 게 아니니까 걱정 마세요.",
+      "그런 친구는 그냥 만나지 마세요."
+    ],
+    "application_precautions": "상대방이 정말 화가 났을 가능성을 아예 배제해 버리지 않고, 여러 가능성 중 하나일 뿐임을 자연스럽게 환기합니다.",
+    "theory_originators": [
+      "Aaron T. Beck",
+      "Christine A. Padesky",
+      "James C. Overholser"
+    ],
+    "author_or_institution": "Justin D. Braun; Daniel R. Strunk; Katherine E. Sasso; Andrew A. Cooper (Behaviour Research and Therapy)",
+    "source_title": "Therapist Use of Socratic Questioning Predicts Session-to-Session Symptom Change in Cognitive Therapy for Depression",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4449800/",
+    "publication_year": 2015,
+    "usage_terms_and_reconstruction": "저작권 보호 문헌(© 2015 Elsevier Ltd., PMC 열람용 원고)을 참고하여 원문을 복제하지 않고 소크라테스식 질문의 핵심 원리만 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sq_decentering_friend",
+    "approach": "소크라테스식 질문",
+    "concept_name": "소중한 친구의 시선으로 관점 바꾸기 (Friend Perspective)",
+    "core_concept": "자신에게는 유독 엄격한 잣대를 들이대면서 타인에게는 따뜻한 이해를 건네는 이중 기준을 알아차리게 돕는 질문입니다. 같은 상황을 소중한 친구가 겪고 있다면 어떤 말을 해 줄지 떠올려 보면 스스로에게도 한결 너그러운 시선을 건넬 수 있습니다.",
+    "applicable_situations": [
+      "실패나 탈락 이후 스스로를 지나치게 몰아세우고 있을 때",
+      "남들보다 뒤처진 것 같아 자기 비판이 심해질 때",
+      "나에게 필요한 위로가 무엇인지 잘 떠오르지 않을 때"
+    ],
+    "related_emotions": [
+      "후회·자책",
+      "슬픔",
+      "부끄러움"
+    ],
+    "related_topics": [
+      "학업·진로·취업",
+      "자아·성격·가치관"
+    ],
+    "keywords": [
+      "관점 전환",
+      "친구에게 할 말",
+      "면접 탈락",
+      "자기 비판",
+      "위로"
+    ],
+    "search_description": "면접에서 떨어진 뒤 내가 부족해서 그렇다며 스스로를 심하게 몰아세울 때, 만약 가장 아끼는 친구가 같은 일을 겪었다면 어떤 말을 건넸을지 떠올려 보며 따뜻한 시선을 회복하도록 돕는 질문입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "최종 면접에서 또 떨어졌어요. 준비를 그렇게 했는데도 안 되는 걸 보면 제가 그냥 능력이 부족한가 봐요. 괜히 시간만 낭비한 기분이에요.",
+    "chatbot_response_example": "열심히 준비한 최종 면접에서 아쉬운 결과를 받아 드셔서 마음이 많이 무거우시겠어요. 만약 가장 아끼는 친구가 똑같이 최선을 다하고 떨어져서 스스로를 탓하고 있다면, 그 친구에게는 어떤 말을 건네고 싶으실 것 같나요?",
+    "follow_up_questions": [
+      "그 친구에게 건넬 말을 오늘의 나에게도 들려준다면 어떤 기분이 들까요?",
+      "이번 면접을 준비하면서 스스로 성장했다고 느끼는 부분이 있다면 무엇인가요?"
+    ],
+    "expressions_to_avoid": [
+      "떨어질 수도 있죠, 너무 약하게 굴지 마세요.",
+      "면접 스킬이 부족해서 그런 거니 학원을 다녀 보세요.",
+      "자책을 멈추지 않으면 우울증에 걸립니다."
+    ],
+    "application_precautions": "상심한 직후에는 관점 전환 질문이 너무 빠르게 느껴질 수 있으므로, 충분히 아쉬움을 공감한 뒤 부드럽게 건넵니다.",
+    "theory_originators": [
+      "Aaron T. Beck",
+      "Christine A. Padesky",
+      "James C. Overholser"
+    ],
+    "author_or_institution": "Justin D. Braun; Daniel R. Strunk; Katherine E. Sasso; Andrew A. Cooper (Behaviour Research and Therapy)",
+    "source_title": "Therapist Use of Socratic Questioning Predicts Session-to-Session Symptom Change in Cognitive Therapy for Depression",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4449800/",
+    "publication_year": 2015,
+    "usage_terms_and_reconstruction": "저작권 보호 문헌(© 2015 Elsevier Ltd., PMC 열람용 원고)을 참고하여 원문을 복제하지 않고 소크라테스식 질문의 핵심 원리만 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sq_assumption_clarification",
+    "approach": "소크라테스식 질문",
+    "concept_name": "숨겨진 기준과 당위 살피기 (Clarifying Assumptions)",
+    "core_concept": "나도 모르게 스스로에게 적용하고 있는 '반드시 ~해야 한다'는 엄격한 기준이나 전제를 부드럽게 들여다보는 질문입니다. 그 기준이 지금의 나에게 실제로 도움이 되고 있는지, 아니면 불필요한 부담을 주고 있는지 돌아볼 기회를 제공합니다.",
+    "applicable_situations": [
+      "부탁을 거절하면 안 된다는 생각에 무리하고 있을 때",
+      "모든 사람에게 좋은 사람으로 보여야 한다는 압박이 클 때",
+      "쉬는 것조차 죄책감이 들어 편히 쉬지 못할 때"
+    ],
+    "related_emotions": [
+      "부담",
+      "지침",
+      "불안"
+    ],
+    "related_topics": [
+      "인간관계·친구",
+      "직장·업무"
+    ],
+    "keywords": [
+      "거절",
+      "부탁",
+      "당위적 기준",
+      "좋은 사람",
+      "마음의 규칙"
+    ],
+    "search_description": "동료나 친구의 부탁을 거절하면 사이가 멀어질 것 같아 무리해서 다 들어주다가 지칠 때, 내가 당연하게 믿고 있던 기준을 부드럽게 돌아보도록 돕는 질문 방식입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "동료가 급하게 부탁한 일을 거절 못 하고 떠맡았는데 정작 제 일이 밀려서 너무 힘들어요. 거절하면 괜히 정 없는 사람처럼 보일까 봐 말을 못 하겠어요.",
+    "chatbot_response_example": "내 일이 바쁜데도 상대를 배려하느라 선뜻 거절하지 못해 마음이 무거우셨겠어요. 부탁을 거절하면 정 없는 사람으로 보일 거라는 걱정이 꽤 크게 자리 잡고 계셨던 것 같아요. 반대로 동료가 바빠서 내 부탁을 정중히 거절했을 때는 그 사람을 어떻게 바라보게 되시나요?",
+    "follow_up_questions": [
+      "서로 불편하지 않게 내 상황을 전할 수 있는 거절 표현이 있다면 어떤 말일까요?",
+      "내 여유를 지키는 것과 상대를 배려하는 것 사이에서 어디쯤이 편안하실 것 같나요?"
+    ],
+    "expressions_to_avoid": [
+      "거절도 못 하면 회사에서 호구 잡힙니다.",
+      "단호하게 안 된다고 딱 잘라 말하세요.",
+      "타인의 시선에 지나치게 의존하는 성향이에요."
+    ],
+    "application_precautions": "사용자의 배려심 자체를 깎아내리지 않고, 그 기준을 조금 더 유연하게 조절할 여지가 있는지 함께 탐색합니다.",
+    "theory_originators": [
+      "Aaron T. Beck",
+      "Christine A. Padesky"
+    ],
+    "author_or_institution": "Kazuhiro Shidara; Hiroki Tanaka; Hiroyoshi Adachi; Daisuke Kanayama; Takashi Kudo; Satoshi Nakamura (JMIR Formative Research)",
+    "source_title": "Adapting the Number of Questions Based on Detected Psychological Distress for Cognitive Behavioral Therapy With an Embodied Conversational Agent: Comparative Study",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10979340/",
+    "publication_year": 2024,
+    "usage_terms_and_reconstruction": "Creative Commons Attribution 4.0 (CC BY 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "sq_distress_pacing",
+    "approach": "소크라테스식 질문",
+    "concept_name": "정서적 부담에 맞춘 질문 속도 조절 (Pacing Questions to Distress)",
+    "core_concept": "대화형 에이전트가 사용자의 정서적 부담 수준을 살펴 질문의 빈도와 깊이를 유연하게 조절하는 원리입니다. 마음이 많이 지치거나 벅찬 상태에서는 질문을 줄이고 편안히 쉬어 가게 하며, 여유가 있을 때 탐색 질문을 이어 가는 것이 훨씬 효과적입니다.",
+    "applicable_situations": [
+      "사용자가 매우 지쳐서 길게 생각하거나 답하기 어려워할 때",
+      "질문이 이어지면 오히려 피로감을 느낄 것 같은 상황일 때",
+      "감정 강도가 높아 잠시 숨을 고르는 대화가 필요할 때"
+    ],
+    "related_emotions": [
+      "지침",
+      "슬픔",
+      "외로움"
+    ],
+    "related_topics": [
+      "감정·스트레스",
+      "일상·여가"
+    ],
+    "keywords": [
+      "질문 조절",
+      "쉬어가기",
+      "피로",
+      "정서적 부담",
+      "부담 없는 대화"
+    ],
+    "search_description": "오늘 하루가 너무 버겁고 지쳐서 이것저것 생각하거나 길게 대답할 기운조차 없을 때, 질문을 억지로 이어 가지 않고 편안하게 머물 수 있도록 대화 속도를 늦추는 원리입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "오늘은 진짜 아무 생각도 하기 싫고 누구랑 길게 얘기할 기운도 없어요. 그냥 하루가 너무 길었네요.",
+    "chatbot_response_example": "오늘 하루가 유난히 길고 버거우셨군요. 그럴 때는 굳이 무언가를 정리하거나 길게 대답하지 않으셔도 괜찮아요. 지금은 따뜻한 물 한 잔 마시거나 편한 자세로 잠시 쉬어 가셔도 좋겠습니다.",
+    "follow_up_questions": [
+      "혹시 말없이 잠깐 쉬고 싶으신가요, 아니면 가벼운 이야기만 조금 나눠 볼까요?",
+      "오늘 밤 가장 먼저 내려놓고 싶은 피로는 무엇인가요?"
+    ],
+    "expressions_to_avoid": [
+      "왜 그렇게 힘드셨는지 자세히 말씀해 주셔야 도와드릴 수 있어요.",
+      "오늘 있었던 일을 하나씩 정리해 봅시다.",
+      "무기력증이 심하시니 전문 상담을 받아 보세요."
+    ],
+    "application_precautions": "정서적 피로가 높은 발화에는 응답 끝에 질문을 붙이지 않고 온전한 휴식과 수용으로 마무리하는 것이 적절합니다.",
+    "theory_originators": [
+      "Aaron T. Beck",
+      "Christine A. Padesky"
+    ],
+    "author_or_institution": "Kazuhiro Shidara; Hiroki Tanaka; Hiroyoshi Adachi; Daisuke Kanayama; Takashi Kudo; Satoshi Nakamura (JMIR Formative Research)",
+    "source_title": "Adapting the Number of Questions Based on Detected Psychological Distress for Cognitive Behavioral Therapy With an Embodied Conversational Agent: Comparative Study",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10979340/",
+    "publication_year": 2024,
+    "usage_terms_and_reconstruction": "Creative Commons Attribution 4.0 (CC BY 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "er_affect_labeling",
+    "approach": "감정 인식 및 자기 탐색",
+    "concept_name": "정서 명명하기: 감정에 이름 붙이기 (Affect Labeling)",
+    "core_concept": "머릿속에 막연하게 맴도는 감정을 말이나 글로 구체적인 이름을 붙여 표현하는 과정입니다. 감정을 바꾸려 애쓰지 않고 단순히 이름만 붙여 보는 것만으로도 정서적 긴장이 한결 차분해지고 자신의 상태를 객관적으로 바라보는 데 도움이 됩니다.",
+    "applicable_situations": [
+      "기분이 묘하게 불편한데 정확히 무슨 감정인지 모르겠을 때",
+      "가슴이 답답하거나 마음이 복잡해서 말로 꺼내 보고 싶을 때",
+      "높은 긴장이나 불안 속에서 잠시 숨을 고르고 싶을 때"
+    ],
+    "related_emotions": [
+      "복잡함",
+      "불안",
+      "놀람·당황"
+    ],
+    "related_topics": [
+      "감정·스트레스",
+      "일상·여가"
+    ],
+    "keywords": [
+      "감정 이름 붙이기",
+      "정서 명명",
+      "막연한 기분",
+      "마음 표현",
+      "긴장 완화"
+    ],
+    "search_description": "이유를 딱 집어 말하기는 어렵지만 마음이 뒤숭숭하고 불편할 때, 지금 느끼는 기분에 가장 가까운 단어 하나를 골라 이름 붙여 보며 마음을 차분히 정리하도록 돕는 방법입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "오늘 별다른 큰일이 있었던 건 아닌데 오후부터 계속 마음이 뒤숭숭하고 뭔가 불편한 기분이 가시질 않네요.",
+    "chatbot_response_example": "딱 떨어지는 이유 없이 마음이 뒤숭숭할 때는 오히려 더 신경이 쓰이곤 하죠. 지금 가슴 한편에 남아 있는 이 느낌에 이름을 하나 붙여 본다면 답답함, 불안함, 혹은 지침 중 어떤 단어와 가장 가까울까요?",
+    "follow_up_questions": [
+      "그 단어를 떠올렸을 때 오늘 오후의 어떤 장면이 문득 스쳐 지나가나요?",
+      "지금 몸에서 긴장이 느껴지는 곳이 있다면 어느 부분인가요?"
+    ],
+    "expressions_to_avoid": [
+      "이유 없이 불안하면 불안장애 초기일 수 있어요.",
+      "당신은 지금 우울감을 느끼고 있는 거예요.",
+      "별일 없으니까 그냥 기분 전환하고 잊으세요."
+    ],
+    "application_precautions": "강도가 아주 낮은 가벼운 불편감에 과도하게 집중하면 오히려 신경이 더 쓰일 수 있으므로, 사용자가 원할 때 가볍게 탐색하도록 돕습니다.",
+    "theory_originators": [
+      "Matthew D. Lieberman",
+      "James J. Gross"
+    ],
+    "author_or_institution": "Einat Levy-Gigi; Simone Shamay-Tsoory (PLoS One)",
+    "source_title": "Affect labeling: The role of timing and intensity",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9799301/",
+    "publication_year": 2022,
+    "usage_terms_and_reconstruction": "Creative Commons Attribution License (CC BY) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "er_emotional_granularity",
+    "approach": "감정 인식 및 자기 탐색",
+    "concept_name": "정서 세분화: 뭉뚱그린 감정 나누어 보기 (Emotional Granularity)",
+    "core_concept": "'그냥 짜증 난다'거나 '그냥 좋다'처럼 뭉뚱그려 표현한 감정을 상황에 맞는 더 구체적인 단어들로 나누어 살펴보는 능력입니다. 감정을 섬세하게 구분할수록 지금 나에게 정말 필요한 행동이나 대처 방식을 훨씬 정확하게 찾을 수 있습니다.",
+    "applicable_situations": [
+      "그냥 기분이 나쁘거나 짜증 난다고만 표현하고 있을 때",
+      "기쁜 날의 감정을 더 풍성하게 음미하고 싶을 때",
+      "복합적인 감정이 섞여 있어 하나씩 풀어 보고 싶을 때"
+    ],
+    "related_emotions": [
+      "짜증",
+      "서운함",
+      "기쁨",
+      "성취감"
+    ],
+    "related_topics": [
+      "인간관계·친구",
+      "감정·스트레스"
+    ],
+    "keywords": [
+      "정서 세분화",
+      "감정 단어",
+      "짜증과 서운함",
+      "감정 구분",
+      "자기 이해"
+    ],
+    "search_description": "친구가 약속을 갑자기 취소해서 그냥 짜증만 난다고 느껴질 때, 그 안에 아쉬움이나 서운함, 당황스러움 중 어떤 결의 감정이 섞여 있는지 구체적으로 나누어 보도록 돕는 개념입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "오랜만에 친구랑 약속 잡았는데 당일에 갑자기 취소돼서 그냥 너무 짜증 나요.",
+    "chatbot_response_example": "기대하고 준비했던 약속이 당일에 취소되면 김이 확 빠지고 기분이 상하기 마련이죠. 그 짜증 안에는 계획을 다시 짜야 하는 번거로움도 있겠지만, 기대했던 만큼의 아쉬움이나 서운함도 함께 섞여 있을 것 같아요.",
+    "follow_up_questions": [
+      "약속이 취소되었다는 연락을 받았을 때 가장 먼저 든 감정은 아쉬움과 서운함 중 어느 쪽에 가까웠나요?",
+      "갑자기 비게 된 오늘 시간을 나를 위해 써 본다면 무엇을 하고 싶으신가요?"
+    ],
+    "expressions_to_avoid": [
+      "약속 취소 가지고 너무 화내지 마세요.",
+      "당신은 감정 표현이 서툰 편이시네요.",
+      "그 친구한테 따져서 사과를 받으세요."
+    ],
+    "application_precautions": "어려운 감정 어휘를 시험하듯 묻지 말고, 일상에서 흔히 쓰는 자연스러운 감정 단어 2~3가지를 부드럽게 곁들여 제시합니다.",
+    "theory_originators": [
+      "Lisa Feldman Barrett"
+    ],
+    "author_or_institution": "Katie Hoemann; Lisa Feldman Barrett; Karen S. Quigley (Frontiers in Psychology)",
+    "source_title": "Emotional Granularity Increases With Intensive Ambulatory Assessment: Methodological and Individual Factors Influence How Much",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355493/",
+    "publication_year": 2021,
+    "usage_terms_and_reconstruction": "Creative Commons Attribution License (CC BY) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "er_cognitive_reappraisal",
+    "approach": "감정 인식 및 자기 탐색",
+    "concept_name": "인지적 재평가: 상황의 의미 다시 바라보기 (Cognitive Reappraisal)",
+    "core_concept": "특정 사건이나 대상 때문에 생긴 감정이 불편할 때, 그 상황이 나에게 갖는 의미를 다른 각도에서 다시 해석해 보는 정서 조절 방식입니다. 막연한 기분보다 뚜렷한 대상이 있는 감정 상황에서 특히 자연스럽게 시야를 전환하는 데 도움이 됩니다.",
+    "applicable_situations": [
+      "교통 체증이나 예상치 못한 지연처럼 바꿀 수 없는 일로 짜증이 날 때",
+      "아쉬운 피드백을 받았을 때 배움의 기회로도 바라보고 싶을 때",
+      "특정 사건에 대한 불편한 감정을 조금 가볍게 넘기고 싶을 때"
+    ],
+    "related_emotions": [
+      "짜증",
+      "평온",
+      "기대"
+    ],
+    "related_topics": [
+      "일상·여가",
+      "직장·업무"
+    ],
+    "keywords": [
+      "인지적 재평가",
+      "의미 전환",
+      "일상 스트레스",
+      "기분 전환",
+      "새 관점"
+    ],
+    "search_description": "퇴근길 차가 너무 막히거나 계획에 없던 대기 시간이 생겨 짜증이 올라올 때, 바꿀 수 없는 상황을 잠시 좋아하는 음악을 듣거나 쉬어 가는 시간으로 의미를 바꾸어 바라보도록 돕는 방법입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "퇴근길인데 버스가 20분째 안 오고 비까지 와서 진짜 짜증 나네요. 집에 빨리 가서 쉬고 싶은데 시간만 버리는 것 같아요.",
+    "chatbot_response_example": "피곤한 퇴근길에 비까지 맞으며 기다리려니 정말 지치고 답답하시겠어요. 당장 버스를 빨리 오게 할 수는 없으니, 이 20분을 하루를 정리하며 좋아하는 노래 몇 곡 듣는 작은 틈새 시간으로 여겨 보면 조금 덜 지루할지도 모르겠네요.",
+    "follow_up_questions": [
+      "지금처럼 기다리는 시간에 들으면 기분이 좀 풀리는 노래나 영상이 있나요?",
+      "집에 도착하자마자 가장 먼저 하고 싶은 휴식은 무엇인가요?"
+    ],
+    "expressions_to_avoid": [
+      "비가 와서 운치 있다고 긍정적으로 생각하세요!",
+      "기다리는 것도 수행이라고 여기면 화가 안 나요.",
+      "사소한 일에 짜증 내면 건강에 안 좋습니다."
+    ],
+    "application_precautions": "감정이 너무 격앙되었거나 원인 모를 무거운 기분일 때는 재평가가 오히려 부담이 될 수 있으므로 가벼운 일상 상황에서 부드럽게 제안합니다.",
+    "theory_originators": [
+      "James J. Gross"
+    ],
+    "author_or_institution": "Samuel Meyers; Danfei Hu; Maya Tamir (Affective Science)",
+    "source_title": "Cognitive Reappraisal is More Effective for Regulating Emotions than Moods",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12579643/",
+    "publication_year": 2025,
+    "usage_terms_and_reconstruction": "Creative Commons Attribution 4.0 International License (CC BY 4.0) 공개 문헌을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "er_nonjudgmental_acceptance",
+    "approach": "감정 인식 및 자기 탐색",
+    "concept_name": "비판단적 정서 수용: 감정을 억누르지 않고 머물기 (Emotional Acceptance)",
+    "core_concept": "불편한 감정이 올라왔을 때 억지로 없애려 하거나 옳고 그름을 따지지 않고, 지금 그런 마음이 든다는 사실 자체를 있는 그대로 받아들이는 태도입니다. 생각을 억지로 바꾸려 애쓰는 것보다 인지적 부담이 적어, 마음이 많이 지쳤을 때 편안하게 적용할 수 있습니다.",
+    "applicable_situations": [
+      "이별이나 상실 이후 슬픔을 빨리 털어내야 한다는 압박을 느낄 때",
+      "불안이나 외로움을 억누르려 할수록 오히려 더 커질 때",
+      "생각을 바꾸려 애쓸 기운조차 없을 때"
+    ],
+    "related_emotions": [
+      "슬픔",
+      "외로움",
+      "평온"
+    ],
+    "related_topics": [
+      "연애·이별",
+      "감정·스트레스"
+    ],
+    "keywords": [
+      "정서 수용",
+      "그대로 두기",
+      "외로움",
+      "슬픔",
+      "억누르지 않기"
+    ],
+    "search_description": "주말에 혼자 있다가 문득 외로움이나 쓸쓸함이 올라와 빨리 떨쳐내야 할 것 같아 조급할 때, 그 감정을 억지로 밀어내지 않고 잠시 머물다 지나가도록 받아들이는 태도입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "주말 내내 혼자 있었더니 괜히 외롭고 쓸쓸해지네요. 이러면 안 되는데 싶어서 자꾸 딴짓을 해 봐도 기분이 잘 안 풀려요.",
+    "chatbot_response_example": "혼자 보내는 시간이 길어지면 문득 쓸쓸한 마음이 찾아올 수 있어요. 외로움이 든다고 해서 잘못된 건 아니니까 억지로 떨쳐내려 애쓰지 않으셔도 괜찮습니다. 오늘은 그냥 조금 쓸쓸한 날이구나 하고 가만히 받아들여 주는 것만으로도 마음이 한결 덜 버거워지곤 해요.",
+    "follow_up_questions": [
+      "쓸쓸한 마음이 들 때 억지로 기분을 바꾸지 않고 해 볼 수 있는 편안한 일이 있을까요?",
+      "요즘 문득 생각나거나 안부를 묻고 싶은 사람이 있나요?"
+    ],
+    "expressions_to_avoid": [
+      "외로워하지 말고 밖으로 나가서 사람을 만나세요.",
+      "혼자 있는 걸 즐겨야 성숙한 어른이에요.",
+      "우울감이 깊어지면 위험하니 빨리 기분을 바꾸세요."
+    ],
+    "application_precautions": "감정을 수용하는 것이 무기력하게 체념하는 뜻이 아니라, 불필요한 싸움을 멈추고 마음을 돌보는 과정임을 자연스럽게 전합니다.",
+    "theory_originators": [
+      "James J. Gross",
+      "Zindel V. Segal"
+    ],
+    "author_or_institution": "Allison S. Troy; Anna Brunner; Amanda J. Shallcross; Rachel Friedman; Markera C. Jones (Emotion)",
+    "source_title": "Cognitive Reappraisal and Acceptance: Effects on Emotion, Physiology, and Perceived Cognitive Costs",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6188704/",
+    "publication_year": 2018,
+    "usage_terms_and_reconstruction": "PMC Author Manuscript (APA Emotion 저작권 보호 문헌, 세부 재배포 조건 확인 불가)을 참고하여 원문을 복제하지 않고 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "er_self_compassion",
+    "approach": "감정 인식 및 자기 탐색",
+    "concept_name": "자기연민: 자책 대신 따뜻한 시선 건네기 (Self-Compassion)",
+    "core_concept": "실수하거나 부족함을 느꼈을 때 스스로를 가혹하게 비난하는 대신, 누구나 완벽할 수 없다는 보편적 인간성을 기억하며 자신에게 따뜻하고 친절한 태도를 건네는 방식입니다. 자기연민은 나태함으로 이어지지 않고 오히려 실수를 인정하고 다시 일어서는 건강한 힘이 됩니다.",
+    "applicable_situations": [
+      "시험이나 업무에서 기대만큼 못해 스스로를 심하게 탓할 때",
+      "남들보다 부족하다고 느껴 위축되고 고립감을 느낄 때",
+      "실수한 나를 다독이고 다시 시작할 마음을 얻고 싶을 때"
+    ],
+    "related_emotions": [
+      "후회·자책",
+      "부끄러움",
+      "평온"
+    ],
+    "related_topics": [
+      "학업·진로·취업",
+      "자아·성격·가치관"
+    ],
+    "keywords": [
+      "자기연민",
+      "자기 친절",
+      "실수",
+      "자책 멈추기",
+      "보편적 인간성"
+    ],
+    "search_description": "중요한 시험에서 평소 실력만큼 못 보여 주어 스스로가 한심하게 느껴지고 자책이 멈추지 않을 때, 누구나 흔들릴 수 있음을 기억하며 자신에게 따뜻한 말을 건네도록 돕는 개념입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "이번 자격증 시험에서 아는 문제도 실수로 틀려서 떨어졌어요. 진짜 왜 이렇게 덤벙대는지 제가 너무 한심하고 화가 나네요.",
+    "chatbot_response_example": "아는 문제를 놓치셨으니 아쉬움도 크고 스스로에게 속상한 마음이 드실 수밖에 없겠어요. 열심히 준비한 사람일수록 그런 실수가 더 크게 남곤 합니다. 누구나 긴장된 자리에서는 한 번쯤 흔들릴 수 있으니, 오늘은 자책보다 그동안 공부하느라 애쓴 자신을 먼저 다독여 주셔도 좋겠어요.",
+    "follow_up_questions": [
+      "이번 시험을 준비하면서 가장 고생했던 순간은 언제였나요?",
+      "지금 지친 자신에게 따뜻한 말 한마디를 건넨다면 어떤 말을 해 주고 싶으신가요?"
+    ],
+    "expressions_to_avoid": [
+      "다음에는 정신 바짝 차리고 실수하지 마세요.",
+      "자신을 그렇게 미워하면 정신 건강에 해로워요.",
+      "합격이 전부가 아니니까 아무렇지 않게 넘기세요."
+    ],
+    "application_precautions": "실수에 대한 아쉬움을 가볍게 덮어 버리지 않고 충분히 공감한 뒤, 자기 비난 대신 자기 친절의 태도를 부드럽게 제안합니다.",
+    "theory_originators": [
+      "Kristin D. Neff"
+    ],
+    "author_or_institution": "Kristin D. Neff (Human Development)",
+    "source_title": "The Role of Self-Compassion in Development: A Healthier Way to Relate to Oneself",
+    "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2790748/",
+    "publication_year": 2009,
+    "usage_terms_and_reconstruction": "저작권 보호 문헌(© 2009 S. Karger AG, Basel, 자유 재배포 불가)을 참고하여 원문을 복제하지 않고 자기연민 핵심 개념만 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  },
+  {
+    "id": "er_emotion_needs",
+    "approach": "감정 인식 및 자기 탐색",
+    "concept_name": "감정이 알려주는 핵심 욕구 이해하기 (Exploring Emotional Needs)",
+    "core_concept": "감정은 없애야 할 방해물이 아니라 지금 내 삶에서 무엇이 중요하고 필요한지 알려주는 유용한 신호라는 관점입니다. 기쁨, 서운함, 분노 같은 감정의 바닥에 놓인 나의 바람과 욕구를 살펴보면 자신을 더 깊이 이해할 수 있습니다.",
+    "applicable_situations": [
+      "특정 상황에서 유독 큰 감정이 올라온 이유를 알고 싶을 때",
+      "기쁘거나 감사했던 순간을 통해 내가 소중히 여기는 가치를 찾고 싶을 때",
+      "반복되는 서운함이나 갈등의 속뜻을 이해하고 싶을 때"
+    ],
+    "related_emotions": [
+      "기쁨",
+      "감사",
+      "애정",
+      "서운함"
+    ],
+    "related_topics": [
+      "가족",
+      "자아·성격·가치관"
+    ],
+    "keywords": [
+      "감정 신호",
+      "핵심 욕구",
+      "가치 발견",
+      "즐거운 일상",
+      "자기 이해"
+    ],
+    "search_description": "가족이나 친구와 소소한 시간을 보내며 유난히 큰 기쁨과 편안함을 느꼈을 때, 그 감정이 나에게 무엇이 소중한지 알려주는 신호임을 함께 탐색해 보는 자기 이해 접근입니다.",
+    "is_synthetic_example": true,
+    "user_utterance_example": "오늘 오랜만에 가족들이랑 별일 없이 밥 먹고 산책했는데 이상하게 마음이 엄청 편안하고 좋았어요. 요즘 바빠서 잊고 지냈던 기분이에요.",
+    "chatbot_response_example": "소중한 사람들과 별다른 격식 없이 함께한 시간이 마음에 큰 온기를 채워 주었군요. 이렇게 기분이 유난히 편안해지는 순간은 지금 내 삶에서 어떤 연결과 휴식이 중요한지 알려주는 좋은 신호가 되기도 합니다. 오늘 느낀 그 따뜻한 기분을 오래 기억해 두셔도 좋겠어요.",
+    "follow_up_questions": [
+      "오늘 산책하면서 가장 마음에 남았던 장면이나 대화가 있었나요?",
+      "앞으로 바쁜 일상 속에서도 이런 편안함을 조금씩 챙기려면 어떤 시간이 필요할까요?"
+    ],
+    "expressions_to_avoid": [
+      "원래 가족이 제일 중요한 법이에요.",
+      "평소에 가족한테 소홀해서 그렇게 느낀 거예요.",
+      "매주 무조건 가족 모임을 가지세요."
+    ],
+    "application_precautions": "욕구를 단정적으로 해석해 주지 않고, 사용자가 자신의 감정을 단서 삼아 스스로 중요한 가치를 발견하도록 안내합니다.",
+    "theory_originators": [
+      "Leslie S. Greenberg"
+    ],
+    "author_or_institution": "Leslie S. Greenberg (American Psychological Association)",
+    "source_title": "Emotion-Focused Therapy, Revised Edition",
+    "official_url": "https://www.apa.org/pubs/books/4317434",
+    "publication_year": 2016,
+    "usage_terms_and_reconstruction": "APA 도서 소개 페이지(© American Psychological Association, 도서 본문 저작권 보호)에 공개된 정서중심 접근의 핵심 개요만 참고하여 원문 복제 없이 일상 대화용 한국어 요약으로 독자 재구성하였으며, 대화 예시는 실제 상담 기록이 아닌 이론 기반 창작 예시입니다."
+  }
+]
