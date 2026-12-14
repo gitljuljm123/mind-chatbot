@@ -104,7 +104,7 @@ async function type(text) {
 }
 
 async function layout() {
-  assert.equal(await run(`["html","body","#scroll-area","#messages",".card","#test-list","#analysis-panel","#analysis-details","#analysis-emotion",".emotion-scores",".token-table",".bar"].every(
+  assert.equal(await run(`["html","body","#scroll-area","#messages",".card","#test-list","#analysis-panel","#analysis-details","#analysis-emotion",".evidence-list","#analysis-fusion",".emotion-scores",".token-table",".bar"].every(
     s => [...document.querySelectorAll(s)].every(n => n.scrollWidth <= n.clientWidth + 1)
   )`), true, "가로 넘침");
 }
@@ -115,12 +115,22 @@ async function checkEmotion() {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }),
   });
   assert.equal(response.status, 200);
-  const { emotion_classification: emotion } = await response.json();
+  const { emotion_classification: emotion, emotion_lexicon: hits, emotion_fusion: fusion } = await response.json();
+  assert.ok(await run("by('#analysis-fusion').textContent").then(value => value.includes(fusion.summary)));
+  assert.equal(await run("count('#analysis-lexicon details')"), hits?.length ?? 0);
+  assert.equal(await run("count('#analysis-context .cue-row')"), hits?.length ?? 0);
+  if (hits?.length) {
+    await click("#analysis-lexicon summary");
+    assert.ok(await run("by('#analysis-lexicon details').open"));
+    assert.ok((await run("by('#analysis-lexicon').textContent")).includes(hits[0].term));
+  } else {
+    assert.match(await run("by('#analysis-lexicon').textContent"), /미연결|탐지된 표현 없음/);
+  }
   const method = await run("by('#emotion-method').textContent");
   if (emotion === null) {
     assert.ok(!process.argv.includes("--require-model"), "로컬 모델이 연결되지 않았습니다.");
     assert.equal(method, "모델 미연결");
-    assert.equal(await run("count('#analysis-emotion .tags, .emotion-details')"), 0);
+    assert.equal(await run("count('#analysis-emotion .tags, #analysis-emotion .emotion-details')"), 0);
     return;
   }
   assert.equal(method, "TF-IDF + SVM");
@@ -132,9 +142,9 @@ async function checkEmotion() {
   assert.equal(await run("count('.emotion-scores dd')"), 44);
   assert.equal(await run("count('.emotion-scores .positive')"), emotion.labels.length);
   assert.doesNotMatch(await run("by('.emotion-scores').textContent"), /%/);
-  await click(".emotion-details summary");
-  assert.ok(await run("by('.emotion-details').open"));
-  assert.match(await run("by('.emotion-details').textContent"), /확률/);
+  await click("#analysis-emotion .emotion-details summary");
+  assert.ok(await run("by('#analysis-emotion .emotion-details').open"));
+  assert.match(await run("by('#analysis-emotion .emotion-details').textContent"), /확률/);
   await layout();
 }
 
@@ -201,6 +211,11 @@ async function checkAnalysis() {
   await enter();
   await wait("by('progress')?.value === 2");
   assert.equal(await run("by('#analysis-source .negation').textContent"), "지 않아요");
+  if (await run("count('#analysis-lexicon details')")) {
+    assert.equal(await run("count('#analysis-source .denied')"), 1);
+    assert.match(await run("by('#analysis-context').textContent"), /부정/);
+    assert.equal(await run("count('#analysis-fusion .tags span')"), 0);
+  }
   await checkEmotion();
   await click(".back");
   assert.equal(await run("count('.inspect')"), 3);
@@ -236,7 +251,7 @@ async function checkAnalysis() {
   await layout();
   await click("#close-analysis");
   await click("#mobile-new");
-  assert.equal(await run("count('#analysis-history option') + count('#analysis-tokens tr') + count('#analysis-emotion > *')"), 0);
+  assert.equal(await run("count('#analysis-history option') + count('#analysis-tokens tr') + count('#analysis-emotion > *, #analysis-lexicon > *, #analysis-context > *, #analysis-fusion > *')"), 0);
   await viewport(1440, 900);
   await click("#toggle-analysis");
   await click("#new-chat");

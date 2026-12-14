@@ -2,7 +2,9 @@
 
 한국어 대화와 심리테스트를 통해 일상을 돌아보는 인공지능 언어학 기말 프로젝트입니다. 흰색과 녹색을 사용한 로컬 웹 앱으로, 일반 대화와 심리테스트를 비슷한 비중으로 구성했습니다. 재미와 자기 탐색을 위한 활동이며 의료 상담이나 진단을 제공하지 않습니다.
 
-**4차 개발**에서 KOTE 댓글 4만 건으로 Kiwi 형태소 기반 TF-IDF + SVM 다중 감정 분류기를 학습했습니다. 오른쪽 **언어 분석** 패널에서 현재 문장의 감정 추정, 형태소와 품사, 핵심 단어, 부정·강도·대조·시간 표현을 확인할 수 있습니다. 일반 채팅은 개발 모드의 고정 두 문장을 유지합니다. 감정 사전, 주제 분류, 임베딩, RAG, 개인화 추천과 외부 AI 호출은 실행하지 않습니다.
+**5차 개발**에서 프로젝트 자체 감정 어휘 사전 v1.0을 연결했습니다. 오른쪽 패널의 종합 감정 분석은 사전과 모델의 공통 후보, 부정·시간·주체 등 판단 근거를 보여 줍니다. [5차 인수인계](docs/phase5-handoff.md)와 [검증 결과](docs/phase5-validation.md)에 실제 출력과 한계를 정리했습니다.
+
+4차 개발에서 KOTE 댓글 4만 건으로 Kiwi 형태소 기반 TF-IDF + SVM 다중 감정 분류기를 학습했습니다. 오른쪽 **언어 분석** 패널에서 현재 문장의 감정 추정, 형태소와 품사, 핵심 단어, 부정·강도·대조·시간 표현을 확인할 수 있습니다. 일반 채팅은 개발 모드의 고정 두 문장을 유지합니다. 주제 분류, 임베딩, RAG, 개인화 추천과 외부 AI 호출은 실행하지 않습니다.
 
 [4차 인수인계 및 예문 10개](docs/phase4-handoff.md) · [학습, 전체 매핑과 성능](docs/emotion-model.md) · [모델 평가 JSON](reports/emotion_metrics.json) · [레이블별 지표 CSV](reports/emotion_classification_report.csv)
 
@@ -13,10 +15,10 @@
 프로젝트 루트의 PowerShell에서 실행하세요. 기존 Windows x64, Python 3.13.3 가상환경을 사용합니다.
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8002 --no-access-log
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8003 --no-access-log
 ```
 
-브라우저에서 [마음의 언어](http://127.0.0.1:8002/)를 여세요. 종료할 때는 터미널에서 Ctrl+C를 누르세요. 다른 포트를 쓰면 주소도 함께 바꿔 주세요.
+브라우저에서 [마음의 언어](http://127.0.0.1:8003/)를 여세요. 종료할 때는 터미널에서 Ctrl+C를 누르세요. 다른 포트를 쓰면 주소도 함께 바꿔 주세요.
 
 기존 PC에 학습 모델이 있으면 위 명령만 실행하세요. 처음 설치하거나 3차 버전에서 넘어왔다면 아래 의존성을 먼저 설치하세요. 직접 의존성은 FastAPI, Uvicorn, Pydantic, python-dotenv, kiwipiepy, scikit-learn, joblib입니다. API 키는 필요 없습니다.
 
@@ -56,7 +58,9 @@ if (-not (Test-Path -LiteralPath .venv)) { py -3.13 -m venv .venv }
 5. **숲속에서 발견한 집**의 문장 답변도 같은 방식으로 표시합니다. 버튼 선택, 선택형 테스트 답변, 번호만 적은 입력은 최근 문장을 덮어쓰지 않습니다. 이전 사용자 말풍선의 파형 버튼이나 패널의 메시지 목록에서 과거 결과를 조회할 수 있습니다.
 6. 같은 문장이 현재 화면에 남아 있으면 그 결과를 재사용합니다. 이전 문항으로 돌아가 삭제한 말풍선은 조회 목록에서도 제외됩니다. 새 대화와 새로고침으로 분석 기록도 초기화됩니다.
 
-**감정 분석**에서 상위 감정과 세부 감정을 구분하고 **모델 결정 점수 보기**로 44개 원점수를 확인하세요. 예를 들어 `기쁘지만 한편으로는 걱정돼요.`의 이번 실측 결과는 불안/걱정과 기쁨입니다. 여러 레이블이 한꺼번에 나오며 ‘없음’도 독립적으로 예측됩니다. 학습한 표현이 없거나 기준을 넘는 레이블이 없으면 판단을 보류합니다. 점수는 확률이나 감정 강도를 뜻하지 않습니다. 사용자의 실제 감정을 확정할 수 없으며 평범한 문장이나 부정문을 잘못 분류할 수 있습니다.
+**종합 감정 분석**에서 후보와 판단 근거를 확인하세요. `전혀 슬프지 않아요.`를 보내면 ‘슬프다’가 부정되어 종합 판단을 보류합니다. `요즘 너무 외로워요.`는 사전에서 외로움을 찾고 KOTE 대응 항목이 없음을 표시합니다. 감정 어휘를 펼치면 원문 위치와 형태소가 보입니다. 사전은 ChatGPT를 활용해 작성한 프로젝트 초안이며 전문 검증 자료가 아닙니다. [사전 안내](MAEUM_README.md)를 참고하세요.
+
+**머신러닝 감정 분류**에서 상위 감정과 세부 감정을 구분하고 **모델 결정 점수 보기**로 44개 원점수를 확인하세요. 예를 들어 `기쁘지만 한편으로는 걱정돼요.`의 이번 실측 결과는 불안/걱정과 기쁨입니다. 여러 레이블이 한꺼번에 나오며 ‘없음’도 독립적으로 예측됩니다. 학습한 표현이 없거나 기준을 넘는 레이블이 없으면 판단을 보류합니다. 점수는 확률이나 감정 강도를 뜻하지 않습니다. 사용자의 실제 감정을 확정할 수 없으며 평범한 문장이나 부정문을 잘못 분류할 수 있습니다.
 
 선택 인식에서는 번호, 문구, 별칭을 먼저 검사합니다. 단일 선택에서 더 확인이 필요하면 Kiwi로 희망 표현과 동작 전체를 비교합니다. 예를 들어 `산책하고 싶어요`는 산책, `산책보다는 집에서 쉬고 싶어요`는 휴식으로 연결됩니다. `산책하고 싶지 않아요`처럼 부정이 있거나 대상을 특정하기 어려운 표현은 다시 확인합니다. 모든 문장의 의미와 부정 범위를 판정하지는 않습니다.
 
@@ -102,7 +106,9 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -D
 | `GET /api/tests` | `categories`, 소개와 문항을 담은 `tests` 반환. 배점과 결과 매핑은 제외 |
 | `POST /api/tests/{test_id}/answer` | 이전 답변과 현재 답변 검증, 선택 인식, 마지막 문항에서 결과 계산 |
 
-독립 분석 API는 원문 그대로 1~2,000자 문자열을 받으며 공백만 있는 값, 잘못된 타입과 추가 필드는 422로 거부합니다. 응답은 `text`, `sentences`, `morphology`, `keywords`, `linguistic_expressions`, `emotion_classification`, `modules`로 구성됩니다. 미연결 모듈은 `null`입니다. 채팅과 테스트의 기존 응답 형식은 쿼리 옵션을 생략하면 유지됩니다. 채팅·자유 응답에서 단순 번호 전송 시 `analysis`는 `null`입니다. 선택형은 분석 필드를 추가하지 않습니다.
+독립 분석 API는 원문 그대로 1~2,000자 문자열을 받으며 공백만 있는 값, 잘못된 타입과 추가 필드는 422로 거부합니다. 응답은 `text`, `sentences`, `morphology`, `keywords`, `linguistic_expressions`, `emotion_classification`, `emotion_lexicon`, `emotion_context`, `emotion_fusion`, `modules`로 구성됩니다. 미연결 모듈은 `null`입니다. 채팅과 테스트의 기존 응답 형식은 쿼리 옵션을 생략하면 유지됩니다. 채팅·자유 응답에서 단순 번호 전송 시 `analysis`는 `null`입니다. 선택형은 분석 필드를 추가하지 않습니다.
+
+사전 일치 목록 `emotion_lexicon`과 문맥 목록 `emotion_context`는 같은 순서입니다. 빈 배열은 탐지 없음, `null`은 해당 자료 미연결입니다. `emotion_fusion`에는 후보와 공통 항목, 복합 표현 여부, 판단 사유가 담깁니다. 모델 없이도 사전과 문맥 분석은 동작합니다.
 
 연결 시 `modules.emotion_classification`은 `kote-linear-svc-v1`이며 `emotion_classification`에 `model`, `method`, `labels`, `groups`, `scores`, `abstained`, `abstention_reason`, `no_emotion`이 있습니다. 미연결 시 두 값이 모두 `null`입니다. [필드 설명과 API 확인법](docs/phase4-handoff.md)을 참고하세요.
 
@@ -133,7 +139,7 @@ Python 테스트는 임시 로컬 서버로 API와 정적 경로를 검증하고
 브라우저 검증은 선택 사항입니다. Windows에 Chrome과 Node.js 22가 있으면 서버가 실행되는 동안 별도 PowerShell에서 아래 명령을 실행합니다. 다른 포트를 사용한다면 숫자를 바꾸세요. Chrome 경로가 다르면 `CHROME_PATH` 환경변수로 실행 파일을 지정합니다.
 
 ```powershell
-node tests/browser.mjs 8002 --require-model
+node tests/browser.mjs 8003 --require-model
 ```
 
 미연결 환경도 검증하려면 `--require-model`을 생략하세요. 별도의 임시 프로필에서 데스크톱과 모바일 크기로 전송, 키 입력, 오류 복구, 테스트 시작·수정·중단·이어 하기, 중복 클릭, 결과, 초기화를 확인합니다. 앱 실행 자체에는 Node.js가 필요 없습니다.
@@ -152,6 +158,7 @@ node tests/browser.mjs 8002 --require-model
 | `backend/nlp/choice_matching.py` | 번호·선택지 문구·별칭 및 형태소 기반 선택 인식 |
 | `scripts/kote.py`, `scripts/train_emotion_model.py` | KOTE 검사, 학습, 평가와 저장 |
 | `backend/nlp/emotion_features.py`, `classification.py` | 공통 형태소 전처리, 로컬 모델 검증·재사용, 점수와 그룹 변환 |
+| `backend/nlp/emotion_lexicon.py`, `emotion_context.py`, `emotion_fusion.py` | 사전 매칭, 문맥, KOTE 비교와 종합 판단 |
 | `data/emotions/*.json` | KOTE ID별 이름과 변경 가능한 서비스용 감정 그룹 |
 | `frontend/js/analysis.js` | 현재 페이지의 분석 기록과 감정 태그, 점수 보기 |
 | `backend/nlp/embeddings.py` | 향후 문장 임베딩 인터페이스 |

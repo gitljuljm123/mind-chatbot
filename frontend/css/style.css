@@ -540,6 +540,15 @@ progress::-moz-progress-bar { background: var(--green); }
 #analysis-panel .intensifier { --accent: #875818; --tint: var(--gold-bg); }
 #analysis-panel .mitigator, #analysis-panel .contrast { --accent: #59498b; --tint: var(--violet-bg); }
 #analysis-panel .time, #analysis-panel .frequency { --accent: #245e81; --tint: var(--sky-bg); }
+#analysis-panel .lexeme { --accent: var(--green-dark); --tint: var(--mint); border-bottom: 2px solid var(--green); }
+#analysis-panel .denied { --accent: #9d354c; --tint: var(--rose-bg); border-bottom: 1px dashed var(--accent); color: var(--accent); }
+#analysis-panel #analysis-lexicon .denied { color: #9d354c; }
+.evidence-list { max-height: 15em; overflow: auto; }
+.evidence-list details:first-child { margin-top: 0; }
+.evidence-list .analysis-note { margin-top: 4px; }
+.cue-row, .fusion-text { font-size: 13px; color: var(--secondary); line-height: 1.75; }
+.cue-row + .cue-row, #analysis-fusion .tags + p { margin-top: 8px; }
+#analysis-fusion .tags { margin-top: 0; flex-wrap: wrap; }
 #analysis-emotion h4 { margin: 12px 0 6px; font-size: 12px; font-weight: 500; color: var(--secondary); }
 #analysis-emotion .tags { gap: 5px; margin-top: 0; }
 #analysis-emotion .tags span { max-width: 100%; font-size: 13px; padding: 4px 9px; }

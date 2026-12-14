@@ -3,6 +3,9 @@
 import re
 
 from backend.nlp.classification import classify_emotion
+from backend.nlp.emotion_context import analyze_context
+from backend.nlp.emotion_fusion import fuse
+from backend.nlp.emotion_lexicon import detect
 from backend.nlp.expressions import detect_expressions
 from backend.nlp.keywords import extract_keywords
 from backend.nlp.morphology import analyzer
@@ -12,16 +15,24 @@ from backend.schemas.language import LanguageAnalysis
 def analyze_text(text: str) -> LanguageAnalysis:
     sentences, tokens = analyzer.analyze(text)
     emotion = classify_emotion(tokens)
+    expressions = detect_expressions(text, sentences, tokens)
+    hits = detect(text, sentences, tokens)
+    contexts = analyze_context(text, sentences, tokens, expressions, hits)
     return LanguageAnalysis(
         text=text,
         sentences=sentences,
         morphology=tokens,
         keywords=extract_keywords(tokens),
-        linguistic_expressions=detect_expressions(text, sentences, tokens),
+        linguistic_expressions=expressions,
+        emotion_lexicon=hits, emotion_context=contexts,
+        emotion_fusion=fuse(emotion, hits, contexts),
         emotion_classification=emotion,
         modules={
             "morphology": "kiwi", "keywords": "rules", "linguistic_expressions": "rules",
-            "emotion_lexicon": None, "emotion_classification": emotion.model if emotion else None,
+            "emotion_lexicon": "maeum_v1" if hits is not None else None,
+            "emotion_context": "rules" if contexts is not None else None,
+            "emotion_fusion": "rules" if contexts is not None else None,
+            "emotion_classification": emotion.model if emotion else None,
             "topic_classification": None,
             "embeddings": None, "test_recommendation": None, "rag_retrieval": None,
         },

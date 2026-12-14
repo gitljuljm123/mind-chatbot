@@ -49,6 +49,38 @@ class EmotionClassification(BaseModel):
     no_emotion: bool
 
 
+class LexiconHit(BaseModel):
+    id: str
+    text: str
+    term: str
+    kind: Literal["noun", "predicate", "phrase"]
+    labels: list[str]
+    emotions: list[str]
+    start: int
+    length: int
+    token_indices: list[int]
+    context_required: bool
+    internal_operator: bool = False
+    evidence: str
+
+
+class EmotionContext(BaseModel):
+    start: int
+    flags: list[str]
+    cues: dict[str, list[str]]
+    time: Literal["past", "current", "unknown"]
+    subject: Literal["third_party", "self", "unknown"]
+
+
+class EmotionFusion(BaseModel):
+    comparison: str
+    candidates: list[str]
+    matched: list[str]
+    mixed: bool
+    reasons: list[str]
+    summary: str
+
+
 class LanguageAnalysis(BaseModel):
     text: str
     sentences: list[Sentence]
@@ -56,4 +88,7 @@ class LanguageAnalysis(BaseModel):
     keywords: list[str]
     linguistic_expressions: list[Expression]
     emotion_classification: EmotionClassification | None = None
+    emotion_lexicon: list[LexiconHit] | None = None
+    emotion_context: list[EmotionContext] | None = None
+    emotion_fusion: EmotionFusion
     modules: dict[str, str | None]

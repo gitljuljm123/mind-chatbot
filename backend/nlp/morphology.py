@@ -69,6 +69,14 @@ class KiwiAnalyzer:
         self._kiwi = None
         self._lock = Lock()
 
+    def dictionary_tokens(self, terms: list[str]) -> list[list[Token]]:
+        """공개 사전의 초기 인덱싱에만 같은 Kiwi로 일괄 분석한다."""
+        with self._lock:
+            if self._kiwi is None:
+                self._kiwi = Kiwi(num_workers=1)
+            return [[Token(t.form, t.tag, pos_name(t.tag), t.start, t.len, t.lemma) for t in row]
+                    for row in self._kiwi.tokenize(terms)]
+
     def analyze(self, text: str) -> tuple[list[Sentence], list[Token]]:
         with self._lock:
             if self._kiwi is None:

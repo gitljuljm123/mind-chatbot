@@ -21,7 +21,17 @@ function showSource(data) {
   const source = $("#analysis-source");
   source.replaceChildren();
   let cursor = 0;
-  for (const item of data.linguistic_expressions) {
+  const marks = [...data.linguistic_expressions];
+  for (const [i, hit] of (data.emotion_lexicon ?? []).entries()) {
+    const flags = data.emotion_context?.[i].flags ?? [];
+    const negative = flags.includes("negated") || flags.includes("review_negation");
+    // 겹치는 부분은 기존 언어 표현 색상을 우선한다.
+    if (!data.linguistic_expressions.some(e =>
+      e.start < hit.start + hit.length && hit.start < e.start + e.length)) {
+      marks.push({ ...hit, type: negative ? "lexeme denied" : "lexeme" });
+    }
+  }
+  for (const item of marks.sort((a, b) => a.start - b.start)) {
     if (item.start < cursor) continue;
     source.append(chars.slice(cursor, item.start).join(""), element("mark", item.type, item.text));
     cursor = item.start + item.length;
@@ -65,6 +75,59 @@ function showExpressions(data) {
     if (!items.childElementCount) items.append(element("span", "none", "없음"));
     row.append(items);
     block.append(row);
+  }
+}
+
+const comparisonNames = {
+  overlap: "공통 후보 있음", different: "후보가 다름", unmapped: "대응 항목 없음",
+  model_only: "모델만 탐지", lexicon_only: "사전만 탐지", insufficient: "근거 부족",
+  withheld: "문맥상 보류", model_unavailable: "모델 미연결", lexicon_unavailable: "사전 미연결",
+  context_unavailable: "규칙 미연결",
+};
+const cueNames = {
+  context: "문맥 확인", negated: "부정", neg_hint: "부정 단서", review_negation: "부정 범위 확인",
+  internal_operator: "표현 내부 부정", boost: "강조", soft: "완화", contrast: "대조",
+  coexist: "병렬", past: "과거", current: "현재", third_party: "제3자 가능성",
+  self: "1인칭 단서", reported: "전언", uncertain: "불확실",
+};
+
+function showEvidence(data) {
+  const fusion = $("#analysis-fusion");
+  const words = $("#analysis-lexicon");
+  const context = $("#analysis-context");
+  for (const node of [fusion, words, context]) {
+    node.replaceChildren();
+    node.scrollTop = 0;
+  }
+  const { emotion_fusion: result, emotion_lexicon: hits, emotion_context: contexts } = data;
+  $("#fusion-status").textContent = comparisonNames[result?.comparison] ?? "미연결";
+  if (result) {
+    const tags = element("div", "tags");
+    for (const name of result.candidates) tags.append(element("span", "", name));
+    if (result.candidates.length) fusion.append(tags);
+    if (result.mixed) fusion.append(element("p", "analysis-note", "서로 다른 감정 표현이 함께 나타났어요."));
+    fusion.append(element("p", "fusion-text", result.summary));
+    if (result.reasons.length) {
+      const evidence = element("details", "emotion-details");
+      evidence.append(element("summary", "", "판단 근거 보기"));
+      for (const reason of result.reasons) evidence.append(element("p", "analysis-note", reason));
+      fusion.append(evidence);
+    }
+  }
+  if (!hits?.length) words.append(element("p", "none", hits ? "탐지된 표현 없음" : "사전 미연결"));
+  if (!contexts?.length) context.append(element("p", "none", contexts ? "분석할 표현 없음" : "문맥 분석 미연결"));
+  const kinds = { noun: "명사", predicate: "용언", phrase: "관용·간접 표현" };
+  for (const [i, hit] of (hits ?? []).entries()) {
+    const ctx = contexts?.[i];
+    const item = element("details", "emotion-details");
+    const label = element("summary", "", hit.text + " → " + hit.term);
+    if (ctx?.flags.some(f => f === "negated" || f === "review_negation")) label.classList.add("denied");
+    item.append(label, element("p", "analysis-note", hit.id + " · " + hit.evidence +
+      " · 시작 " + hit.start + " · 길이 " + hit.length));
+    words.append(item, element("p", "analysis-note", kinds[hit.kind] + " · " + hit.emotions.join(", ")));
+    if (!ctx) continue;
+    const cues = ctx.flags.map(flag => cueNames[flag] + " (" + ctx.cues[flag].join(", ") + ")");
+    context.append(element("p", "cue-row", hit.term + " · " + (cues.join(" / ") || "별도 단서 없음")));
   }
 }
 
@@ -127,10 +190,11 @@ function render() {
   $("#analysis-empty").hidden = Boolean(data);
   $("#analysis-content").hidden = !data;
   if (!data) {
-    for (const id of ["source", "emotion", "tokens", "keywords", "expressions"]) {
+    for (const id of ["source", "fusion", "lexicon", "context", "emotion", "tokens", "keywords", "expressions"]) {
       $("#analysis-" + id).replaceChildren();
     }
     $("#emotion-method").textContent = "";
+    $("#fusion-status").textContent = "";
     for (const id of ["sentence", "keyword", "token"]) $("#" + id + "-count").textContent = "";
     return;
   }
@@ -138,7 +202,12 @@ function render() {
   $("#keyword-count").textContent = data.keywords.length + "개";
   $("#token-count").textContent = data.morphology.length + "개";
   showSource(data);
+  showEvidence(data);
   showEmotion(data.emotion_classification);
+  if (data.emotion_fusion && data.emotion_classification) {
+    $("#analysis-emotion").prepend(element("p", "analysis-note",
+      "사전과 비교 · " + comparisonNames[data.emotion_fusion.comparison]));
+  }
   const tags = $("#analysis-keywords");
   tags.replaceChildren(...data.keywords.map(word => element("span", "", word)));
   if (!data.keywords.length) tags.append(element("small", "none", "추출된 단어가 없어요."));

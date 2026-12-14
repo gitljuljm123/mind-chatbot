@@ -41,7 +41,8 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual([(e.type, e.text, e.target) for e in data.linguistic_expressions],
                          [("time", "요즘", None), ("intensifier", "너무", "힘들다")])
         self.assertEqual(data.modules["morphology"], "kiwi")
-        for name in ("emotion_lexicon", "emotion_classification", "topic_classification",
+        self.assertEqual(data.modules["emotion_lexicon"], "maeum_v1")
+        for name in ("emotion_classification", "topic_classification",
                      "embeddings", "test_recommendation", "rag_retrieval"):
             self.assertIsNone(data.modules[name])
 

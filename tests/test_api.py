@@ -192,7 +192,8 @@ class ApiTests(unittest.TestCase):
         ]:
             status, body = self.request(path, payload)
             self.assertEqual(status, 200)
-            self.assertEqual(json.loads(body)["analysis"]["emotion_classification"], emotion)
+            for key in ("emotion_classification", "emotion_lexicon", "emotion_context", "emotion_fusion"):
+                self.assertEqual(json.loads(body)["analysis"][key], data[key])
 
     def test_invalid_language_requests(self):
         for payload in ({}, {"text": ""}, {"text": " \n  "}, {"text": 1}, {"text": None},

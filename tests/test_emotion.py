@@ -111,7 +111,7 @@ class EmotionTests(unittest.TestCase):
         self.assertEqual({item.id: item.score for item in emotion.scores}, dict(enumerate(margins)))
         self.assertEqual(emotion.abstained, not active)
         self.assertEqual(emotion.no_emotion, 24 in active)
-        self.assertIsNone(data.modules["emotion_lexicon"])
+        self.assertEqual(data.modules["emotion_lexicon"], "maeum_v1")
         self.assertIsNone(data.modules["topic_classification"])
 
 
