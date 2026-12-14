@@ -321,6 +321,10 @@ h1 { font-size: clamp(24px, 2.35vw, 32px); line-height: 1.45; letter-spacing: -.
   background: var(--paper);
   box-shadow: var(--shadow);
 }
+.suggestion .actions { flex-wrap: wrap; }
+.suggestion-reason { color: var(--green-dark); font-size: 14px; margin-top: 12px; line-height: 1.6; }
+#analysis-semantic { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+#analysis-semantic strong { color: var(--green-dark); }
 .card > .picture { height: clamp(105px, 18vh, 170px); margin-bottom: 20px; }
 .card h2 { margin-top: 8px; font-size: 21px; line-height: 1.5; }
 .card h3 { margin-top: 22px; font-size: 15px; }

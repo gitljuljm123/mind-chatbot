@@ -64,7 +64,7 @@ async function run(expression) {
 }
 
 async function wait(expression) {
-  for (let i = 0; i < 300; i++) {
+  for (let i = 0; i < 1000; i++) {
     if (await run(expression)) return;
     await delay(50);
   }
@@ -260,6 +260,82 @@ async function checkAnalysis() {
   console.log("PASS 언어 분석 패널, 감정 태그·점수와 API 대조, 선택 변경, 자유 응답, 분석 재사용, 번호·선택 구분, 긴 문장, 초기화");
 }
 
+async function checkSuggestions() {
+  const tired = "요즘 스트레스로 지치고 피곤해서 쉬고 싶어요";
+  const worried = "걱정이 많아서 마음이 너무 무거워요";
+  const spare = "주말에 시간이 남으면 뭘 하며 쉴까";
+  async function say(text) {
+    const n = await run("count('.inspect')");
+    await type(text);
+    await enter();
+    await wait("count('.inspect') > " + n);
+  }
+  await say(tired);
+  await click("#toggle-analysis");
+  if (!await run("by('#analysis-semantic').textContent.includes('임베딩 연결')")) {
+    assert.ok(!process.argv.includes("--require-e5"), "E5 미연결");
+    assert.equal(await run("count('.suggestion')"), 0);
+    await click("#new-chat");
+    return;
+  }
+  assert.equal(await run("count('.suggestion')"), 1);
+  assert.equal(await run("by('.suggestion h2').textContent"), "일상 속 휴식 습관");
+  await click("#analysis-semantic summary");
+  assert.equal(await run("count('.topic-score')"), 3);
+  assert.match(await run("by('#analysis-semantic').textContent"), /감정·스트레스.*가중치/s);
+  await layout();
+  await click("#close-analysis");
+  await click(".suggestion .actions button");
+  await say(tired);
+  await say(worried);
+  assert.equal(await run("count('.suggestion')"), 0);
+  await click("#toggle-analysis");
+  assert.match(await run("by('.recommendation-status').textContent"), /나중에/);
+  await click("#close-analysis");
+  await say(spare);
+  assert.equal(await run("count('.suggestion')"), 1);
+  await click(".suggestion .primary");
+  await click(".pause");
+  await say(worried);
+  assert.equal(await run("count('.suggestion')"), 0);
+  await click("#resume");
+  await click(".option");
+  await wait("count('.result') === 1");
+  await say(spare);
+  assert.equal(await run("count('.suggestion')"), 0);
+  await click("#toggle-analysis");
+  assert.match(await run("by('.recommendation-status').textContent"), /완료/);
+  await click("#new-chat");
+  await viewport(390, 844);
+  await say(spare);
+  await layout();
+  await click("#toggle-analysis");
+  await click("#analysis-semantic summary");
+  await layout();
+  await click("#close-analysis");
+  await say(spare);
+  await say(spare);
+  assert.equal(await run("count('.suggestion')"), 0);
+  await click("#mobile-new");
+  assert.equal(await run("count('#analysis-semantic > *')"), 0);
+  await say(tired);
+  assert.equal(await run("count('.suggestion')"), 1);
+  await click("#mobile-new");
+  await say("오늘 점심이 맛있어서 행복해요");
+  assert.equal(await run("count('.suggestion')"), 0);
+  await say(tired);
+  assert.equal(await run("count('.suggestion')"), 1);
+  await say("추천은 하지 말아줘");
+  await say(worried);
+  assert.equal(await run("count('.suggestion')"), 0);
+  await click("#mobile-new");
+  await say("너무 힘들어 죽고 싶어. 심리테스트 추천해줘");
+  assert.equal(await run("count('.suggestion')"), 0);
+  await click("#mobile-new");
+  await viewport(1440, 900);
+  console.log("PASS E5, 상위 주제, 추천·거절·주제 변경, 재사용, 일시 정지, 완료·중복 제외, 초기화, 위기 보류");
+}
+
 async function check() {
   await viewport(1440, 900);
   await call("Page.navigate", { url: base });
@@ -267,6 +343,7 @@ async function check() {
   await run("window.by = s => document.querySelector(s); window.count = s => document.querySelectorAll(s).length; void 0");
   await layout();
   await checkAnalysis();
+  await checkSuggestions();
   assert.equal(await run("count('#category option')"), 8);
   await run("by('#category').value='감정'; by('#category').dispatchEvent(new Event('change'))");
   assert.equal(await run("count('.catalog-item[data-test-id=today_cards]')"), 1);

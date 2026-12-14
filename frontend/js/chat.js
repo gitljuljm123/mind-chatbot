@@ -1,5 +1,6 @@
 import { button, catalogItem, element, introCard, questionCard, resultCard } from "./cards.js";
 import { attachAnalysis, existingAnalysis, forgetAnalysis, resetAnalysis } from "./analysis.js";
+import { RecommendationSession } from "./recommendations.js";
 import { TestSession } from "./test-session.js";
 
 const $ = selector => document.querySelector(selector);
@@ -12,6 +13,32 @@ const category = $("#category");
 const sidebar = $("#sidebar");
 const mobile = matchMedia("(max-width: 850px)");
 const completed = new Set();
+const recommendations = new RecommendationSession();
+
+function dismissSuggestion() {
+  messages.querySelector(".suggestion")?.remove();
+}
+
+function suggest(test, reason) {
+  const card = introCard(test, {
+    start: () => {
+      if (pending || session) return;
+      openTest(test);
+      startQuestion();
+    },
+    cancel: () => {
+      recommendations.decline();
+      dismissSuggestion();
+      addMessage("assistant", "네, 이 주제에서는 추천을 쉬어 갈게요.");
+    },
+  });
+  card.classList.replace("intro", "suggestion");
+  card.querySelector(".actions button").textContent = "나중에 할게요";
+  card.querySelector(".description").after(element("p", "suggestion-reason", reason));
+  card.querySelector(".eyebrow").prepend("추천 테스트 · ");
+  messages.append(card);
+  reveal(card);
+}
 
 let config;
 let catalog = [];
@@ -122,6 +149,7 @@ function openTest(test) {
     return;
   }
   beginConversation();
+  dismissSuggestion();
   session = new TestSession(test);
   chatDraft = input.value;
   input.value = "";
@@ -195,6 +223,7 @@ function resetChat() {
   pending = null;
   clearTest();
   completed.clear();
+  recommendations.reset();
   category.value = "";
   if (catalog.length) renderCatalog();
   messages.replaceChildren();
@@ -237,7 +266,7 @@ function sendAnswer(value, typed) {
   const test = session.test;
   const body = session.submission(value);
   const freeText = test.type === "free_text";
-  const saved = freeText ? existingAnalysis(value.text) : null;
+  const saved = freeText ? existingAnalysis(value.text, true) : null;
   const query = freeText && !saved ? "?analyze=true" : "";
   post("/api/tests/" + test.id + "/answer" + query, body, step => {
     currentCard.remove();
@@ -245,7 +274,7 @@ function sendAnswer(value, typed) {
     const prompt = addMessage("assistant", session.question.text);
     const row = addMessage("user", step.display);
     answerRows.push([prompt, row]);
-    attachAnalysis(row, saved ?? step.analysis);
+    attachAnalysis(row, saved ?? step.analysis, "테스트 진행 중이에요.", saved?.testOnly ?? true);
     session.accept(step);
     input.value = "";
     if (step.result) {
@@ -270,12 +299,16 @@ function sendMessage(text) {
     return;
   }
   beginConversation();
+  dismissSuggestion();
   const row = addMessage("user", text);
   input.value = "";
   const saved = existingAnalysis(text);
   post(saved ? "/api/chat" : "/api/chat?analyze=true", { message: text }, data => {
-    attachAnalysis(row, saved ?? data.analysis);
+    const analysis = saved ?? data.analysis;
+    const { test, hold } = recommendations.decide(analysis, catalog, completed, Boolean(session));
+    attachAnalysis(row, analysis, hold);
     addMessage("assistant", data.reply);
+    if (test) suggest(test, analysis.test_recommendation.reason);
     if (!mobile.matches) input.focus();
   }, () => {
     row.remove();

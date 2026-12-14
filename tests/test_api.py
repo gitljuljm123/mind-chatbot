@@ -33,7 +33,7 @@ class ApiTests(unittest.TestCase):
             time.sleep(0.02)
 
     def request(self, path, payload=None):
-        conn = HTTPConnection("127.0.0.1", self.port, timeout=20)
+        conn = HTTPConnection("127.0.0.1", self.port, timeout=60)
         try:
             if payload is None:
                 conn.request("GET", path)
@@ -194,6 +194,22 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(status, 200)
             for key in ("emotion_classification", "emotion_lexicon", "emotion_context", "emotion_fusion"):
                 self.assertEqual(json.loads(body)["analysis"][key], data[key])
+
+    @unittest.skipUnless((config.ROOT_DIR / ".cache/multilingual-e5-small/model.onnx").is_file(),
+                         "로컬 E5 파일이 없습니다.")
+    def test_semantic_api(self):
+        text = "주말에 시간이 남으면 뭘 하며 쉴까"
+        status, body = self.request("/api/analyze", {"text": text})
+        self.assertEqual(status, 200)
+        data = json.loads(body)
+        self.assertEqual(data["modules"]["embeddings"], "intfloat/multilingual-e5-small")
+        self.assertEqual(data["topic_classification"]["primary"], "일상·여가")
+        self.assertEqual(data["test_recommendation"]["title"], "나에게 한 시간이 생긴다면")
+        self.assertNotIn("vector", data)
+        status, body = self.request("/api/tests/woodland_house/answer?analyze=true",
+                                    {"answer": {"question_id": "outside", "text": text}})
+        self.assertEqual(status, 200)
+        self.assertIsNone(json.loads(body)["analysis"]["test_recommendation"]["test_id"])
 
     def test_invalid_language_requests(self):
         for payload in ({}, {"text": ""}, {"text": " \n  "}, {"text": 1}, {"text": None},

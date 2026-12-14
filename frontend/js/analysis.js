@@ -185,12 +185,46 @@ function showTokens(tokens) {
   $(".token-table").scrollTop = 0;
 }
 
+function showSemantics(data) {
+  const node = $("#analysis-semantic");
+  const topic = data.topic_classification;
+  const choice = data.test_recommendation;
+  const model = data.modules.embeddings;
+  const hold = data.sessionHold || choice?.hold_reason;
+  node.replaceChildren(element("strong", "", topic?.primary ?? "주제 판단 보류"));
+  if (topic?.hold_reason) node.append(element("p", "analysis-note", topic.hold_reason));
+  node.append(element("p", "analysis-note", model ? "임베딩 연결 · " + model : "임베딩 미연결"));
+  if (hold) node.append(element("p", "recommendation-status", "추천 보류 · " + hold));
+  else if (choice?.test_id) {
+    node.append(element("p", "recommendation-status", "추천 · " + choice.title),
+      element("p", "analysis-note", choice.reason));
+  }
+  if (!topic) return;
+  const details = element("details", "emotion-details");
+  details.append(element("summary", "", "상위 주제와 점수 보기"),
+    element("h4", "", "주제별 코사인 유사도 평균"));
+  for (const t of topic.top3) {
+    details.append(element("p", "topic-score", t.name + " · " + t.cosine.toFixed(4)));
+  }
+  if (!data.sessionHold && choice?.score != null) {
+    details.append(element("h4", "", "추천 점수 " + choice.score.toFixed(3)),
+      element("p", "analysis-note", "테스트 코사인 유사도 " + choice.cosine.toFixed(4)));
+    for (const [key, label] of Object.entries({semantic: "의미", topic: "주제", emotion: "감정"})) {
+      const value = choice.components[key];
+      details.append(element("p", "", label + " · " + (value == null ? "제외" :
+        value.toFixed(3) + " × 가중치 " + choice.weights[key].toFixed(3))));
+    }
+  }
+  details.append(element("p", "analysis-note", "유사도와 추천 점수는 확률이나 정확도를 뜻하지 않아요."));
+  node.append(details);
+}
+
 function render() {
   const data = entries.get(selected);
   $("#analysis-empty").hidden = Boolean(data);
   $("#analysis-content").hidden = !data;
   if (!data) {
-    for (const id of ["source", "fusion", "lexicon", "context", "emotion", "tokens", "keywords", "expressions"]) {
+    for (const id of ["source", "semantic", "fusion", "lexicon", "context", "emotion", "tokens", "keywords", "expressions"]) {
       $("#analysis-" + id).replaceChildren();
     }
     $("#emotion-method").textContent = "";
@@ -202,6 +236,7 @@ function render() {
   $("#keyword-count").textContent = data.keywords.length + "개";
   $("#token-count").textContent = data.morphology.length + "개";
   showSource(data);
+  showSemantics(data);
   showEvidence(data);
   showEmotion(data.emotion_classification);
   if (data.emotion_fusion && data.emotion_classification) {
@@ -260,16 +295,16 @@ document.addEventListener("keydown", event => {
 });
 narrow.addEventListener("change", () => setOpen(!panel.hidden));
 
-export function existingAnalysis(text) {
+export function existingAnalysis(text, forTest = false) {
   for (const data of entries.values()) {
-    if (data.text === text) return data;
+    if (data.text === text && (forTest || !data.testOnly)) return data;
   }
   return null;
 }
 
-export function attachAnalysis(row, data) {
+export function attachAnalysis(row, data, sessionHold = null, testOnly = false) {
   if (!data) return;
-  entries.set(row, data);
+  entries.set(row, { ...data, sessionHold, testOnly });
   const inspect = button("", "inspect", () => {
     select(row);
     if (panel.hidden) setOpen(true);

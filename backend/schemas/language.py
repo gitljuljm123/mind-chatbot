@@ -81,7 +81,33 @@ class EmotionFusion(BaseModel):
     summary: str
 
 
+class TopicScore(BaseModel):
+    name: str
+    cosine: float
+
+
+class TopicAnalysis(BaseModel):
+    primary: str | None
+    scores: dict[str, float]
+    top3: list[TopicScore]
+    hold_reason: str | None
+
+
+class Recommendation(BaseModel):
+    declined: bool = False
+    test_id: str | None = None
+    title: str | None = None
+    reason: str | None = None
+    hold_reason: str | None = None
+    cosine: float | None = None
+    score: float | None = None
+    components: dict[str, float | None] = Field(default_factory=dict)
+    weights: dict[str, float] = Field(default_factory=dict)
+
+
 class LanguageAnalysis(BaseModel):
+    topic_classification: TopicAnalysis | None = None
+    test_recommendation: Recommendation | None = None
     text: str
     sentences: list[Sentence]
     morphology: list[Token]

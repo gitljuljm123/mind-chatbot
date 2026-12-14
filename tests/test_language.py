@@ -32,7 +32,8 @@ class AnalysisTests(unittest.TestCase):
         self.assertIsNone(pos_name("NOT_REGISTERED"))
 
     @patch("backend.nlp.classification.load_emotion_model", return_value=None)
-    def test_job_preparation(self, _missing):
+    @patch("backend.services.recommendations.get_encoder", return_value=None)
+    def test_job_preparation(self, _encoder, _missing):
         text = "요즘 취업 준비가 너무 힘들어요."
         data = analyze_text(text)
         self.assertEqual(data.keywords, ["요즘", "취업", "준비", "너무", "힘들다"])

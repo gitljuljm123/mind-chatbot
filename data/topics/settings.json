@@ -1,0 +1,21 @@
+{
+  "top_k": 3,
+  "min_similarity": 0.87,
+  "min_margin": 0.001,
+  "weights": {
+    "semantic": 0.6,
+    "topic": 0.25,
+    "emotion": 0.15
+  },
+  "semantic_floor": 0.82,
+  "semantic_ceiling": 0.9,
+  "min_test_cosine": 0.84,
+  "min_score": 0.57,
+  "emotion_aliases": {
+    "피곤함": "지침",
+    "피로": "지침",
+    "걱정": "불안",
+    "설렘": "기대",
+    "아쉬움": "서운함"
+  }
+}

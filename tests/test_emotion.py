@@ -112,7 +112,7 @@ class EmotionTests(unittest.TestCase):
         self.assertEqual(emotion.abstained, not active)
         self.assertEqual(emotion.no_emotion, 24 in active)
         self.assertEqual(data.modules["emotion_lexicon"], "maeum_v1")
-        self.assertIsNone(data.modules["topic_classification"])
+        self.assertEqual(bool(data.modules["topic_classification"]), data.topic_classification is not None)
 
 
 class KoteTests(unittest.TestCase):

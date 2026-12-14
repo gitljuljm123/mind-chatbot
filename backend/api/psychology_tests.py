@@ -50,5 +50,5 @@ def answer_test(test_id: str, submission: Submission, response: Response,
     except ValueError as error:
         raise HTTPException(422, str(error)) from error
     if analyze and test.type == "free_text":
-        return AnalyzedStep(**step.model_dump(), analysis=analyze_message(step.answer.text))
+        return AnalyzedStep(**step.model_dump(), analysis=analyze_message(step.answer.text, during_test=True))
     return step
