@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -30,10 +31,29 @@ class Expression:
     target: str | None
 
 
+class EmotionScore(BaseModel):
+    id: int
+    label: str
+    group: str
+    score: float = Field(allow_inf_nan=False)
+
+
+class EmotionClassification(BaseModel):
+    model: str
+    method: str
+    labels: list[str]
+    groups: list[str]
+    scores: list[EmotionScore]
+    abstained: bool
+    abstention_reason: Literal["no_features", "no_positive_scores"] | None
+    no_emotion: bool
+
+
 class LanguageAnalysis(BaseModel):
     text: str
     sentences: list[Sentence]
     morphology: list[Token]
     keywords: list[str]
     linguistic_expressions: list[Expression]
+    emotion_classification: EmotionClassification | None = None
     modules: dict[str, str | None]

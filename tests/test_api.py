@@ -6,6 +6,7 @@ import time
 import unittest
 from http.client import HTTPConnection
 from threading import Thread
+from unittest.mock import patch
 
 import uvicorn
 
@@ -88,7 +89,9 @@ class ApiTests(unittest.TestCase):
 
     def test_private_files(self):
         for path in ("/.env", "/.env.example", "/backend/main.py", "/static/../.env.example",
-                     "/static/../backend/main.py", "/data/tests/free_hour.json"):
+                     "/static/../backend/main.py", "/data/tests/free_hour.json",
+                     "/models/emotion_svm.joblib", "/data/training/raw/kote/train.tsv",
+                     "/data/training/processed/emotion_svm.local.json"):
             with self.subTest(path=path):
                 self.assertEqual(self.request(path)[0], 404)
 
@@ -148,8 +151,6 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(status, 422)
 
     def test_catalog_failure_keeps_chat_available(self):
-        from unittest.mock import patch
-
         from backend.api import psychology_tests
 
         psychology_tests._catalog.cache_clear()
@@ -160,7 +161,8 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(self.request("/api/chat", {"message": "안녕하세요"})[0], 200)
         self.assertEqual(self.request("/api/tests")[0], 200)
 
-    def test_language_api(self):
+    @patch("backend.nlp.classification.load_emotion_model", return_value=None)
+    def test_language_api(self, _missing):
         text = "  요즘 취업 준비가 너무 힘들어요.  "
         status, body = self.request("/api/analyze", {"text": text})
         self.assertEqual(status, 200)
@@ -171,6 +173,26 @@ class ApiTests(unittest.TestCase):
         self.assertIn("힘들다", data["keywords"])
         self.assertEqual(data["linguistic_expressions"][-1]["target"], "힘들다")
         self.assertIsNone(data["modules"]["emotion_classification"])
+        self.assertIsNone(data["emotion_classification"])
+
+    @unittest.skipUnless(config.MODEL_PATH.is_file(), "로컬 학습 모델이 없습니다.")
+    def test_emotion_api_contract_and_opt_in(self):
+        text = "기쁘지만 한편으로는 걱정돼요."
+        status, body = self.request("/api/analyze", {"text": text})
+        self.assertEqual(status, 200)
+        data = json.loads(body)
+        emotion = data["emotion_classification"]
+        self.assertEqual(data["modules"]["emotion_classification"], emotion["model"])
+        self.assertIn("LinearSVC", emotion["method"])
+        self.assertEqual(len(emotion["scores"]), 44)
+        for path, payload in [
+            ("/api/chat?analyze=true", {"message": text}),
+            ("/api/tests/woodland_house/answer?analyze=true",
+             {"answer": {"question_id": "outside", "text": text}}),
+        ]:
+            status, body = self.request(path, payload)
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body)["analysis"]["emotion_classification"], emotion)
 
     def test_invalid_language_requests(self):
         for payload in ({}, {"text": ""}, {"text": " \n  "}, {"text": 1}, {"text": None},
@@ -188,8 +210,6 @@ class ApiTests(unittest.TestCase):
         self.assertIsNone(json.loads(self.request(path, {"message": "1번"})[1])["analysis"])
 
     def test_opt_in_only_analyzes_current_free_text(self):
-        from unittest.mock import patch
-
         from backend.nlp.morphology import analyzer
 
         with patch.object(analyzer, "analyze", wraps=analyzer.analyze) as run:

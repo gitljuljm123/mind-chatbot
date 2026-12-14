@@ -68,6 +68,46 @@ function showExpressions(data) {
   }
 }
 
+function showEmotion(result) {
+  const block = $("#analysis-emotion");
+  block.replaceChildren();
+  $("#emotion-method").textContent = result ? "TF-IDF + SVM" : "모델 미연결";
+  if (!result) {
+    block.append(element("p", "analysis-note", "로컬 감정 분류 모델을 사용할 수 없어요."));
+    return;
+  }
+
+  const noFeatures = result.abstention_reason === "no_features";
+  if (result.abstained) {
+    block.append(element("p", "emotion-status", noFeatures
+      ? "판단 보류 · 학습한 표현을 찾지 못했어요."
+      : "판단 보류 · 기준을 넘은 감정이 없어요."));
+  } else {
+    for (const [title, key] of [["상위 감정", "groups"], ["세부 감정", "labels"]]) {
+      const tags = element("div", "tags emotion-" + key);
+      tags.append(...result[key].map(name => element("span", "", name)));
+      block.append(element("h4", "", title), tags);
+    }
+    if (result.no_emotion) {
+      block.append(element("p", "analysis-note",
+        "‘없음’도 학습 자료에 있는 레이블이에요. 다른 감정과 함께 나올 수 있으며 중립을 뜻하지는 않아요."));
+    }
+  }
+  block.append(element("p", "analysis-note", "이 문장에서 추정한 감정이에요. 심리 진단에 사용할 수 없어요."));
+  const details = element("details", "emotion-details");
+  const list = element("dl", "emotion-scores");
+  for (const { label, score } of result.scores) {
+    const value = Math.abs(score) < 0.0001 && score !== 0 ? score.toPrecision(3) : score.toFixed(4);
+    list.append(element("dt", "", label), element("dd", !noFeatures && score > 0 ? "positive" : "", value));
+  }
+  details.append(element("summary", "", "모델 결정 점수 보기"),
+    element("p", "analysis-note", noFeatures
+      ? "문장에 대응하는 특성이 없어 모델의 기본값만 남았어요. 이 값은 확률이 아니에요."
+      : "0보다 큰 점수의 감정을 표시해요. 점수는 확률이나 감정의 강도를 뜻하지 않아요."),
+    list);
+  block.append(details);
+}
+
 function showTokens(tokens) {
   const rows = document.createDocumentFragment();
   for (const token of tokens) {
@@ -87,9 +127,10 @@ function render() {
   $("#analysis-empty").hidden = Boolean(data);
   $("#analysis-content").hidden = !data;
   if (!data) {
-    for (const id of ["source", "tokens", "keywords", "expressions"]) {
+    for (const id of ["source", "emotion", "tokens", "keywords", "expressions"]) {
       $("#analysis-" + id).replaceChildren();
     }
+    $("#emotion-method").textContent = "";
     for (const id of ["sentence", "keyword", "token"]) $("#" + id + "-count").textContent = "";
     return;
   }
@@ -97,6 +138,7 @@ function render() {
   $("#keyword-count").textContent = data.keywords.length + "개";
   $("#token-count").textContent = data.morphology.length + "개";
   showSource(data);
+  showEmotion(data.emotion_classification);
   const tags = $("#analysis-keywords");
   tags.replaceChildren(...data.keywords.map(word => element("span", "", word)));
   if (!data.keywords.length) tags.append(element("small", "none", "추출된 단어가 없어요."));

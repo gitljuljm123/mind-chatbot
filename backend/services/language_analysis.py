@@ -2,6 +2,7 @@
 
 import re
 
+from backend.nlp.classification import classify_emotion
 from backend.nlp.expressions import detect_expressions
 from backend.nlp.keywords import extract_keywords
 from backend.nlp.morphology import analyzer
@@ -10,15 +11,18 @@ from backend.schemas.language import LanguageAnalysis
 
 def analyze_text(text: str) -> LanguageAnalysis:
     sentences, tokens = analyzer.analyze(text)
+    emotion = classify_emotion(tokens)
     return LanguageAnalysis(
         text=text,
         sentences=sentences,
         morphology=tokens,
         keywords=extract_keywords(tokens),
         linguistic_expressions=detect_expressions(text, sentences, tokens),
+        emotion_classification=emotion,
         modules={
             "morphology": "kiwi", "keywords": "rules", "linguistic_expressions": "rules",
-            "emotion_lexicon": None, "emotion_classification": None, "topic_classification": None,
+            "emotion_lexicon": None, "emotion_classification": emotion.model if emotion else None,
+            "topic_classification": None,
             "embeddings": None, "test_recommendation": None, "rag_retrieval": None,
         },
     )

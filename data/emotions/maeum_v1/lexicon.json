@@ -1,0 +1,5538 @@
+{
+  "version": "1.0",
+  "source": "AI-generated project draft; no imported dictionary",
+  "labels": {
+    "joy": "기쁨",
+    "pride": "성취감",
+    "hope": "기대",
+    "affection": "애정",
+    "gratitude": "감사",
+    "calm": "평온",
+    "sad": "슬픔",
+    "hurt": "서운함",
+    "lonely": "외로움",
+    "anger": "분노",
+    "irritation": "짜증",
+    "anxiety": "불안",
+    "fear": "두려움",
+    "pressure": "부담",
+    "tired": "지침",
+    "surprise": "놀람·당황",
+    "guilt": "후회·자책",
+    "shame": "부끄러움",
+    "aversion": "거부감",
+    "envy": "부러움·질투",
+    "mixed": "복잡함",
+    "bored": "권태"
+  },
+  "entries": [
+    {
+      "term": "기쁨",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0001"
+    },
+    {
+      "term": "행복",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0002"
+    },
+    {
+      "term": "즐거움",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0003"
+    },
+    {
+      "term": "환희",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0004"
+    },
+    {
+      "term": "희열",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0005"
+    },
+    {
+      "term": "행복감",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0006"
+    },
+    {
+      "term": "유쾌함",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0007"
+    },
+    {
+      "term": "흥겨움",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0008"
+    },
+    {
+      "term": "신바람",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0009"
+    },
+    {
+      "term": "재미",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": true,
+      "id": "M0010"
+    },
+    {
+      "term": "짜릿함",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0011"
+    },
+    {
+      "term": "쾌감",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0012"
+    },
+    {
+      "term": "감격",
+      "kind": "noun",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0013"
+    },
+    {
+      "term": "기쁘다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0014"
+    },
+    {
+      "term": "행복하다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0015"
+    },
+    {
+      "term": "즐겁다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0016"
+    },
+    {
+      "term": "신나다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0017"
+    },
+    {
+      "term": "유쾌하다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0018"
+    },
+    {
+      "term": "흥겹다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0019"
+    },
+    {
+      "term": "기뻐하다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0020"
+    },
+    {
+      "term": "즐거워하다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0021"
+    },
+    {
+      "term": "흐뭇하다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0022"
+    },
+    {
+      "term": "짜릿하다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0023"
+    },
+    {
+      "term": "들뜨다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0024"
+    },
+    {
+      "term": "신명나다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0025"
+    },
+    {
+      "term": "황홀하다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0026"
+    },
+    {
+      "term": "감격하다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": false,
+      "id": "M0027"
+    },
+    {
+      "term": "재미있다",
+      "kind": "predicate",
+      "labels": [
+        "joy"
+      ],
+      "context_required": true,
+      "id": "M0028"
+    },
+    {
+      "term": "입이 귀에 걸리다",
+      "kind": "phrase",
+      "labels": [
+        "joy"
+      ],
+      "context_required": true,
+      "id": "M0029"
+    },
+    {
+      "term": "세상을 다 가진 기분이다",
+      "kind": "phrase",
+      "labels": [
+        "joy"
+      ],
+      "context_required": true,
+      "id": "M0030"
+    },
+    {
+      "term": "날아갈 것 같다",
+      "kind": "phrase",
+      "labels": [
+        "joy"
+      ],
+      "context_required": true,
+      "id": "M0031"
+    },
+    {
+      "term": "웃음이 절로 나다",
+      "kind": "phrase",
+      "labels": [
+        "joy"
+      ],
+      "context_required": true,
+      "id": "M0032"
+    },
+    {
+      "term": "어깨가 들썩이다",
+      "kind": "phrase",
+      "labels": [
+        "joy"
+      ],
+      "context_required": true,
+      "id": "M0033"
+    },
+    {
+      "term": "성취감",
+      "kind": "noun",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0034"
+    },
+    {
+      "term": "자긍심",
+      "kind": "noun",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0035"
+    },
+    {
+      "term": "뿌듯함",
+      "kind": "noun",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0036"
+    },
+    {
+      "term": "보람",
+      "kind": "noun",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0037"
+    },
+    {
+      "term": "만족감",
+      "kind": "noun",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0038"
+    },
+    {
+      "term": "자부심",
+      "kind": "noun",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0039"
+    },
+    {
+      "term": "자신감",
+      "kind": "noun",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0040"
+    },
+    {
+      "term": "만족",
+      "kind": "noun",
+      "labels": [
+        "pride"
+      ],
+      "context_required": true,
+      "id": "M0041"
+    },
+    {
+      "term": "충만감",
+      "kind": "noun",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0042"
+    },
+    {
+      "term": "대견함",
+      "kind": "noun",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0043"
+    },
+    {
+      "term": "뿌듯하다",
+      "kind": "predicate",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0044"
+    },
+    {
+      "term": "만족스럽다",
+      "kind": "predicate",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0045"
+    },
+    {
+      "term": "자랑스럽다",
+      "kind": "predicate",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0046"
+    },
+    {
+      "term": "대견하다",
+      "kind": "predicate",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0047"
+    },
+    {
+      "term": "만족하다",
+      "kind": "predicate",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0048"
+    },
+    {
+      "term": "흡족하다",
+      "kind": "predicate",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0049"
+    },
+    {
+      "term": "흡족해하다",
+      "kind": "predicate",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0050"
+    },
+    {
+      "term": "기특하다",
+      "kind": "predicate",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0051"
+    },
+    {
+      "term": "자랑스러워하다",
+      "kind": "predicate",
+      "labels": [
+        "pride"
+      ],
+      "context_required": false,
+      "id": "M0052"
+    },
+    {
+      "term": "든든하다",
+      "kind": "predicate",
+      "labels": [
+        "pride"
+      ],
+      "context_required": true,
+      "id": "M0053"
+    },
+    {
+      "term": "고생한 보람이 있다",
+      "kind": "phrase",
+      "labels": [
+        "pride"
+      ],
+      "context_required": true,
+      "id": "M0054"
+    },
+    {
+      "term": "어깨가 으쓱하다",
+      "kind": "phrase",
+      "labels": [
+        "pride"
+      ],
+      "context_required": true,
+      "id": "M0055"
+    },
+    {
+      "term": "해낸 기분이다",
+      "kind": "phrase",
+      "labels": [
+        "pride"
+      ],
+      "context_required": true,
+      "id": "M0056"
+    },
+    {
+      "term": "내가 다 대견하다",
+      "kind": "phrase",
+      "labels": [
+        "pride"
+      ],
+      "context_required": true,
+      "id": "M0057"
+    },
+    {
+      "term": "기대",
+      "kind": "noun",
+      "labels": [
+        "hope"
+      ],
+      "context_required": true,
+      "id": "M0058"
+    },
+    {
+      "term": "기대감",
+      "kind": "noun",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0059"
+    },
+    {
+      "term": "희망",
+      "kind": "noun",
+      "labels": [
+        "hope"
+      ],
+      "context_required": true,
+      "id": "M0060"
+    },
+    {
+      "term": "설렘",
+      "kind": "noun",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0061"
+    },
+    {
+      "term": "두근거림",
+      "kind": "noun",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0062"
+    },
+    {
+      "term": "낙관",
+      "kind": "noun",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0063"
+    },
+    {
+      "term": "호기심",
+      "kind": "noun",
+      "labels": [
+        "hope"
+      ],
+      "context_required": true,
+      "id": "M0064"
+    },
+    {
+      "term": "의욕",
+      "kind": "noun",
+      "labels": [
+        "hope"
+      ],
+      "context_required": true,
+      "id": "M0065"
+    },
+    {
+      "term": "열의",
+      "kind": "noun",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0066"
+    },
+    {
+      "term": "설레다",
+      "kind": "predicate",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0067"
+    },
+    {
+      "term": "기대하다",
+      "kind": "predicate",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0068"
+    },
+    {
+      "term": "기대되다",
+      "kind": "predicate",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0069"
+    },
+    {
+      "term": "희망차다",
+      "kind": "predicate",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0070"
+    },
+    {
+      "term": "희망적이다",
+      "kind": "predicate",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0071"
+    },
+    {
+      "term": "낙관하다",
+      "kind": "predicate",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0072"
+    },
+    {
+      "term": "고대하다",
+      "kind": "predicate",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0073"
+    },
+    {
+      "term": "궁금하다",
+      "kind": "predicate",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0074"
+    },
+    {
+      "term": "흥미롭다",
+      "kind": "predicate",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0075"
+    },
+    {
+      "term": "벅차다",
+      "kind": "predicate",
+      "labels": [
+        "hope",
+        "pressure"
+      ],
+      "context_required": true,
+      "id": "M0076"
+    },
+    {
+      "term": "두근거리다",
+      "kind": "predicate",
+      "labels": [
+        "hope"
+      ],
+      "context_required": false,
+      "id": "M0077"
+    },
+    {
+      "term": "손꼽아 기다리다",
+      "kind": "phrase",
+      "labels": [
+        "hope"
+      ],
+      "context_required": true,
+      "id": "M0078"
+    },
+    {
+      "term": "가슴이 뛰다",
+      "kind": "phrase",
+      "labels": [
+        "hope",
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0079"
+    },
+    {
+      "term": "마음이 부풀다",
+      "kind": "phrase",
+      "labels": [
+        "hope"
+      ],
+      "context_required": true,
+      "id": "M0080"
+    },
+    {
+      "term": "벌써부터 기다려지다",
+      "kind": "phrase",
+      "labels": [
+        "hope"
+      ],
+      "context_required": true,
+      "id": "M0081"
+    },
+    {
+      "term": "앞날이 기대되다",
+      "kind": "phrase",
+      "labels": [
+        "hope"
+      ],
+      "context_required": true,
+      "id": "M0082"
+    },
+    {
+      "term": "사랑",
+      "kind": "noun",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0083"
+    },
+    {
+      "term": "애정",
+      "kind": "noun",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0084"
+    },
+    {
+      "term": "호감",
+      "kind": "noun",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0085"
+    },
+    {
+      "term": "애착",
+      "kind": "noun",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0086"
+    },
+    {
+      "term": "친밀감",
+      "kind": "noun",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0087"
+    },
+    {
+      "term": "정겨움",
+      "kind": "noun",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0088"
+    },
+    {
+      "term": "다정함",
+      "kind": "noun",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0089"
+    },
+    {
+      "term": "애틋함",
+      "kind": "noun",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0090"
+    },
+    {
+      "term": "그리움",
+      "kind": "noun",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0091"
+    },
+    {
+      "term": "사랑하다",
+      "kind": "predicate",
+      "labels": [
+        "affection"
+      ],
+      "context_required": true,
+      "id": "M0092"
+    },
+    {
+      "term": "좋아하다",
+      "kind": "predicate",
+      "labels": [
+        "affection"
+      ],
+      "context_required": true,
+      "id": "M0093"
+    },
+    {
+      "term": "아끼다",
+      "kind": "predicate",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0094"
+    },
+    {
+      "term": "애틋하다",
+      "kind": "predicate",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0095"
+    },
+    {
+      "term": "다정하다",
+      "kind": "predicate",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0096"
+    },
+    {
+      "term": "정겹다",
+      "kind": "predicate",
+      "labels": [
+        "affection"
+      ],
+      "context_required": true,
+      "id": "M0097"
+    },
+    {
+      "term": "반갑다",
+      "kind": "predicate",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0098"
+    },
+    {
+      "term": "그립다",
+      "kind": "predicate",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0099"
+    },
+    {
+      "term": "사랑스럽다",
+      "kind": "predicate",
+      "labels": [
+        "affection"
+      ],
+      "context_required": false,
+      "id": "M0100"
+    },
+    {
+      "term": "마음이 가다",
+      "kind": "phrase",
+      "labels": [
+        "affection"
+      ],
+      "context_required": true,
+      "id": "M0101"
+    },
+    {
+      "term": "정이 들다",
+      "kind": "phrase",
+      "labels": [
+        "affection"
+      ],
+      "context_required": true,
+      "id": "M0102"
+    },
+    {
+      "term": "눈에 밟히다",
+      "kind": "phrase",
+      "labels": [
+        "affection"
+      ],
+      "context_required": true,
+      "id": "M0103"
+    },
+    {
+      "term": "보고 싶다",
+      "kind": "phrase",
+      "labels": [
+        "affection"
+      ],
+      "context_required": true,
+      "id": "M0104"
+    },
+    {
+      "term": "자꾸 생각나다",
+      "kind": "phrase",
+      "labels": [
+        "affection"
+      ],
+      "context_required": true,
+      "id": "M0105"
+    },
+    {
+      "term": "감사",
+      "kind": "noun",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0106"
+    },
+    {
+      "term": "고마움",
+      "kind": "noun",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0107"
+    },
+    {
+      "term": "감동",
+      "kind": "noun",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0108"
+    },
+    {
+      "term": "감명",
+      "kind": "noun",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0109"
+    },
+    {
+      "term": "감탄",
+      "kind": "noun",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0110"
+    },
+    {
+      "term": "존경",
+      "kind": "noun",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0111"
+    },
+    {
+      "term": "감격스러움",
+      "kind": "noun",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0112"
+    },
+    {
+      "term": "고맙다",
+      "kind": "predicate",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0113"
+    },
+    {
+      "term": "감사하다",
+      "kind": "predicate",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0114"
+    },
+    {
+      "term": "감동하다",
+      "kind": "predicate",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0115"
+    },
+    {
+      "term": "감동받다",
+      "kind": "predicate",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0116"
+    },
+    {
+      "term": "감동적이다",
+      "kind": "predicate",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0117"
+    },
+    {
+      "term": "감탄하다",
+      "kind": "predicate",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0118"
+    },
+    {
+      "term": "존경하다",
+      "kind": "predicate",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0119"
+    },
+    {
+      "term": "감격스럽다",
+      "kind": "predicate",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0120"
+    },
+    {
+      "term": "뭉클하다",
+      "kind": "predicate",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": false,
+      "id": "M0121"
+    },
+    {
+      "term": "가슴이 뭉클하다",
+      "kind": "phrase",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": true,
+      "id": "M0122"
+    },
+    {
+      "term": "마음이 따뜻해지다",
+      "kind": "phrase",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": true,
+      "id": "M0123"
+    },
+    {
+      "term": "덕분에 힘이 나다",
+      "kind": "phrase",
+      "labels": [
+        "gratitude"
+      ],
+      "context_required": true,
+      "id": "M0124"
+    },
+    {
+      "term": "평온",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0125"
+    },
+    {
+      "term": "평온함",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0126"
+    },
+    {
+      "term": "평화",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0127"
+    },
+    {
+      "term": "안정감",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0128"
+    },
+    {
+      "term": "안정",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0129"
+    },
+    {
+      "term": "편안함",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0130"
+    },
+    {
+      "term": "여유",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0131"
+    },
+    {
+      "term": "느긋함",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0132"
+    },
+    {
+      "term": "안도",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0133"
+    },
+    {
+      "term": "안도감",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0134"
+    },
+    {
+      "term": "안심",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0135"
+    },
+    {
+      "term": "해방감",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0136"
+    },
+    {
+      "term": "홀가분함",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0137"
+    },
+    {
+      "term": "차분함",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0138"
+    },
+    {
+      "term": "후련함",
+      "kind": "noun",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0139"
+    },
+    {
+      "term": "편안하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0140"
+    },
+    {
+      "term": "평온하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0141"
+    },
+    {
+      "term": "안심하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0142"
+    },
+    {
+      "term": "안심되다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0143"
+    },
+    {
+      "term": "안도하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0144"
+    },
+    {
+      "term": "차분하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0145"
+    },
+    {
+      "term": "홀가분하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0146"
+    },
+    {
+      "term": "후련하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0147"
+    },
+    {
+      "term": "느긋하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0148"
+    },
+    {
+      "term": "평화롭다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0149"
+    },
+    {
+      "term": "가뿐하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0150"
+    },
+    {
+      "term": "여유롭다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0151"
+    },
+    {
+      "term": "진정되다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0152"
+    },
+    {
+      "term": "편하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0153"
+    },
+    {
+      "term": "개운하다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": false,
+      "id": "M0154"
+    },
+    {
+      "term": "괜찮다",
+      "kind": "predicate",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0155"
+    },
+    {
+      "term": "마음이 놓이다",
+      "kind": "phrase",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0156"
+    },
+    {
+      "term": "맘이 놓이다",
+      "kind": "phrase",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0157"
+    },
+    {
+      "term": "한시름 놓다",
+      "kind": "phrase",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0158"
+    },
+    {
+      "term": "한숨 돌리다",
+      "kind": "phrase",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0159"
+    },
+    {
+      "term": "발 뻗고 자다",
+      "kind": "phrase",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0160"
+    },
+    {
+      "term": "가슴을 쓸어내리다",
+      "kind": "phrase",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0161"
+    },
+    {
+      "term": "속이 후련하다",
+      "kind": "phrase",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0162"
+    },
+    {
+      "term": "숨통이 트이다",
+      "kind": "phrase",
+      "labels": [
+        "calm"
+      ],
+      "context_required": true,
+      "id": "M0163"
+    },
+    {
+      "term": "슬픔",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0164"
+    },
+    {
+      "term": "설움",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0165"
+    },
+    {
+      "term": "서러움",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0166"
+    },
+    {
+      "term": "우울",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0167"
+    },
+    {
+      "term": "우울감",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0168"
+    },
+    {
+      "term": "비애",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0169"
+    },
+    {
+      "term": "눈물",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": true,
+      "id": "M0170"
+    },
+    {
+      "term": "울음",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0171"
+    },
+    {
+      "term": "상실감",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0172"
+    },
+    {
+      "term": "비통함",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0173"
+    },
+    {
+      "term": "울적함",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0174"
+    },
+    {
+      "term": "먹먹함",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0175"
+    },
+    {
+      "term": "허탈감",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0176"
+    },
+    {
+      "term": "허무감",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0177"
+    },
+    {
+      "term": "애도",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0178"
+    },
+    {
+      "term": "비탄",
+      "kind": "noun",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0179"
+    },
+    {
+      "term": "슬프다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0180"
+    },
+    {
+      "term": "우울하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0181"
+    },
+    {
+      "term": "서럽다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0182"
+    },
+    {
+      "term": "슬퍼하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0183"
+    },
+    {
+      "term": "울적하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0184"
+    },
+    {
+      "term": "울컥하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0185"
+    },
+    {
+      "term": "속상하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0186"
+    },
+    {
+      "term": "비통하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0187"
+    },
+    {
+      "term": "처량하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0188"
+    },
+    {
+      "term": "침울하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0189"
+    },
+    {
+      "term": "허무하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0190"
+    },
+    {
+      "term": "허탈하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0191"
+    },
+    {
+      "term": "암울하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0192"
+    },
+    {
+      "term": "울다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": true,
+      "id": "M0193"
+    },
+    {
+      "term": "울먹이다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0194"
+    },
+    {
+      "term": "눈물겹다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0195"
+    },
+    {
+      "term": "서글프다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0196"
+    },
+    {
+      "term": "비참하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0197"
+    },
+    {
+      "term": "참담하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0198"
+    },
+    {
+      "term": "먹먹하다",
+      "kind": "predicate",
+      "labels": [
+        "sad"
+      ],
+      "context_required": false,
+      "id": "M0199"
+    },
+    {
+      "term": "마음이 무겁다",
+      "kind": "phrase",
+      "labels": [
+        "sad",
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0200"
+    },
+    {
+      "term": "가슴이 미어지다",
+      "kind": "phrase",
+      "labels": [
+        "sad"
+      ],
+      "context_required": true,
+      "id": "M0201"
+    },
+    {
+      "term": "눈물이 나다",
+      "kind": "phrase",
+      "labels": [
+        "sad",
+        "joy"
+      ],
+      "context_required": true,
+      "id": "M0202"
+    },
+    {
+      "term": "눈물이 핑 돌다",
+      "kind": "phrase",
+      "labels": [
+        "sad"
+      ],
+      "context_required": true,
+      "id": "M0203"
+    },
+    {
+      "term": "목이 메다",
+      "kind": "phrase",
+      "labels": [
+        "sad"
+      ],
+      "context_required": true,
+      "id": "M0204"
+    },
+    {
+      "term": "가슴이 먹먹하다",
+      "kind": "phrase",
+      "labels": [
+        "sad"
+      ],
+      "context_required": true,
+      "id": "M0205"
+    },
+    {
+      "term": "눈시울이 붉어지다",
+      "kind": "phrase",
+      "labels": [
+        "sad"
+      ],
+      "context_required": true,
+      "id": "M0206"
+    },
+    {
+      "term": "울음이 터지다",
+      "kind": "phrase",
+      "labels": [
+        "sad"
+      ],
+      "context_required": true,
+      "id": "M0207"
+    },
+    {
+      "term": "실망",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0208"
+    },
+    {
+      "term": "실망감",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0209"
+    },
+    {
+      "term": "서운함",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0210"
+    },
+    {
+      "term": "섭섭함",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0211"
+    },
+    {
+      "term": "배신감",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0212"
+    },
+    {
+      "term": "억울함",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0213"
+    },
+    {
+      "term": "원망",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0214"
+    },
+    {
+      "term": "야속함",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0215"
+    },
+    {
+      "term": "아쉬움",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0216"
+    },
+    {
+      "term": "상처",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": true,
+      "id": "M0217"
+    },
+    {
+      "term": "박탈감",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0218"
+    },
+    {
+      "term": "불신",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0219"
+    },
+    {
+      "term": "소외감",
+      "kind": "noun",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0220"
+    },
+    {
+      "term": "서운하다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0221"
+    },
+    {
+      "term": "섭섭하다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0222"
+    },
+    {
+      "term": "실망하다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0223"
+    },
+    {
+      "term": "실망스럽다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0224"
+    },
+    {
+      "term": "아쉽다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0225"
+    },
+    {
+      "term": "야속하다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0226"
+    },
+    {
+      "term": "억울하다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0227"
+    },
+    {
+      "term": "원망하다",
+      "kind": "predicate",
+      "labels": [
+        "hurt",
+        "guilt"
+      ],
+      "context_required": true,
+      "id": "M0228"
+    },
+    {
+      "term": "원망스럽다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0229"
+    },
+    {
+      "term": "속상해하다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0230"
+    },
+    {
+      "term": "섭섭해하다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0231"
+    },
+    {
+      "term": "서운해하다",
+      "kind": "predicate",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": false,
+      "id": "M0232"
+    },
+    {
+      "term": "마음에 걸리다",
+      "kind": "phrase",
+      "labels": [
+        "hurt",
+        "guilt",
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0233"
+    },
+    {
+      "term": "마음에 상처를 받다",
+      "kind": "phrase",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": true,
+      "id": "M0234"
+    },
+    {
+      "term": "뒤통수를 맞다",
+      "kind": "phrase",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": true,
+      "id": "M0235"
+    },
+    {
+      "term": "김이 빠지다",
+      "kind": "phrase",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": true,
+      "id": "M0236"
+    },
+    {
+      "term": "맥이 빠지다",
+      "kind": "phrase",
+      "labels": [
+        "hurt"
+      ],
+      "context_required": true,
+      "id": "M0237"
+    },
+    {
+      "term": "외로움",
+      "kind": "noun",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0238"
+    },
+    {
+      "term": "고독",
+      "kind": "noun",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0239"
+    },
+    {
+      "term": "고독감",
+      "kind": "noun",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0240"
+    },
+    {
+      "term": "고립감",
+      "kind": "noun",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0241"
+    },
+    {
+      "term": "적적함",
+      "kind": "noun",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0242"
+    },
+    {
+      "term": "쓸쓸함",
+      "kind": "noun",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0243"
+    },
+    {
+      "term": "공허함",
+      "kind": "noun",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0244"
+    },
+    {
+      "term": "공허감",
+      "kind": "noun",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0245"
+    },
+    {
+      "term": "허전함",
+      "kind": "noun",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0246"
+    },
+    {
+      "term": "단절감",
+      "kind": "noun",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0247"
+    },
+    {
+      "term": "외롭다",
+      "kind": "predicate",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0248"
+    },
+    {
+      "term": "쓸쓸하다",
+      "kind": "predicate",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0249"
+    },
+    {
+      "term": "적적하다",
+      "kind": "predicate",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0250"
+    },
+    {
+      "term": "공허하다",
+      "kind": "predicate",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0251"
+    },
+    {
+      "term": "허전하다",
+      "kind": "predicate",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0252"
+    },
+    {
+      "term": "고독하다",
+      "kind": "predicate",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0253"
+    },
+    {
+      "term": "고립되다",
+      "kind": "predicate",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": true,
+      "id": "M0254"
+    },
+    {
+      "term": "소외되다",
+      "kind": "predicate",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0255"
+    },
+    {
+      "term": "외로워하다",
+      "kind": "predicate",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": false,
+      "id": "M0256"
+    },
+    {
+      "term": "혼자 남겨진 것 같다",
+      "kind": "phrase",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": true,
+      "id": "M0257"
+    },
+    {
+      "term": "내 편이 없다",
+      "kind": "phrase",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0258"
+    },
+    {
+      "term": "기댈 곳이 없다",
+      "kind": "phrase",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0259"
+    },
+    {
+      "term": "말할 사람이 없다",
+      "kind": "phrase",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0260"
+    },
+    {
+      "term": "마음 한구석이 비다",
+      "kind": "phrase",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": true,
+      "id": "M0261"
+    },
+    {
+      "term": "나만 겉돌다",
+      "kind": "phrase",
+      "labels": [
+        "lonely"
+      ],
+      "context_required": true,
+      "id": "M0262"
+    },
+    {
+      "term": "분노",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0263"
+    },
+    {
+      "term": "화",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": true,
+      "id": "M0264"
+    },
+    {
+      "term": "노여움",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0265"
+    },
+    {
+      "term": "격분",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0266"
+    },
+    {
+      "term": "울분",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0267"
+    },
+    {
+      "term": "격노",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0268"
+    },
+    {
+      "term": "적개심",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0269"
+    },
+    {
+      "term": "분통",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0270"
+    },
+    {
+      "term": "분개",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0271"
+    },
+    {
+      "term": "분함",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0272"
+    },
+    {
+      "term": "반감",
+      "kind": "noun",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0273"
+    },
+    {
+      "term": "화나다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0274"
+    },
+    {
+      "term": "분하다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0275"
+    },
+    {
+      "term": "분노하다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0276"
+    },
+    {
+      "term": "격분하다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0277"
+    },
+    {
+      "term": "격노하다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0278"
+    },
+    {
+      "term": "분개하다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0279"
+    },
+    {
+      "term": "노엽다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0280"
+    },
+    {
+      "term": "발끈하다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0281"
+    },
+    {
+      "term": "열받다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0282"
+    },
+    {
+      "term": "빡치다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0283"
+    },
+    {
+      "term": "성나다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0284"
+    },
+    {
+      "term": "화내다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": false,
+      "id": "M0285"
+    },
+    {
+      "term": "흥분하다",
+      "kind": "predicate",
+      "labels": [
+        "anger"
+      ],
+      "context_required": true,
+      "id": "M0286"
+    },
+    {
+      "term": "화가 나다",
+      "kind": "phrase",
+      "labels": [
+        "anger"
+      ],
+      "context_required": true,
+      "id": "M0287"
+    },
+    {
+      "term": "속이 부글부글 끓다",
+      "kind": "phrase",
+      "labels": [
+        "anger"
+      ],
+      "context_required": true,
+      "id": "M0288"
+    },
+    {
+      "term": "피가 거꾸로 솟다",
+      "kind": "phrase",
+      "labels": [
+        "anger"
+      ],
+      "context_required": true,
+      "id": "M0289"
+    },
+    {
+      "term": "뚜껑이 열리다",
+      "kind": "phrase",
+      "labels": [
+        "anger"
+      ],
+      "context_required": true,
+      "id": "M0290"
+    },
+    {
+      "term": "열이 받다",
+      "kind": "phrase",
+      "labels": [
+        "anger"
+      ],
+      "context_required": true,
+      "id": "M0291"
+    },
+    {
+      "term": "분이 안 풀리다",
+      "kind": "phrase",
+      "labels": [
+        "anger"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0292"
+    },
+    {
+      "term": "짜증",
+      "kind": "noun",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0293"
+    },
+    {
+      "term": "신경질",
+      "kind": "noun",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0294"
+    },
+    {
+      "term": "불만",
+      "kind": "noun",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0295"
+    },
+    {
+      "term": "불쾌감",
+      "kind": "noun",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0296"
+    },
+    {
+      "term": "불쾌",
+      "kind": "noun",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0297"
+    },
+    {
+      "term": "짜증스러움",
+      "kind": "noun",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0298"
+    },
+    {
+      "term": "답답함",
+      "kind": "noun",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0299"
+    },
+    {
+      "term": "불편함",
+      "kind": "noun",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0300"
+    },
+    {
+      "term": "스트레스",
+      "kind": "noun",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0301"
+    },
+    {
+      "term": "불만족",
+      "kind": "noun",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0302"
+    },
+    {
+      "term": "짜증나다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0303"
+    },
+    {
+      "term": "짜증스럽다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0304"
+    },
+    {
+      "term": "불쾌하다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0305"
+    },
+    {
+      "term": "거슬리다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0306"
+    },
+    {
+      "term": "거북하다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0307"
+    },
+    {
+      "term": "답답하다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0308"
+    },
+    {
+      "term": "성가시다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0309"
+    },
+    {
+      "term": "불만스럽다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0310"
+    },
+    {
+      "term": "신경질적이다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0311"
+    },
+    {
+      "term": "불편하다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0312"
+    },
+    {
+      "term": "못마땅하다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0313"
+    },
+    {
+      "term": "귀찮다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0314"
+    },
+    {
+      "term": "짜증내다",
+      "kind": "predicate",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": false,
+      "id": "M0315"
+    },
+    {
+      "term": "짜증이 나다",
+      "kind": "phrase",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0316"
+    },
+    {
+      "term": "신경이 곤두서다",
+      "kind": "phrase",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0317"
+    },
+    {
+      "term": "속이 터지다",
+      "kind": "phrase",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0318"
+    },
+    {
+      "term": "신경에 거슬리다",
+      "kind": "phrase",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0319"
+    },
+    {
+      "term": "골치가 아프다",
+      "kind": "phrase",
+      "labels": [
+        "irritation"
+      ],
+      "context_required": true,
+      "id": "M0320"
+    },
+    {
+      "term": "불안",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0321"
+    },
+    {
+      "term": "불안감",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0322"
+    },
+    {
+      "term": "걱정",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0323"
+    },
+    {
+      "term": "염려",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0324"
+    },
+    {
+      "term": "근심",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0325"
+    },
+    {
+      "term": "초조함",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0326"
+    },
+    {
+      "term": "조바심",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0327"
+    },
+    {
+      "term": "긴장",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0328"
+    },
+    {
+      "term": "긴장감",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0329"
+    },
+    {
+      "term": "불안정",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0330"
+    },
+    {
+      "term": "초조",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0331"
+    },
+    {
+      "term": "불안함",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0332"
+    },
+    {
+      "term": "우려",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0333"
+    },
+    {
+      "term": "불길함",
+      "kind": "noun",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0334"
+    },
+    {
+      "term": "걱정하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0335"
+    },
+    {
+      "term": "걱정되다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0336"
+    },
+    {
+      "term": "걱정스럽다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0337"
+    },
+    {
+      "term": "불안하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0338"
+    },
+    {
+      "term": "초조하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0339"
+    },
+    {
+      "term": "초조해하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0340"
+    },
+    {
+      "term": "염려하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0341"
+    },
+    {
+      "term": "염려되다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0342"
+    },
+    {
+      "term": "긴장하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0343"
+    },
+    {
+      "term": "긴장되다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0344"
+    },
+    {
+      "term": "불길하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0345"
+    },
+    {
+      "term": "조급하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0346"
+    },
+    {
+      "term": "조마조마하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0347"
+    },
+    {
+      "term": "불안해하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0348"
+    },
+    {
+      "term": "노심초사하다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": false,
+      "id": "M0349"
+    },
+    {
+      "term": "떨리다",
+      "kind": "predicate",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0350"
+    },
+    {
+      "term": "마음이 놓이지 않다",
+      "kind": "phrase",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0351"
+    },
+    {
+      "term": "맘이 놓이지 않다",
+      "kind": "phrase",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0352"
+    },
+    {
+      "term": "마음이 조마조마하다",
+      "kind": "phrase",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0353"
+    },
+    {
+      "term": "애가 타다",
+      "kind": "phrase",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0354"
+    },
+    {
+      "term": "속이 타다",
+      "kind": "phrase",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0355"
+    },
+    {
+      "term": "안절부절못하다",
+      "kind": "phrase",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0356"
+    },
+    {
+      "term": "잠이 안 오다",
+      "kind": "phrase",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0357"
+    },
+    {
+      "term": "발을 동동 구르다",
+      "kind": "phrase",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0358"
+    },
+    {
+      "term": "신경이 쓰이다",
+      "kind": "phrase",
+      "labels": [
+        "anxiety"
+      ],
+      "context_required": true,
+      "id": "M0359"
+    },
+    {
+      "term": "공포",
+      "kind": "noun",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0360"
+    },
+    {
+      "term": "공포감",
+      "kind": "noun",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0361"
+    },
+    {
+      "term": "무서움",
+      "kind": "noun",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0362"
+    },
+    {
+      "term": "두려움",
+      "kind": "noun",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0363"
+    },
+    {
+      "term": "겁",
+      "kind": "noun",
+      "labels": [
+        "fear"
+      ],
+      "context_required": true,
+      "id": "M0364"
+    },
+    {
+      "term": "위협감",
+      "kind": "noun",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0365"
+    },
+    {
+      "term": "공포심",
+      "kind": "noun",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0366"
+    },
+    {
+      "term": "위축감",
+      "kind": "noun",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0367"
+    },
+    {
+      "term": "무섭다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0368"
+    },
+    {
+      "term": "두렵다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0369"
+    },
+    {
+      "term": "겁나다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0370"
+    },
+    {
+      "term": "겁먹다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0371"
+    },
+    {
+      "term": "섬뜩하다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0372"
+    },
+    {
+      "term": "무서워하다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0373"
+    },
+    {
+      "term": "두려워하다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0374"
+    },
+    {
+      "term": "위축되다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0375"
+    },
+    {
+      "term": "오싹하다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0376"
+    },
+    {
+      "term": "겁내다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0377"
+    },
+    {
+      "term": "무시무시하다",
+      "kind": "predicate",
+      "labels": [
+        "fear"
+      ],
+      "context_required": false,
+      "id": "M0378"
+    },
+    {
+      "term": "등골이 오싹하다",
+      "kind": "phrase",
+      "labels": [
+        "fear"
+      ],
+      "context_required": true,
+      "id": "M0379"
+    },
+    {
+      "term": "겁이 나다",
+      "kind": "phrase",
+      "labels": [
+        "fear"
+      ],
+      "context_required": true,
+      "id": "M0380"
+    },
+    {
+      "term": "가슴이 철렁하다",
+      "kind": "phrase",
+      "labels": [
+        "fear",
+        "surprise"
+      ],
+      "context_required": true,
+      "id": "M0381"
+    },
+    {
+      "term": "간이 콩알만 해지다",
+      "kind": "phrase",
+      "labels": [
+        "fear"
+      ],
+      "context_required": true,
+      "id": "M0382"
+    },
+    {
+      "term": "겁에 질리다",
+      "kind": "phrase",
+      "labels": [
+        "fear"
+      ],
+      "context_required": true,
+      "id": "M0383"
+    },
+    {
+      "term": "부담",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": true,
+      "id": "M0384"
+    },
+    {
+      "term": "부담감",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0385"
+    },
+    {
+      "term": "압박감",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0386"
+    },
+    {
+      "term": "중압감",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0387"
+    },
+    {
+      "term": "압박",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": true,
+      "id": "M0388"
+    },
+    {
+      "term": "책임감",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": true,
+      "id": "M0389"
+    },
+    {
+      "term": "막막함",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0390"
+    },
+    {
+      "term": "막연함",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0391"
+    },
+    {
+      "term": "좌절감",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0392"
+    },
+    {
+      "term": "무력감",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0393"
+    },
+    {
+      "term": "절망",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0394"
+    },
+    {
+      "term": "절망감",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0395"
+    },
+    {
+      "term": "낙담",
+      "kind": "noun",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0396"
+    },
+    {
+      "term": "부담스럽다",
+      "kind": "predicate",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0397"
+    },
+    {
+      "term": "부담되다",
+      "kind": "predicate",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0398"
+    },
+    {
+      "term": "막막하다",
+      "kind": "predicate",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0399"
+    },
+    {
+      "term": "막연하다",
+      "kind": "predicate",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0400"
+    },
+    {
+      "term": "좌절하다",
+      "kind": "predicate",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0401"
+    },
+    {
+      "term": "절망하다",
+      "kind": "predicate",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0402"
+    },
+    {
+      "term": "낙담하다",
+      "kind": "predicate",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0403"
+    },
+    {
+      "term": "무력하다",
+      "kind": "predicate",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0404"
+    },
+    {
+      "term": "버겁다",
+      "kind": "predicate",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0405"
+    },
+    {
+      "term": "암담하다",
+      "kind": "predicate",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": false,
+      "id": "M0406"
+    },
+    {
+      "term": "어깨가 무겁다",
+      "kind": "phrase",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": true,
+      "id": "M0407"
+    },
+    {
+      "term": "앞이 캄캄하다",
+      "kind": "phrase",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": true,
+      "id": "M0408"
+    },
+    {
+      "term": "어디서부터 시작해야 할지 모르겠다",
+      "kind": "phrase",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0409"
+    },
+    {
+      "term": "손에 잡히지 않다",
+      "kind": "phrase",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0410"
+    },
+    {
+      "term": "감당이 안 되다",
+      "kind": "phrase",
+      "labels": [
+        "pressure"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0411"
+    },
+    {
+      "term": "피로",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0412"
+    },
+    {
+      "term": "피로감",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0413"
+    },
+    {
+      "term": "피곤함",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0414"
+    },
+    {
+      "term": "탈진",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0415"
+    },
+    {
+      "term": "번아웃",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0416"
+    },
+    {
+      "term": "소진",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0417"
+    },
+    {
+      "term": "무기력",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0418"
+    },
+    {
+      "term": "무기력감",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0419"
+    },
+    {
+      "term": "나른함",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0420"
+    },
+    {
+      "term": "졸음",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0421"
+    },
+    {
+      "term": "고단함",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0422"
+    },
+    {
+      "term": "피곤",
+      "kind": "noun",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0423"
+    },
+    {
+      "term": "지치다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0424"
+    },
+    {
+      "term": "힘들다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0425"
+    },
+    {
+      "term": "힘겹다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0426"
+    },
+    {
+      "term": "피곤하다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0427"
+    },
+    {
+      "term": "피로하다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0428"
+    },
+    {
+      "term": "고단하다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0429"
+    },
+    {
+      "term": "무기력하다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0430"
+    },
+    {
+      "term": "나른하다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0431"
+    },
+    {
+      "term": "탈진하다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0432"
+    },
+    {
+      "term": "소진되다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0433"
+    },
+    {
+      "term": "졸리다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0434"
+    },
+    {
+      "term": "힘들어하다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": false,
+      "id": "M0435"
+    },
+    {
+      "term": "지긋지긋하다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0436"
+    },
+    {
+      "term": "지겹다",
+      "kind": "predicate",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0437"
+    },
+    {
+      "term": "기운이 없다",
+      "kind": "phrase",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0438"
+    },
+    {
+      "term": "힘이 없다",
+      "kind": "phrase",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0439"
+    },
+    {
+      "term": "녹초가 되다",
+      "kind": "phrase",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0440"
+    },
+    {
+      "term": "몸이 천근만근이다",
+      "kind": "phrase",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0441"
+    },
+    {
+      "term": "아무것도 하기 싫다",
+      "kind": "phrase",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0442"
+    },
+    {
+      "term": "손 하나 까딱하기 싫다",
+      "kind": "phrase",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0443"
+    },
+    {
+      "term": "에너지가 바닥나다",
+      "kind": "phrase",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0444"
+    },
+    {
+      "term": "진이 빠지다",
+      "kind": "phrase",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "id": "M0445"
+    },
+    {
+      "term": "의욕이 없다",
+      "kind": "phrase",
+      "labels": [
+        "tired"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0446"
+    },
+    {
+      "term": "놀람",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0447"
+    },
+    {
+      "term": "당황",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0448"
+    },
+    {
+      "term": "충격",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0449"
+    },
+    {
+      "term": "경악",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0450"
+    },
+    {
+      "term": "당혹감",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0451"
+    },
+    {
+      "term": "당혹",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0452"
+    },
+    {
+      "term": "황당함",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0453"
+    },
+    {
+      "term": "난감함",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0454"
+    },
+    {
+      "term": "혼란",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0455"
+    },
+    {
+      "term": "혼란스러움",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0456"
+    },
+    {
+      "term": "혼동",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0457"
+    },
+    {
+      "term": "혼란감",
+      "kind": "noun",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0458"
+    },
+    {
+      "term": "놀라다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": true,
+      "id": "M0459"
+    },
+    {
+      "term": "놀랍다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0460"
+    },
+    {
+      "term": "당황하다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": true,
+      "id": "M0461"
+    },
+    {
+      "term": "당황스럽다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0462"
+    },
+    {
+      "term": "황당하다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0463"
+    },
+    {
+      "term": "당혹스럽다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0464"
+    },
+    {
+      "term": "난처하다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0465"
+    },
+    {
+      "term": "난감하다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0466"
+    },
+    {
+      "term": "경악하다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0467"
+    },
+    {
+      "term": "어이없다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0468"
+    },
+    {
+      "term": "어리둥절하다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0469"
+    },
+    {
+      "term": "당혹하다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0470"
+    },
+    {
+      "term": "얼떨떨하다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0471"
+    },
+    {
+      "term": "혼란스럽다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0472"
+    },
+    {
+      "term": "헷갈리다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": false,
+      "id": "M0473"
+    },
+    {
+      "term": "신기하다",
+      "kind": "predicate",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": true,
+      "id": "M0474"
+    },
+    {
+      "term": "머리가 하얘지다",
+      "kind": "phrase",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": true,
+      "id": "M0475"
+    },
+    {
+      "term": "말문이 막히다",
+      "kind": "phrase",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": true,
+      "id": "M0476"
+    },
+    {
+      "term": "어쩔 줄 모르다",
+      "kind": "phrase",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0477"
+    },
+    {
+      "term": "할 말을 잃다",
+      "kind": "phrase",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": true,
+      "id": "M0478"
+    },
+    {
+      "term": "입이 떡 벌어지다",
+      "kind": "phrase",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": true,
+      "id": "M0479"
+    },
+    {
+      "term": "정신이 하나도 없다",
+      "kind": "phrase",
+      "labels": [
+        "surprise"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0480"
+    },
+    {
+      "term": "죄책감",
+      "kind": "noun",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0481"
+    },
+    {
+      "term": "미안함",
+      "kind": "noun",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0482"
+    },
+    {
+      "term": "후회",
+      "kind": "noun",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0483"
+    },
+    {
+      "term": "자책",
+      "kind": "noun",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0484"
+    },
+    {
+      "term": "자책감",
+      "kind": "noun",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0485"
+    },
+    {
+      "term": "가책",
+      "kind": "noun",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0486"
+    },
+    {
+      "term": "죄의식",
+      "kind": "noun",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0487"
+    },
+    {
+      "term": "뉘우침",
+      "kind": "noun",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0488"
+    },
+    {
+      "term": "회한",
+      "kind": "noun",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0489"
+    },
+    {
+      "term": "미안하다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0490"
+    },
+    {
+      "term": "죄송하다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0491"
+    },
+    {
+      "term": "송구하다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0492"
+    },
+    {
+      "term": "후회하다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0493"
+    },
+    {
+      "term": "후회되다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0494"
+    },
+    {
+      "term": "뉘우치다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0495"
+    },
+    {
+      "term": "자책하다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0496"
+    },
+    {
+      "term": "죄스럽다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0497"
+    },
+    {
+      "term": "반성하다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": true,
+      "id": "M0498"
+    },
+    {
+      "term": "후회스럽다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0499"
+    },
+    {
+      "term": "미안해하다",
+      "kind": "predicate",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": false,
+      "id": "M0500"
+    },
+    {
+      "term": "내 탓 같다",
+      "kind": "phrase",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": true,
+      "id": "M0501"
+    },
+    {
+      "term": "나를 탓하다",
+      "kind": "phrase",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": true,
+      "id": "M0502"
+    },
+    {
+      "term": "시간을 되돌리고 싶다",
+      "kind": "phrase",
+      "labels": [
+        "guilt"
+      ],
+      "context_required": true,
+      "id": "M0503"
+    },
+    {
+      "term": "수치",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": true,
+      "id": "M0504"
+    },
+    {
+      "term": "수치심",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0505"
+    },
+    {
+      "term": "창피함",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0506"
+    },
+    {
+      "term": "부끄러움",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0507"
+    },
+    {
+      "term": "민망함",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0508"
+    },
+    {
+      "term": "열등감",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0509"
+    },
+    {
+      "term": "자괴감",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0510"
+    },
+    {
+      "term": "모멸감",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0511"
+    },
+    {
+      "term": "굴욕감",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0512"
+    },
+    {
+      "term": "위축",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": true,
+      "id": "M0513"
+    },
+    {
+      "term": "부끄럼",
+      "kind": "noun",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0514"
+    },
+    {
+      "term": "부끄럽다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0515"
+    },
+    {
+      "term": "민망하다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0516"
+    },
+    {
+      "term": "창피하다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0517"
+    },
+    {
+      "term": "수치스럽다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0518"
+    },
+    {
+      "term": "쑥스럽다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0519"
+    },
+    {
+      "term": "부끄러워하다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0520"
+    },
+    {
+      "term": "창피해하다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0521"
+    },
+    {
+      "term": "멋쩍다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0522"
+    },
+    {
+      "term": "겸연쩍다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0523"
+    },
+    {
+      "term": "초라하다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0524"
+    },
+    {
+      "term": "한심하다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0525"
+    },
+    {
+      "term": "비굴하다",
+      "kind": "predicate",
+      "labels": [
+        "shame"
+      ],
+      "context_required": false,
+      "id": "M0526"
+    },
+    {
+      "term": "쥐구멍에 숨고 싶다",
+      "kind": "phrase",
+      "labels": [
+        "shame"
+      ],
+      "context_required": true,
+      "id": "M0527"
+    },
+    {
+      "term": "얼굴이 화끈거리다",
+      "kind": "phrase",
+      "labels": [
+        "shame"
+      ],
+      "context_required": true,
+      "id": "M0528"
+    },
+    {
+      "term": "고개를 들 수 없다",
+      "kind": "phrase",
+      "labels": [
+        "shame"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0529"
+    },
+    {
+      "term": "내가 작아지는 것 같다",
+      "kind": "phrase",
+      "labels": [
+        "shame"
+      ],
+      "context_required": true,
+      "id": "M0530"
+    },
+    {
+      "term": "거부감",
+      "kind": "noun",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0531"
+    },
+    {
+      "term": "혐오",
+      "kind": "noun",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0532"
+    },
+    {
+      "term": "혐오감",
+      "kind": "noun",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0533"
+    },
+    {
+      "term": "증오",
+      "kind": "noun",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0534"
+    },
+    {
+      "term": "미움",
+      "kind": "noun",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0535"
+    },
+    {
+      "term": "역겨움",
+      "kind": "noun",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0536"
+    },
+    {
+      "term": "증오심",
+      "kind": "noun",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0537"
+    },
+    {
+      "term": "경멸",
+      "kind": "noun",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0538"
+    },
+    {
+      "term": "싫증",
+      "kind": "noun",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0539"
+    },
+    {
+      "term": "질색",
+      "kind": "noun",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0540"
+    },
+    {
+      "term": "싫다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": true,
+      "id": "M0541"
+    },
+    {
+      "term": "싫어하다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0542"
+    },
+    {
+      "term": "밉다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0543"
+    },
+    {
+      "term": "미워하다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0544"
+    },
+    {
+      "term": "혐오하다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0545"
+    },
+    {
+      "term": "역겹다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0546"
+    },
+    {
+      "term": "증오하다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0547"
+    },
+    {
+      "term": "경멸하다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0548"
+    },
+    {
+      "term": "질리다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0549"
+    },
+    {
+      "term": "꺼리다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0550"
+    },
+    {
+      "term": "꺼림칙하다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0551"
+    },
+    {
+      "term": "질색하다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0552"
+    },
+    {
+      "term": "껄끄럽다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0553"
+    },
+    {
+      "term": "불쾌해하다",
+      "kind": "predicate",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": false,
+      "id": "M0554"
+    },
+    {
+      "term": "정이 떨어지다",
+      "kind": "phrase",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": true,
+      "id": "M0555"
+    },
+    {
+      "term": "꼴도 보기 싫다",
+      "kind": "phrase",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": true,
+      "id": "M0556"
+    },
+    {
+      "term": "진저리가 나다",
+      "kind": "phrase",
+      "labels": [
+        "aversion"
+      ],
+      "context_required": true,
+      "id": "M0557"
+    },
+    {
+      "term": "부러움",
+      "kind": "noun",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0558"
+    },
+    {
+      "term": "시기심",
+      "kind": "noun",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0559"
+    },
+    {
+      "term": "질투",
+      "kind": "noun",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0560"
+    },
+    {
+      "term": "질투심",
+      "kind": "noun",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0561"
+    },
+    {
+      "term": "선망",
+      "kind": "noun",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0562"
+    },
+    {
+      "term": "부럽다",
+      "kind": "predicate",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0563"
+    },
+    {
+      "term": "시기하다",
+      "kind": "predicate",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0564"
+    },
+    {
+      "term": "질투하다",
+      "kind": "predicate",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0565"
+    },
+    {
+      "term": "부러워하다",
+      "kind": "predicate",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0566"
+    },
+    {
+      "term": "선망하다",
+      "kind": "predicate",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0567"
+    },
+    {
+      "term": "샘나다",
+      "kind": "predicate",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0568"
+    },
+    {
+      "term": "질투나다",
+      "kind": "predicate",
+      "labels": [
+        "envy"
+      ],
+      "context_required": false,
+      "id": "M0569"
+    },
+    {
+      "term": "샘이 나다",
+      "kind": "phrase",
+      "labels": [
+        "envy"
+      ],
+      "context_required": true,
+      "id": "M0570"
+    },
+    {
+      "term": "남과 비교하게 되다",
+      "kind": "phrase",
+      "labels": [
+        "envy"
+      ],
+      "context_required": true,
+      "id": "M0571"
+    },
+    {
+      "term": "착잡함",
+      "kind": "noun",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0572"
+    },
+    {
+      "term": "양가감정",
+      "kind": "noun",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0573"
+    },
+    {
+      "term": "갈등",
+      "kind": "noun",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": true,
+      "id": "M0574"
+    },
+    {
+      "term": "고민",
+      "kind": "noun",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": true,
+      "id": "M0575"
+    },
+    {
+      "term": "망설임",
+      "kind": "noun",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0576"
+    },
+    {
+      "term": "미련",
+      "kind": "noun",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0577"
+    },
+    {
+      "term": "아련함",
+      "kind": "noun",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0578"
+    },
+    {
+      "term": "심란함",
+      "kind": "noun",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0579"
+    },
+    {
+      "term": "동요",
+      "kind": "noun",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0580"
+    },
+    {
+      "term": "착잡하다",
+      "kind": "predicate",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0581"
+    },
+    {
+      "term": "심란하다",
+      "kind": "predicate",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0582"
+    },
+    {
+      "term": "싱숭생숭하다",
+      "kind": "predicate",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0583"
+    },
+    {
+      "term": "망설이다",
+      "kind": "predicate",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0584"
+    },
+    {
+      "term": "갈등하다",
+      "kind": "predicate",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0585"
+    },
+    {
+      "term": "고민하다",
+      "kind": "predicate",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0586"
+    },
+    {
+      "term": "복잡하다",
+      "kind": "predicate",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": true,
+      "id": "M0587"
+    },
+    {
+      "term": "미묘하다",
+      "kind": "predicate",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": true,
+      "id": "M0588"
+    },
+    {
+      "term": "아련하다",
+      "kind": "predicate",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": false,
+      "id": "M0589"
+    },
+    {
+      "term": "흔들리다",
+      "kind": "predicate",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": true,
+      "id": "M0590"
+    },
+    {
+      "term": "마음이 뒤숭숭하다",
+      "kind": "phrase",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": true,
+      "id": "M0591"
+    },
+    {
+      "term": "만감이 교차하다",
+      "kind": "phrase",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": true,
+      "id": "M0592"
+    },
+    {
+      "term": "마음이 복잡하다",
+      "kind": "phrase",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": true,
+      "id": "M0593"
+    },
+    {
+      "term": "웃어야 할지 울어야 할지 모르겠다",
+      "kind": "phrase",
+      "labels": [
+        "mixed"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0594"
+    },
+    {
+      "term": "권태",
+      "kind": "noun",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0595"
+    },
+    {
+      "term": "지루함",
+      "kind": "noun",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0596"
+    },
+    {
+      "term": "무료함",
+      "kind": "noun",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0597"
+    },
+    {
+      "term": "심심함",
+      "kind": "noun",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0598"
+    },
+    {
+      "term": "권태감",
+      "kind": "noun",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0599"
+    },
+    {
+      "term": "따분함",
+      "kind": "noun",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0600"
+    },
+    {
+      "term": "지루하다",
+      "kind": "predicate",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0601"
+    },
+    {
+      "term": "따분하다",
+      "kind": "predicate",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0602"
+    },
+    {
+      "term": "심심하다",
+      "kind": "predicate",
+      "labels": [
+        "bored"
+      ],
+      "context_required": true,
+      "id": "M0603"
+    },
+    {
+      "term": "무료하다",
+      "kind": "predicate",
+      "labels": [
+        "bored"
+      ],
+      "context_required": true,
+      "id": "M0604"
+    },
+    {
+      "term": "지루해하다",
+      "kind": "predicate",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0605"
+    },
+    {
+      "term": "심심해하다",
+      "kind": "predicate",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0606"
+    },
+    {
+      "term": "따분해하다",
+      "kind": "predicate",
+      "labels": [
+        "bored"
+      ],
+      "context_required": false,
+      "id": "M0607"
+    },
+    {
+      "term": "시간이 안 가다",
+      "kind": "phrase",
+      "labels": [
+        "bored"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0608"
+    },
+    {
+      "term": "할 게 없다",
+      "kind": "phrase",
+      "labels": [
+        "bored"
+      ],
+      "context_required": true,
+      "internal_operator": true,
+      "id": "M0609"
+    }
+  ]
+}

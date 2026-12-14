@@ -104,9 +104,38 @@ async function type(text) {
 }
 
 async function layout() {
-  assert.equal(await run(`["html","body","#scroll-area","#messages",".card","#test-list","#analysis-panel","#analysis-details",".token-table",".bar"].every(
+  assert.equal(await run(`["html","body","#scroll-area","#messages",".card","#test-list","#analysis-panel","#analysis-details","#analysis-emotion",".emotion-scores",".token-table",".bar"].every(
     s => [...document.querySelectorAll(s)].every(n => n.scrollWidth <= n.clientWidth + 1)
   )`), true, "가로 넘침");
+}
+
+async function checkEmotion() {
+  const text = await run("by('#analysis-source').textContent");
+  const response = await fetch(base + "/api/analyze", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }),
+  });
+  assert.equal(response.status, 200);
+  const { emotion_classification: emotion } = await response.json();
+  const method = await run("by('#emotion-method').textContent");
+  if (emotion === null) {
+    assert.ok(!process.argv.includes("--require-model"), "로컬 모델이 연결되지 않았습니다.");
+    assert.equal(method, "모델 미연결");
+    assert.equal(await run("count('#analysis-emotion .tags, .emotion-details')"), 0);
+    return;
+  }
+  assert.equal(method, "TF-IDF + SVM");
+  for (const key of ["groups", "labels"]) {
+    const tags = await run(`Array.from(document.querySelectorAll('.emotion-${key} span'), n => n.textContent)`);
+    assert.deepEqual(tags, emotion[key]);
+  }
+  assert.equal(await run("count('.emotion-status')"), Number(emotion.abstained));
+  assert.equal(await run("count('.emotion-scores dd')"), 44);
+  assert.equal(await run("count('.emotion-scores .positive')"), emotion.labels.length);
+  assert.doesNotMatch(await run("by('.emotion-scores').textContent"), /%/);
+  await click(".emotion-details summary");
+  assert.ok(await run("by('.emotion-details').open"));
+  assert.match(await run("by('.emotion-details').textContent"), /확률/);
+  await layout();
 }
 
 async function checkAnalysis() {
@@ -129,6 +158,7 @@ async function checkAnalysis() {
   assert.match(await run("by('#analysis-tokens').textContent"), /VA형용사/);
   assert.match(await run("by('#analysis-keywords').textContent"), /힘들다/);
   assert.equal(await run("by('#analysis-source mark.time').textContent"), "요즘");
+  await checkEmotion();
   await type("기쁘지만 조금 불안해요.");
   await click("#send");
   await wait("count('.inspect') === 2");
@@ -171,6 +201,7 @@ async function checkAnalysis() {
   await enter();
   await wait("by('progress')?.value === 2");
   assert.equal(await run("by('#analysis-source .negation').textContent"), "지 않아요");
+  await checkEmotion();
   await click(".back");
   assert.equal(await run("count('.inspect')"), 3);
   assert.equal(await run("by('#analysis-source').textContent"), "요즘 취업 준비가 너무 힘들어요.");
@@ -179,6 +210,14 @@ async function checkAnalysis() {
   await wait("by('progress')?.value === 2");
   assert.equal(await run("count('#analysis-source b')"), 0);
   await click(".stop");
+  await type("zqzcxvksjfhq");
+  await enter();
+  await wait("by('#analysis-source').textContent === 'zqzcxvksjfhq'");
+  if (process.argv.includes("--require-model")) {
+    assert.match(await run("by('.emotion-status').textContent"), /판단 보류/);
+    assert.equal(await run("count('#analysis-emotion .tags')"), 0);
+  }
+  await checkEmotion();
   await type("오늘 정말 행복해요. ".repeat(100));
   await enter();
   await wait("count('#analysis-tokens tr') > 500");
@@ -193,16 +232,17 @@ async function checkAnalysis() {
   assert.ok(await run("by('#analysis-panel').hidden && !by('main').inert"));
   await viewport(320, 640);
   await click("#toggle-analysis");
+  await checkEmotion();
   await layout();
   await click("#close-analysis");
   await click("#mobile-new");
-  assert.equal(await run("count('#analysis-history option') + count('#analysis-tokens tr')"), 0);
+  assert.equal(await run("count('#analysis-history option') + count('#analysis-tokens tr') + count('#analysis-emotion > *')"), 0);
   await viewport(1440, 900);
   await click("#toggle-analysis");
   await click("#new-chat");
   assert.ok(await run("by('#analysis-panel').hidden"));
   await run("window.fetch = originalFetch");
-  console.log("PASS 언어 분석 패널, 선택 변경, 자유 응답, 분석 재사용, 번호·선택 구분, 긴 문장, 초기화");
+  console.log("PASS 언어 분석 패널, 감정 태그·점수와 API 대조, 선택 변경, 자유 응답, 분석 재사용, 번호·선택 구분, 긴 문장, 초기화");
 }
 
 async function check() {

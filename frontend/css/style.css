@@ -540,6 +540,26 @@ progress::-moz-progress-bar { background: var(--green); }
 #analysis-panel .intensifier { --accent: #875818; --tint: var(--gold-bg); }
 #analysis-panel .mitigator, #analysis-panel .contrast { --accent: #59498b; --tint: var(--violet-bg); }
 #analysis-panel .time, #analysis-panel .frequency { --accent: #245e81; --tint: var(--sky-bg); }
+#analysis-emotion h4 { margin: 12px 0 6px; font-size: 12px; font-weight: 500; color: var(--secondary); }
+#analysis-emotion .tags { gap: 5px; margin-top: 0; }
+#analysis-emotion .tags span { max-width: 100%; font-size: 13px; padding: 4px 9px; }
+#analysis-emotion .emotion-labels span { background: var(--panel); color: var(--secondary); }
+.emotion-status { font-size: 13px; line-height: 1.6; color: var(--secondary); }
+.emotion-details { margin-top: 10px; font-size: 13px; }
+.emotion-details summary { cursor: pointer; color: var(--green-dark); }
+.emotion-scores {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 12px;
+  max-height: min(32vh, 250px);
+  margin: 9px 0 0;
+  padding: 12px;
+  background: var(--panel);
+  border-radius: 10px;
+  overflow: auto;
+}
+.emotion-scores dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; color: var(--secondary); }
+.emotion-scores dd.positive { color: var(--green-dark); font-weight: 700; }
 #analysis-keywords { gap: 6px; max-height: 11em; overflow: auto; }
 #analysis-keywords span { padding: 4px 10px; font-size: 13px; }
 .analysis-note, .none { font-size: 12px; line-height: 1.65; color: var(--muted); }

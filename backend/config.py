@@ -9,6 +9,11 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
 TESTS_DIR = ROOT_DIR / "data" / "tests"
 LINGUISTICS_DIR = ROOT_DIR / "data" / "linguistics"
+EMOTIONS_DIR = ROOT_DIR / "data" / "emotions"
+KOTE_DIR = ROOT_DIR / "data" / "training" / "raw" / "kote"
+MODEL_PATH = ROOT_DIR / "models" / "emotion_svm.joblib"
+MODEL_RECEIPT = ROOT_DIR / "data" / "training" / "processed" / "emotion_svm.local.json"
+REPORTS_DIR = ROOT_DIR / "reports"
 load_dotenv(ROOT_DIR / ".env", encoding="utf-8-sig")
 
 APP_NAME = os.getenv("APP_NAME", "").strip() or "마음의 언어"
