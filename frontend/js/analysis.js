@@ -2,6 +2,8 @@ import { button, element } from "./cards.js";
 
 const $ = selector => document.querySelector(selector);
 const panel = $("#analysis-panel");
+const emptyHeading = $("#analysis-empty h3");
+const initialHeading = emptyHeading.textContent;
 const toggle = $("#toggle-analysis");
 const history = $("#analysis-history");
 const narrow = matchMedia("(max-width: 1023px)");
@@ -23,7 +25,7 @@ function showSource(data) {
   let cursor = 0;
   const marks = [...data.linguistic_expressions];
   for (const [i, hit] of (data.emotion_lexicon ?? []).entries()) {
-    const flags = data.emotion_context?.[i].flags ?? [];
+    const flags = data.emotion_context?.[i]?.flags ?? [];
     const negative = flags.includes("negated") || flags.includes("review_negation");
     // 겹치는 부분은 기존 언어 표현 색상을 우선한다.
     if (!data.linguistic_expressions.some(e =>
@@ -126,7 +128,7 @@ function showEvidence(data) {
       " · 시작 " + hit.start + " · 길이 " + hit.length));
     words.append(item, element("p", "analysis-note", kinds[hit.kind] + " · " + hit.emotions.join(", ")));
     if (!ctx) continue;
-    const cues = ctx.flags.map(flag => cueNames[flag] + " (" + ctx.cues[flag].join(", ") + ")");
+    const cues = ctx.flags.map(flag => (cueNames[flag] ?? flag) + " (" + (ctx.cues[flag] ?? []).join(", ") + ")");
     context.append(element("p", "cue-row", hit.term + " · " + (cues.join(" / ") || "별도 단서 없음")));
   }
 }
@@ -193,7 +195,9 @@ function showSemantics(data) {
   const hold = data.sessionHold || choice?.hold_reason;
   node.replaceChildren(element("strong", "", topic?.primary ?? "주제 판단 보류"));
   if (topic?.hold_reason) node.append(element("p", "analysis-note", topic.hold_reason));
-  node.append(element("p", "analysis-note", model ? "임베딩 연결 · " + model : "임베딩 미연결"));
+  const skipped = !model && data.rag_retrieval?.status === "skipped";
+  node.append(element("p", "analysis-note",
+    model ? "임베딩 연결 · " + model : skipped ? "임베딩 생략" : "임베딩 미연결"));
   if (hold) node.append(element("p", "recommendation-status", "추천 보류 · " + hold));
   else if (choice?.test_id) {
     node.append(element("p", "recommendation-status", "추천 · " + choice.title),
@@ -219,24 +223,68 @@ function showSemantics(data) {
   node.append(details);
 }
 
+function showReferences(result) {
+  const labels = { matched: "검색 완료", skipped: "검색 생략", no_match: "일치 없음", unavailable: "미연결" };
+  const status = $("#rag-status");
+  const block = $("#analysis-rag");
+  if (!status || !block) return;
+  status.textContent = labels[result?.status] ?? "미연결";
+  block.replaceChildren();
+  if (!result) return;
+  if (result.reason) block.append(element("p", "analysis-note", result.reason));
+  if (result.status !== "matched") return;
+  if (!Array.isArray(result.matches) || !result.matches.length ||
+      !result.matches.every(hit => hit?.id && hit.title && hit.source_title && hit.approach &&
+        hit.author && /^https:\/\//i.test(hit.url) && Number.isFinite(hit.cosine))) {
+    status.textContent = "자료 표시 불가";
+    return;
+  }
+  for (const hit of result.matches) {
+    const details = element("details", "emotion-details");
+    const link = element("a", "", hit.source_title);
+    link.href = hit.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    details.append(element("summary", "", hit.title),
+      element("p", "", hit.approach + " · 코사인 유사도 " + hit.cosine.toFixed(4)),
+      element("small", "", hit.id + " · " + hit.author), link, element("small", "", hit.url));
+    block.append(details);
+  }
+  if (result.matches.length) block.append(element("p", "analysis-note",
+    "로컬 검색 결과예요. 유사도는 심리 상태의 확률이 아니며 대화 예시는 창작 자료예요."));
+}
+
 function render() {
   const data = entries.get(selected);
   $("#analysis-empty").hidden = Boolean(data);
   $("#analysis-content").hidden = !data;
   if (!data) {
-    for (const id of ["source", "semantic", "fusion", "lexicon", "context", "emotion", "tokens", "keywords", "expressions"]) {
-      $("#analysis-" + id).replaceChildren();
+    for (const id of ["source", "semantic", "rag", "fusion", "lexicon", "context", "emotion", "tokens", "keywords", "expressions"]) {
+      $("#analysis-" + id)?.replaceChildren();
     }
     $("#emotion-method").textContent = "";
     $("#fusion-status").textContent = "";
+    if ($("#rag-status")) $("#rag-status").textContent = "";
     for (const id of ["sentence", "keyword", "token"]) $("#" + id + "-count").textContent = "";
     return;
   }
+  try {
+    renderDetails(data);
+  } catch {
+    // 이전 메시지의 일부 결과와 섞어 보여 주지 않는다.
+    $("#analysis-content").hidden = true;
+    $("#analysis-empty").hidden = false;
+    emptyHeading.textContent = "이 문장의 분석을 표시하지 못했어요";
+  }
+}
+
+function renderDetails(data) {
   $("#sentence-count").textContent = data.sentences.length + "문장";
   $("#keyword-count").textContent = data.keywords.length + "개";
   $("#token-count").textContent = data.morphology.length + "개";
   showSource(data);
   showSemantics(data);
+  showReferences(data.rag_retrieval);
   showEvidence(data);
   showEmotion(data.emotion_classification);
   if (data.emotion_fusion && data.emotion_classification) {
@@ -297,13 +345,13 @@ narrow.addEventListener("change", () => setOpen(!panel.hidden));
 
 export function existingAnalysis(text, forTest = false) {
   for (const data of entries.values()) {
-    if (data.text === text && (forTest || !data.testOnly)) return data;
+    if (data.text === text && forTest === data.testOnly) return data;
   }
   return null;
 }
 
 export function attachAnalysis(row, data, sessionHold = null, testOnly = false) {
-  if (!data) return;
+  if (typeof data?.text !== "string") return;
   entries.set(row, { ...data, sessionHold, testOnly });
   const inspect = button("", "inspect", () => {
     select(row);
@@ -324,5 +372,6 @@ export function forgetAnalysis(row) {
 export function resetAnalysis() {
   entries.clear();
   setOpen(false);
+  emptyHeading.textContent = initialHeading;
   select(null);
 }

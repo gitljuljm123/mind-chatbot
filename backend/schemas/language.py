@@ -105,7 +105,24 @@ class Recommendation(BaseModel):
     weights: dict[str, float] = Field(default_factory=dict)
 
 
+class Reference(BaseModel):
+    id: str
+    title: str
+    approach: str
+    cosine: float = Field(ge=-1, le=1)
+    source_title: str
+    author: str
+    url: str
+
+
+class Retrieval(BaseModel):
+    status: Literal["matched", "skipped", "no_match", "unavailable"]
+    reason: str | None = None
+    matches: list[Reference] = Field(default_factory=list)
+
+
 class LanguageAnalysis(BaseModel):
+    rag_retrieval: Retrieval | None = None
     topic_classification: TopicAnalysis | None = None
     test_recommendation: Recommendation | None = None
     text: str

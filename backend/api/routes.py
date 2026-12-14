@@ -2,6 +2,8 @@ from fastapi import APIRouter, Response
 from fastapi.concurrency import run_in_threadpool
 
 from backend import config
+from backend.chatbot.budget import budget
+from backend.chatbot.openai_chat import enabled
 from backend.api.psychology_tests import router as tests_router
 from backend.schemas.chat import AnalyzedChatResponse, ChatRequest, ChatResponse
 from backend.schemas.language import AnalysisRequest, LanguageAnalysis
@@ -27,15 +29,31 @@ async def public_config() -> dict[str, str | int]:
     }
 
 
+@router.post("/chat/session")
+async def start_chat(response: Response) -> dict:
+    """Issue only an opaque, short-lived budget ID. No external request."""
+    response.headers["Cache-Control"] = "no-store"
+    return {"session": budget.create() if enabled() else None}
+
+
 @router.post("/chat")
 async def chat(request: ChatRequest, response: Response,
                analyze: bool = False) -> AnalyzedChatResponse | ChatResponse:
     response.headers["Cache-Control"] = "no-store"
-    reply = await reply_to(request.message)
+    analysis = None
+    unavailable = False
+    if analyze or request.session:
+        try:
+            analysis = await run_in_threadpool(analyze_message, request.message)
+        except Exception:
+            # 분석기 실패와 단순 번호 입력을 구분하고 대화와 안전 안내는 유지한다.
+            unavailable = True
+    reply = await reply_to(request, analysis)
+    if request.session and reply.mode in ("openai", "fallback"):
+        reply.usage = budget.summary(request.session)
     if not analyze:
         return reply
-    analysis = await run_in_threadpool(analyze_message, request.message)
-    return AnalyzedChatResponse(**reply.model_dump(), analysis=analysis)
+    return AnalyzedChatResponse(**reply.model_dump(), analysis=analysis, analysis_unavailable=unavailable)
 
 
 @router.post("/analyze")

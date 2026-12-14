@@ -37,7 +37,10 @@ async function connect() {
   client = new WebSocket(tabs.find(t => t.type === "page").webSocketDebuggerUrl);
   client.onmessage = ({ data }) => {
     const { id, method, result, error, params } = JSON.parse(data);
-    if (method === "Runtime.exceptionThrown") errors.push(params.exceptionDetails.text);
+    if (method === "Runtime.exceptionThrown") {
+      const info = params.exceptionDetails;
+      errors.push(info.exception?.description ?? info.text);
+    }
     if (!calls.has(id)) return;
     const { resolve, reject } = calls.get(id);
     calls.delete(id);
@@ -65,10 +68,96 @@ async function run(expression) {
 
 async function wait(expression) {
   for (let i = 0; i < 1000; i++) {
+    assert.deepEqual(errors, []);
     if (await run(expression)) return;
     await delay(50);
   }
   throw Error("시간 초과 " + expression);
+}
+
+async function checkChatResponse() {
+  await click("#toggle-analysis");
+  await run(`window.originalChatFetch = window.fetch;
+    window.fetch = async (url, opts) => {
+      const response = await originalChatFetch(url, opts);
+      if (url === '/api/chat?analyze=true') {
+        const { reply, mode, analysis } = await response.clone().json();
+        window.received = {status:response.status, reply, mode, tokens:analysis.morphology.length, rag:analysis.rag_retrieval};
+      }
+      return response;
+    };`);
+  for (const [i, message] of ["감정이 복잡해서 뭐가 슬픈지 모르겠어요", "오늘은 기분이 좋아요"].entries()) {
+    if (i === 1) {
+      // 구버전 화면에 새 분석 모듈이 로드된 경우를 재현한다.
+      await run("window.oldSection = by('#analysis-rag').closest('section'); oldSection.remove()");
+    }
+    await type(message);
+    await click("#send");
+    await wait("!by('#message').readOnly");
+    const response = await run("received");
+    assert.equal(response.status, 200);
+    assert.equal(response.mode, "development");
+    assert.match(response.reply, /개발 모드/);
+    assert.equal(await run("Array.from(document.querySelectorAll('.assistant p')).at(-1).innerText"), response.reply);
+    assert.equal(await run("by('#analysis-source').innerText"), message);
+    assert.equal(await run("count('#analysis-tokens tr')"), response.tokens);
+    assert.ok(await run("by('#analysis-content').checkVisibility() && by('.assistant:last-of-type p').checkVisibility()"));
+    if (i === 0) {
+      const records = await run(`[...document.querySelectorAll('#analysis-rag details')].map(n => ({
+        title:n.querySelector('summary').textContent, url:n.querySelector('a').href, text:n.textContent
+      }))`);
+      assert.equal(records.length, response.rag.matches.length);
+      response.rag.matches.forEach((hit, j) => {
+        assert.equal(records[j].url, hit.url);
+        assert.equal(records[j].title, hit.title);
+        for (const value of [hit.id, hit.author, hit.source_title, hit.approach, hit.cosine.toFixed(4)]) {
+          assert.ok(records[j].text.includes(value));
+        }
+      });
+    }
+    console.log("PASS HTTP 200, 개발 답변과 열린 분석 패널 대조", i === 0 ? "기본" : "검색 영역 누락");
+  }
+  await run(`by('#analysis-semantic').closest('section').after(oldSection);
+    window.fetch = async () => Response.json({reply:""});`);
+  await type("응답 형식 오류");
+  await enter();
+  await wait("!by('#message').readOnly && by('#status').textContent.includes('전송하지')");
+  assert.equal(await run("by('#message').value"), "응답 형식 오류");
+  await run(`window.fetch = async (url, opts) => {
+    const response = await originalChatFetch(url, opts);
+    const data = await response.json();
+    data.analysis.rag_retrieval = {status:'matched', matches:[{url:'javascript:void(0)'}]};
+    return Response.json(data);
+  }`);
+  await click("#send");
+  await wait("!by('#message').readOnly");
+  assert.equal(await run("by('#rag-status').textContent"), "자료 표시 불가");
+  assert.equal(await run("count('#analysis-rag a')"), 0);
+  assert.equal(await run("by('#analysis-source').innerText"), "응답 형식 오류");
+  assert.equal(await run("count('.assistant')"), 4);
+  await run(`window.fetch = async () => Response.json({
+    mode:'development', reply:'답변은 유지합니다.', analysis:{text:'불완전한 분석'}
+  })`);
+  await type("불완전한 분석");
+  await enter();
+  await wait("!by('#message').readOnly");
+  assert.equal(await run("by('#messages').lastChild.querySelector('p').innerText"), "답변은 유지합니다.");
+  assert.match(await run("by('#analysis-empty h3').innerText"), /표시하지/);
+  await run("window.fetch = originalChatFetch");
+  await type("정상 분석 복구");
+  await enter();
+  await wait("by('#analysis-source').innerText === '정상 분석 복구' && !by('#analysis-content').hidden");
+  await run(`window.fetch = (url, opts) => url === "/api/chat/session" ? originalChatFetch(url, opts)
+    : new Promise(resolve => { window.finishOldChat = () => resolve(Response.json({reply:"늦은 응답"})) })`);
+  await type("전송 도중 초기화");
+  await enter();
+  await wait("by('#message').readOnly");
+  await click("#new-chat");
+  await run("finishOldChat(); window.fetch = originalChatFetch");
+  await delay(100);
+  assert.equal(await run("count('.message') + count('#analysis-history option')"), 0);
+  console.log("PASS 검색 출처 대조, 비정상 200 응답, 재전송, 새 대화 이후 늦은 채팅 응답 차단");
+  await click("#new-chat");
 }
 
 async function viewport(width, height) {
@@ -260,6 +349,86 @@ async function checkAnalysis() {
   console.log("PASS 언어 분석 패널, 감정 태그·점수와 API 대조, 선택 변경, 자유 응답, 분석 재사용, 번호·선택 구분, 긴 문장, 초기화");
 }
 
+async function checkConsent() {
+  // Intercept every chat call here. Never send a paid request from this test.
+  await run(`window.beforeConsentFetch = window.fetch;
+    window.mockChats = [];
+    window.fetch = async (url, opts) => {
+      if (url === "/api/chat/session") return Response.json({session:"a".repeat(48)});
+      if (url.startsWith("/api/chat")) {
+        const body = JSON.parse(opts.body);
+        window.mockChats.push(body);
+        const local = await window.beforeConsentFetch(url, {...opts, body:JSON.stringify({message:body.message})});
+        const data = await local.json();
+        if (!body.session || data.mode === 'safety') return Response.json(data);
+        if (body.message === '한도 확인') return Response.json({...data, mode:'fallback', reply:'한도에 도달했어요.'});
+        return Response.json({...data, mode:"openai", reply:"면접 이야기였군요. 더 들려주세요.",
+          usage:{requests:mockChats.length, tokens:200, estimated_usd:"0.000033"}});
+      }
+      return window.beforeConsentFetch(url, opts);
+    };`);
+  await click("#new-chat");
+  await wait("!by('#ai-choice').hidden");
+  assert.ok(!await run("by('#ai-consent').checked"));
+  await click("#ai-consent");
+  for (const text of ["면접이 걱정돼요", "그 이야기예요", "더 이야기해요", "준비하고 있어요", "마음이 복잡해요"]) {
+    await type(text);
+    await enter();
+    await wait("!by('#message').readOnly");
+  }
+  assert.equal(await run("mockChats[1].context[0].user"), "면접이 걱정돼요");
+  assert.equal(await run("mockChats[4].context.length"), 3);
+  assert.equal(await run("mockChats[4].context[0].user"), "그 이야기예요");
+  assert.match(await run("by('#ai-usage').textContent"), /5회.*200토큰.*0.000033달러/);
+  assert.match(await run("by('#messages .assistant:last-of-type').textContent"), /면접 이야기/);
+  await click("#toggle-analysis");
+  assert.equal(await run("by('#analysis-source').innerText"), "마음이 복잡해요");
+  await click("#close-analysis");
+  await click(".catalog-item[data-test-id=woodland_house]");
+  await click(".intro .primary");
+  await type("마음이 복잡해요");
+  await enter();
+  await wait("by('progress')?.value === 2");
+  assert.equal(await run("mockChats.length"), 5);
+  await click("#toggle-analysis");
+  assert.equal(await run("count('#analysis-rag a')"), 0);
+  assert.match(await run("by('#rag-status').textContent"), /검색 생략|미연결/);
+  await click("#close-analysis");
+  await click(".stop");
+  await viewport(320, 640);
+  await layout();
+  await click("#mobile-new");
+  await wait("!by('#ai-choice').hidden");
+  assert.ok(!await run("by('#ai-consent').checked"));
+  assert.equal(await run("by('#ai-usage').textContent"), "");
+  await click("#ai-consent");
+  await type("새로운 이야기");
+  await click("#send");
+  await wait("mockChats.length === 6 && !by('#message').readOnly");
+  assert.equal(await run("mockChats[5].context.length"), 0);
+  await type("한도 확인");
+  await enter();
+  await wait("!by('#message').readOnly");
+  assert.ok(await run("!by('#ai-consent').checked"));
+  assert.match(await run("by('#messages').lastChild.textContent"), /한도/);
+  await type("다시 개발 모드");
+  await enter();
+  await wait("!by('#message').readOnly");
+  assert.deepEqual(await run("mockChats[7]"), {message:"다시 개발 모드"});
+  await click("#ai-consent");
+  await type("자해할 것 같아요");
+  await enter();
+  await wait("!by('#message').readOnly");
+  assert.equal(await run("mockChats[8].context.length"), 0);
+  assert.ok(await run("!by('#ai-consent').checked"));
+  assert.match(await run("by('#messages').lastChild.textContent"), /안전/);
+  await layout();
+  await run("window.fetch = window.beforeConsentFetch");
+  await viewport(1440, 900);
+  await click("#new-chat");
+  console.log("PASS 모의 AI 문맥 3쌍, 분석·사용량, 테스트 답변 분리, 모바일, 한도·위기와 초기화");
+}
+
 async function checkSuggestions() {
   const tired = "요즘 스트레스로 지치고 피곤해서 쉬고 싶어요";
   const worried = "걱정이 많아서 마음이 너무 무거워요";
@@ -275,6 +444,9 @@ async function checkSuggestions() {
   if (!await run("by('#analysis-semantic').textContent.includes('임베딩 연결')")) {
     assert.ok(!process.argv.includes("--require-e5"), "E5 미연결");
     assert.equal(await run("count('.suggestion')"), 0);
+    assert.equal(await run("by('#rag-status').textContent"), "미연결");
+    assert.equal(await run("count('#analysis-rag a')"), 0);
+    console.log("PASS 임베딩 미연결 시 검색·추천 보류");
     await click("#new-chat");
     return;
   }
@@ -282,6 +454,13 @@ async function checkSuggestions() {
   assert.equal(await run("by('.suggestion h2').textContent"), "일상 속 휴식 습관");
   await click("#analysis-semantic summary");
   assert.equal(await run("count('.topic-score')"), 3);
+  await wait("count('#analysis-rag details') >= 2");
+  await click("#analysis-rag summary");
+  assert.ok(await run("by('#analysis-rag a').href.startsWith('https://')"));
+  assert.match(await run("by('#analysis-rag').textContent"), /코사인 유사도/);
+  await viewport(390, 844);
+  await layout();
+  await viewport(1440, 900);
   assert.match(await run("by('#analysis-semantic').textContent"), /감정·스트레스.*가중치/s);
   await layout();
   await click("#close-analysis");
@@ -321,6 +500,11 @@ async function checkSuggestions() {
   await say(tired);
   assert.equal(await run("count('.suggestion')"), 1);
   await click("#mobile-new");
+  await say("안녕하세요");
+  await click("#toggle-analysis");
+  assert.equal(await run("by('#rag-status').textContent"), "검색 생략");
+  assert.equal(await run("count('#analysis-rag a')"), 0);
+  await click("#close-analysis");
   await say("오늘 점심이 맛있어서 행복해요");
   assert.equal(await run("count('.suggestion')"), 0);
   await say(tired);
@@ -331,6 +515,7 @@ async function checkSuggestions() {
   await click("#mobile-new");
   await say("너무 힘들어 죽고 싶어. 심리테스트 추천해줘");
   assert.equal(await run("count('.suggestion')"), 0);
+  assert.match(await run("by('#messages').lastChild.textContent"), /안전/);
   await click("#mobile-new");
   await viewport(1440, 900);
   console.log("PASS E5, 상위 주제, 추천·거절·주제 변경, 재사용, 일시 정지, 완료·중복 제외, 초기화, 위기 보류");
@@ -338,12 +523,23 @@ async function checkSuggestions() {
 
 async function check() {
   await viewport(1440, 900);
+  await call("Page.addScriptToEvaluateOnNewDocument", {source: `
+    const networkFetch = window.fetch;
+    window.fetch = (url, opts) => {
+      if (url.startsWith('/api/chat') && opts?.body && JSON.parse(opts.body).session) {
+        throw Error('브라우저 테스트에서 외부 AI 요청 차단');
+      }
+      return networkFetch(url, opts);
+    };
+  `});
   await call("Page.navigate", { url: base });
   await wait("document.querySelectorAll('.catalog-item').length >= 5");
   await run("window.by = s => document.querySelector(s); window.count = s => document.querySelectorAll(s).length; void 0");
   await layout();
+  await checkChatResponse();
   await checkAnalysis();
   await checkSuggestions();
+  await checkConsent();
   assert.equal(await run("count('#category option')"), 8);
   await run("by('#category').value='감정'; by('#category').dispatchEvent(new Event('change'))");
   assert.equal(await run("count('.catalog-item[data-test-id=today_cards]')"), 1);

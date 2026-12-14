@@ -577,7 +577,14 @@ progress::-moz-progress-bar { background: var(--green); }
 #analysis-keywords span { padding: 4px 10px; font-size: 13px; }
 .analysis-note, .none { font-size: 12px; line-height: 1.65; color: var(--muted); }
 .analysis-note { margin-top: 9px; }
-.analysis-note.inactive { margin-top: 17px; }
+#analysis-rag { overflow-wrap: anywhere; font-size: 13px; line-height: 1.6; }
+#analysis-rag a { display: block; color: var(--green-dark); text-decoration: underline; }
+#analysis-rag small { display: block; color: var(--muted); }
+#ai-choice { font-size: 12px; line-height: 1.5; margin: 0 6px 8px; color: var(--secondary); }
+#ai-choice label { color: var(--green-dark); cursor: pointer; font-weight: 700; margin-right: 6px; }
+#ai-consent { accent-color: var(--green-dark); vertical-align: middle; }
+#ai-usage:not(:empty) { display: block; margin-top: 4px; color: var(--green-dark); }
+#ai-choice:not([hidden]) + #status { font-size: 13px; }
 .expression-group {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);

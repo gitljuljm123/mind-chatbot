@@ -1,5 +1,5 @@
 import { button, catalogItem, element, introCard, questionCard, resultCard } from "./cards.js";
-import { attachAnalysis, existingAnalysis, forgetAnalysis, resetAnalysis } from "./analysis.js";
+import { attachAnalysis, existingAnalysis, forgetAnalysis, resetAnalysis } from "./analysis.js?v=7";
 import { RecommendationSession } from "./recommendations.js";
 import { TestSession } from "./test-session.js";
 
@@ -47,6 +47,42 @@ let currentCard = null;
 let answerRows = [];
 let chatDraft = "";
 let pending = null;
+const consent = $("#ai-consent");
+const aiChoice = $("#ai-choice");
+const usage = $("#ai-usage");
+let aiSession = null;
+let sessionVersion = 0;
+const context = [];
+
+function clearContext() {
+  context.length = 0;
+  $(".mode").textContent = consent?.checked ? "OpenAI 대화" : "개발 모드";
+}
+
+async function resetAI() {
+  const version = ++sessionVersion;
+  if (!consent || !aiChoice) return;
+  consent.checked = false;
+  aiSession = null;
+  aiChoice.hidden = true;
+  if (usage) usage.textContent = "";
+  clearContext();
+  try {
+    const data = await requestJSON("/api/chat/session", { method: "POST" });
+    if (version !== sessionVersion) return;
+    aiSession = data.session;
+    aiChoice.hidden = !aiSession;
+  } catch {
+    // The optional AI endpoint must never disable local chat.
+  }
+}
+
+consent?.addEventListener("change", clearContext);
+
+function stopAI() {
+  if (consent) consent.checked = false;
+  clearContext();
+}
 
 async function requestJSON(path, options) {
   const response = await fetch(path, options);
@@ -61,6 +97,7 @@ async function requestJSON(path, options) {
 
 function updateComposer(status = "") {
   const active = session?.phase === "active";
+  if (consent) consent.disabled = Boolean(pending) || active;
   input.disabled = !config || session?.phase === "intro";
   input.readOnly = Boolean(pending);
   if (currentCard) {
@@ -218,6 +255,7 @@ function endTest(restart) {
 
 function resetChat() {
   resetAnalysis();
+  resetAI();
   showMenu(false);
   pending?.abort();
   pending = null;
@@ -240,6 +278,10 @@ async function post(path, body, success, failure) {
   const controller = new AbortController();
   pending = controller;
   updateComposer("답변을 기다리고 있어요…");
+  const hint = setTimeout(() => {
+    if (pending === controller) updateComposer("처음에는 모델과 자료를 준비하느라 시간이 걸려요. 잠시만 기다려 주세요.");
+  }, 4000);
+  const deadline = setTimeout(() => controller.abort(), 90000);
   let data;
   try {
     data = await requestJSON(path, {
@@ -248,17 +290,31 @@ async function post(path, body, success, failure) {
       body: JSON.stringify(body),
       signal: controller.signal,
     });
+    if (path.startsWith("/api/chat") && (typeof data?.reply !== "string" || !data.reply.trim())) {
+      throw new Error("Invalid chat response");
+    }
   } catch (reason) {
     if (pending !== controller) return;
     pending = null;
     failure?.();
-    updateComposer(reason.hint || "전송하지 못했어요. 입력을 확인한 뒤 다시 보내 주세요.");
+    const notice = controller.signal.aborted ? "응답 대기 시간이 지났어요." : "전송하지 못했어요.";
+    updateComposer(body.session ? "AI 응답을 확인하지 못해 유료 대화를 껐어요. 요청이 처리됐을 수 있어요."
+      : reason.hint || notice + " 입력을 확인한 뒤 다시 보내 주세요.");
     return;
+  } finally {
+    clearTimeout(hint);
+    clearTimeout(deadline);
   }
   if (pending !== controller) return;
   pending = null;
-  success(data);
-  updateComposer();
+  let status = "";
+  try {
+    status = success(data) || "";
+  } catch {
+    status = "응답의 일부를 표시하지 못했어요. 새로고침하면 현재 대화가 지워져요.";
+  } finally {
+    updateComposer(status);
+  }
 }
 
 function sendAnswer(value, typed) {
@@ -274,7 +330,7 @@ function sendAnswer(value, typed) {
     const prompt = addMessage("assistant", session.question.text);
     const row = addMessage("user", step.display);
     answerRows.push([prompt, row]);
-    attachAnalysis(row, saved ?? step.analysis, "테스트 진행 중이에요.", saved?.testOnly ?? true);
+    attachAnalysis(row, saved ?? step.analysis, "테스트 진행 중이에요.", true);
     session.accept(step);
     input.value = "";
     if (step.result) {
@@ -302,15 +358,35 @@ function sendMessage(text) {
   dismissSuggestion();
   const row = addMessage("user", text);
   input.value = "";
-  const saved = existingAnalysis(text);
-  post(saved ? "/api/chat" : "/api/chat?analyze=true", { message: text }, data => {
-    const analysis = saved ?? data.analysis;
-    const { test, hold } = recommendations.decide(analysis, catalog, completed, Boolean(session));
-    attachAnalysis(row, analysis, hold);
+  const ai = consent?.checked && aiSession;
+  const saved = ai ? null : existingAnalysis(text);
+  const body = ai ? { message: text, session: aiSession, context } : { message: text };
+  post(saved ? "/api/chat" : "/api/chat?analyze=true", body, data => {
+    // 추천이나 패널의 표시 오류가 이미 받은 답변과 다음 전송을 막지 않게 한다.
     addMessage("assistant", data.reply);
-    if (test) suggest(test, analysis.test_recommendation.reason);
     if (!mobile.matches) input.focus();
+    if (ai && data.mode === "openai") {
+      context.push({ user: Array.from(text).slice(0, 400).join(""),
+        assistant: Array.from(data.reply).slice(0, 400).join("") });
+      if (context.length > 3) context.shift();
+    } else if (ai) {
+      stopAI();
+    }
+    if (ai && usage && data.usage) {
+      const {requests, tokens, estimated_usd} = data.usage;
+      usage.textContent = `이번 세션 · ${requests}회 · ${tokens}토큰 · 예상 ${estimated_usd}달러 (예약분 포함)`;
+    }
+    const analysis = saved ?? data.analysis;
+    const { test, hold } = data.mode === "fallback" ? { hold: "AI 응답 오류로 추천을 쉬어 갈게요." }
+      : data.mode === "safety" ? { hold: "안전 안내를 우선해요." }
+      : recommendations.decide(analysis, catalog, completed, Boolean(session));
+    attachAnalysis(row, analysis, hold);
+    if (test) suggest(test, analysis.test_recommendation.reason);
+    if (data.analysis_unavailable || analysis === undefined || (analysis && typeof analysis.text !== "string")) {
+      return "이 문장의 언어 분석을 완료하지 못했어요.";
+    }
   }, () => {
+    if (ai) stopAI();
     row.remove();
     input.value = text;
   });
@@ -379,6 +455,7 @@ async function init() {
     $("#invitation").textContent = rest.join("\n");
     for (const button of document.querySelectorAll("#starters button")) button.disabled = false;
     updateComposer();
+    resetAI();
     await loadCatalog();
   } catch {
     $("#status").textContent = "설정을 불러오지 못했어요. 서버를 확인한 뒤 새로고침해 주세요.";

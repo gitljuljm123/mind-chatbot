@@ -2,11 +2,13 @@
 
 한국어 대화와 심리테스트를 통해 일상을 돌아보는 인공지능 언어학 기말 프로젝트입니다. 흰색과 녹색을 사용한 로컬 웹 앱으로, 일반 대화와 심리테스트를 비슷한 비중으로 구성했습니다. 재미와 자기 탐색을 위한 활동이며 의료 상담이나 진단을 제공하지 않습니다.
 
+**7차 개발**에서 로컬 심리학 자료 36건 검색과 선택형 OpenAI 대화를 연결했습니다. 기본은 키와 비용 없이 쓰는 개발 모드입니다. **언어 분석 → 심리학 자료 검색**에서 현재 문장과 관련된 자료와 실제 출처를 확인할 수 있습니다. [7차 인수인계](docs/phase7-handoff.md)와 [검증 결과](docs/phase7-validation.md)에 오류 재현과 유료 검증 절차를 정리했습니다.
+
 **6차 개발**에서 로컬 multilingual-e5-small로 대화 주제 8종과 맞춤 테스트 후보를 계산합니다. [6차 인수인계](docs/phase6-handoff.md)와 [평가 및 검증](docs/phase6-validation.md)에 재현 절차와 한계를 정리했습니다.
 
 **5차 개발**에서 프로젝트 자체 감정 어휘 사전 v1.0을 연결했습니다. 오른쪽 패널의 종합 감정 분석은 사전과 모델의 공통 후보, 부정·시간·주체 등 판단 근거를 보여 줍니다. [5차 인수인계](docs/phase5-handoff.md)와 [검증 결과](docs/phase5-validation.md)에 실제 출력과 한계를 정리했습니다.
 
-4차 개발에서 KOTE 댓글 4만 건으로 Kiwi 형태소 기반 TF-IDF + SVM 다중 감정 분류기를 학습했습니다. 오른쪽 **언어 분석** 패널에서 현재 문장의 감정 추정, 형태소와 품사, 핵심 단어, 부정·강도·대조·시간 표현을 확인할 수 있습니다. 일반 채팅은 개발 모드의 고정 두 문장을 유지합니다. 자료 검색과 외부 AI 호출은 실행하지 않습니다.
+4차 개발에서 KOTE 댓글 4만 건으로 Kiwi 형태소 기반 TF-IDF + SVM 다중 감정 분류기를 학습했습니다. 오른쪽 **언어 분석** 패널에서 현재 문장의 감정 추정, 형태소와 품사, 핵심 단어, 부정·강도·대조·시간 표현을 확인할 수 있습니다.
 
 [4차 인수인계 및 예문 10개](docs/phase4-handoff.md) · [학습, 전체 매핑과 성능](docs/emotion-model.md) · [모델 평가 JSON](reports/emotion_metrics.json) · [레이블별 지표 CSV](reports/emotion_classification_report.csv)
 
@@ -17,12 +19,13 @@
 프로젝트 루트의 PowerShell에서 실행하세요. 기존 Windows x64, Python 3.13.3 가상환경을 사용합니다.
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8004 --no-access-log
+$env:CHAT_MODE = 'development'
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8003 --no-access-log
 ```
 
-브라우저에서 [마음의 언어](http://127.0.0.1:8004/)를 여세요. 종료할 때는 터미널에서 Ctrl+C를 누르세요. 다른 포트를 쓰면 주소도 함께 바꿔 주세요.
+브라우저에서 [마음의 언어](http://127.0.0.1:8003/)를 여세요. 이미 실행 중이면 같은 포트로 다시 띄우지 마세요. 종료할 때는 실행한 터미널에서 Ctrl+C를 누르세요. 다른 포트를 쓰면 주소도 함께 바꿔 주세요. 기존 서버에 변경을 반영하려면 서버를 다시 시작하고 브라우저에서 Ctrl+F5를 누르세요. 새로고침하면 현재 대화가 지워집니다.
 
-6차 의존성과 E5가 이미 설치된 PC에서는 위 명령만 실행하세요. 처음 설치하거나 이전 버전에서 넘어왔다면 아래 명령을 먼저 실행하세요. E5에는 NumPy, CPU용 ONNX Runtime과 tokenizers를 사용합니다. API 키는 필요 없습니다.
+이 PC에는 7차 의존성과 E5가 설치돼 있습니다. 처음 설치하거나 이전 버전에서 넘어왔다면 아래 명령으로 의존성을 준비합니다. 마지막 E5 다운로드는 모델이 없고 의미 분석이 필요할 때만 실행하세요.
 
 ```powershell
 if (-not (Test-Path -LiteralPath .venv)) { py -3.13 -m venv .venv }
@@ -52,16 +55,18 @@ if (-not (Test-Path -LiteralPath .venv)) { py -3.13 -m venv .venv }
 5. **일시 정지**를 누르면 일반 대화로 전환됩니다. **이어 하기**를 누르면 작성 중인 답변도 돌아옵니다. **중단**하면 해당 진행을 끝내고 처음부터 다시 시작할 수 있습니다. 한 번에 하나의 테스트만 열 수 있습니다.
 6. 결과 카드의 답변 요약, 해석과 관련 테스트를 확인합니다. 카드 아래 후속 질문부터 일반 대화로 돌아갑니다. 관련 테스트는 JSON에 작성한 연결입니다. 같은 테스트를 다시 완료해도 목록의 완료 개수에는 한 번만 포함됩니다.
 
-대화, 답변 초안, 결과 및 완료 표시는 현재 페이지 메모리에만 남습니다. **새 대화** 또는 새로고침으로 지워집니다. 서버는 공개 콘텐츠와 규칙, 분석기와 모델을 재사용합니다. 회원가입, DB, 대화 파일, 브라우저 영구 저장소를 사용하지 않습니다.
+앱의 대화, 답변 초안, 결과 및 완료 표시는 현재 페이지 메모리에만 남습니다. **새 대화** 또는 새로고침으로 지워집니다. 서버는 공개 콘텐츠와 규칙, 분석기와 모델을 재사용합니다. AI 사용량은 서버 메모리에 임시 집계합니다. 회원가입, DB, 대화 파일, 브라우저 영구 저장소를 사용하지 않습니다. 외부 전송 범위는 아래 설정을 확인하세요.
 
 ## 언어 분석 사용법
 
-1. 일반 대화에 `요즘 취업 준비가 너무 힘들어요.`를 보냅니다. 최초 요청은 Kiwi와 로컬 모델을 준비하므로 이 PC에서 약 12~18초 걸렸습니다.
+1. 일반 대화에 `요즘 취업 준비가 너무 힘들어요.`를 보냅니다. 최초 요청은 Kiwi와 로컬 모델, 공개 자료를 준비합니다. 7차 측정에서 첫 채팅 분석에 11.6초가 걸렸으며 PC 부하에 따라 달라집니다.
 2. 오른쪽 위 **언어 분석**을 누릅니다. 처음에는 닫혀 있습니다. 넓은 화면에서는 패널을 열어 둔 채 채팅과 테스트를 진행할 수 있습니다. 1,024px 미만에서는 덮개형 패널이 열립니다. 닫기 버튼이나 Esc로 복귀합니다.
 3. **요즘**은 시간, **너무**는 강조 표현으로 표시됩니다. 표현을 펼치면 원문의 위치와 연결된 형태소가 보입니다. 화살표 뒤의 대상은 주변 용언으로 추정한 후보입니다. 긴 글에서 같은 표현과 대상은 횟수로 묶어 표시합니다.
 4. 아래 표에서 형태소와 원래 Kiwi 품사 코드, 한국어 이름, 기본형, 시작점과 길이를 확인합니다. `행복해요`의 원래 토큰은 `행복/NNG + 하/XSA + 어요/EF`로 보존하고 핵심 단어에는 `행복하다`로 묶습니다. 핵심 단어는 등장 순서대로 중복을 제거하며 TF-IDF 점수는 계산하지 않습니다.
 5. **숲속에서 발견한 집**의 문장 답변도 같은 방식으로 표시합니다. 버튼 선택, 선택형 테스트 답변, 번호만 적은 입력은 최근 문장을 덮어쓰지 않습니다. 이전 사용자 말풍선의 파형 버튼이나 패널의 메시지 목록에서 과거 결과를 조회할 수 있습니다.
-6. 현재 화면에 남은 동일 채팅 문장의 분석은 재사용하며 추천 여부는 매번 다시 확인합니다. 이전 문항으로 돌아가 삭제한 말풍선은 조회 목록에서도 제외됩니다. 새 대화와 새로고침으로 분석 기록도 초기화됩니다.
+6. 현재 화면에서 개발 채팅끼리, 테스트 자유 응답끼리 같은 문장의 분석을 재사용합니다. AI 대화는 매번 서버에서 분석합니다. 추천 여부는 매번 다시 확인합니다. 이전 문항으로 돌아가 삭제한 말풍선은 조회 목록에서도 제외됩니다. 새 대화와 새로고침으로 분석 기록도 초기화됩니다.
+
+`감정이 복잡해서 뭐가 슬픈지 모르겠어요`를 보내고 **심리학 자료 검색**을 펼치세요. 제목별로 접근법, 코사인 유사도, 자료 ID와 문헌 링크가 있습니다. [자료 출처](docs/PSYCHOLOGY_SOURCES.md) 15편을 바탕으로 정리한 36건과 창작 대화 예시를 사용합니다. E5가 관련 자료를 2~3건 찾으면 패널에 보여 줍니다. 개발 모드에서는 검색해도 미리 작성한 두 문장으로 답합니다.
 
 새 대화에서 `요즘 스트레스로 지치고 피곤해서 쉬고 싶어요`를 보내세요. **일상 속 휴식 습관** 카드에서 시작하거나 나중에 받기로 할 수 있습니다. **언어 분석 → 대화 주제와 추천 → 상위 주제와 점수 보기**에서 주제별 코사인 유사도와 추천 근거를 확인하세요. 점수는 확률이나 정확도를 의미하지 않습니다.
 
@@ -94,8 +99,16 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -D
 ```
 
 - `APP_NAME`은 서비스명, 탭, FastAPI 제목에 반영됩니다. `APP_GREETING`은 첫 인사와 첫 말풍선에 쓰입니다. 큰따옴표 안에서 `\n`으로 제목과 다음 줄을 나눕니다.
-- `OPENAI_API_KEY`는 비워 두세요. 실제 키를 프론트엔드, Git, 예시 파일에 넣지 마세요.
+- 개발 모드에서는 키가 필요 없습니다. 실제 키는 백엔드의 `OPENAI_API_KEY`에만 두세요. 프론트엔드, Git, 예시 파일에 넣지 마세요.
 - 색상은 `frontend/css/style.css`의 `:root`에 있습니다. 로고와 말풍선 아이콘은 `frontend/assets/icons/mark.svg`, 임시 캐릭터는 `frontend/assets/images/sprout.svg`입니다. 같은 경로의 파일을 교체하면 됩니다. 고양이 캐릭터는 추후 교체합니다. 분석 패널의 표시와 메시지 선택은 `frontend/js/analysis.js`에서 담당합니다.
+
+## 선택형 OpenAI 대화와 비용
+
+명시적으로 유료 검증을 허용한 경우에만 [1회 검증 절차](docs/phase7-handoff.md#유료-api-1회-검증)를 따르세요. 서버의 `CHAT_MODE=openai`, 모델·키·한도 설정과 현재 화면의 **OpenAI 유료 대화 사용** 선택이 모두 필요합니다. 체크하지 않은 일반 채팅, 목록과 심리테스트, 독립 분석은 외부로 보내지 않습니다. 대화 중 위기 표현을 감지하면 로컬 안전 안내를 먼저 제공합니다.
+
+동의하면 일반 대화의 현재 발화, 최근 성공한 AI 대화 최대 3쌍, 판정한 주제와 사전·KOTE의 공통 감정 후보, 검색된 참고 자료를 OpenAI로 전송할 수 있습니다. 개인정보를 입력하지 마세요. 패턴 가림에는 한계가 있습니다. `store=False`를 지정하며 제공자의 별도 보관 조건은 [데이터 처리 안내](https://developers.openai.com/api/docs/guides/your-data)를 확인하세요. 체크 해제, 오류, 안전 안내, 초기화 시 후속 대화용 맥락을 지웁니다.
+
+기본 모델은 `gpt-6-luna`입니다. 출력 최대 256토큰, 세션당 1시간·12회·30,000토큰, 단일 서버 프로세스당 40회·예상 0.10달러를 적용합니다. 한도를 넘길 요청은 시작하지 않습니다. AI 선택 영역에 세션의 요청 수, 토큰과 예상 비용을 표시합니다. 실제 결제 내역과 차이가 날 수 있습니다. 모델을 바꾸면 [공식 요금](https://developers.openai.com/api/docs/pricing)을 확인하고 `.env.example`에 설명한 단가를 맞추세요. 서버를 재시작하면 프로세스 집계도 초기화됩니다.
 
 ## HTTP API
 
@@ -106,6 +119,7 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -D
 | `GET /`, `GET /static/…` | 채팅 화면 및 정적 파일 |
 | `GET /api/health` | `{"status":"ok"}` |
 | `GET /api/config` | 공개 설정 `name`, `greeting`, `message_limit` |
+| `POST /api/chat/session` | 사용 가능한 경우 임시 `session` 발급, 그 외에는 `null`. 외부 호출 없음 |
 | `POST /api/chat` | `{"message":"안녕하세요"}`를 받아 `reply`, `mode` 반환 |
 | `POST /api/analyze` | `{"text":"오늘 정말 행복해요."}`를 받아 언어 분석 결과 반환 |
 | `POST /api/chat?analyze=true` | 기존 응답에 `analysis` 추가 |
@@ -113,7 +127,11 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -D
 | `GET /api/tests` | `categories`, 소개와 문항을 담은 `tests` 반환. 배점과 결과 매핑은 제외 |
 | `POST /api/tests/{test_id}/answer` | 이전 답변과 현재 답변 검증, 선택 인식, 마지막 문항에서 결과 계산 |
 
-독립 분석 API는 원문 그대로 1~2,000자 문자열을 받으며 공백만 있는 값, 잘못된 타입과 추가 필드는 422로 거부합니다. 응답은 `text`, `sentences`, `morphology`, `keywords`, `linguistic_expressions`, `emotion_classification`, `emotion_lexicon`, `emotion_context`, `emotion_fusion`, `topic_classification`, `test_recommendation`, `modules`로 구성됩니다. 미연결 모듈은 `null`입니다. 채팅과 테스트의 기존 응답 형식은 쿼리 옵션을 생략하면 유지됩니다. 채팅·자유 응답에서 단순 번호 전송 시 `analysis`는 `null`입니다. 선택형은 분석 필드를 추가하지 않습니다.
+독립 분석 API는 원문 그대로 1~2,000자 문자열을 받으며 공백만 있는 값, 잘못된 타입과 추가 필드는 422로 거부합니다. 응답은 `text`, `sentences`, `morphology`, `keywords`, `linguistic_expressions`, `emotion_classification`, `emotion_lexicon`, `emotion_context`, `emotion_fusion`, `topic_classification`, `test_recommendation`, `rag_retrieval`, `modules`로 구성됩니다. 미연결 모듈은 `null`입니다. 채팅·자유 응답에서 단순 번호 전송 시 `analysis`는 `null`입니다. 채팅 분석 자체가 실패하면 `analysis_unavailable: true`를 함께 반환합니다. 선택형은 분석 필드를 추가하지 않습니다.
+
+`rag_retrieval.status`는 `matched`(채택), `no_match`(기준 미달), `skipped`(생략), `unavailable`(미연결)입니다. 채택된 자료만 `matches`에 담고 나머지는 빈 목록과 `reason`을 반환합니다. 실제 검색을 수행했을 때만 `modules.rag_retrieval`이 `e5`입니다.
+
+세션 없는 일반 요청의 기본 응답은 `reply`, `mode` 두 필드입니다. 유료 선택 시 본문에 `session`과 선택적인 `context` 배열을 보냅니다. 각 항목의 `user`와 `assistant`는 각 1~400자이고 최대 3쌍입니다. 모드는 `development`, `openai`, `safety`, `fallback`입니다. 유효한 AI 세션의 성공·실패에는 `usage`로 누적 `requests`, `tokens`, `estimated_usd`(십진 문자열)를 제공합니다.
 
 연결 시 `modules.embeddings`는 모델 이름입니다. `topic_classification`에 주제별 점수와 상위 3개, 주제 또는 보류 사유가 담깁니다. `test_recommendation`은 현재 발화의 후보 한 건과 근거 또는 보류 사유입니다. 완료·거절·진행 상태는 브라우저에서 적용합니다. E5 미연결 시 주제는 `null`이고 추천에는 보류 사유가 담깁니다.
 
@@ -121,7 +139,7 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -D
 
 연결 시 `modules.emotion_classification`은 `kote-linear-svc-v1`이며 `emotion_classification`에 `model`, `method`, `labels`, `groups`, `scores`, `abstained`, `abstention_reason`, `no_emotion`이 있습니다. 미연결 시 두 값이 모두 `null`입니다. [필드 설명과 API 확인법](docs/phase4-handoff.md)을 참고하세요.
 
-일반 대화와 테스트 문장은 앞뒤 공백을 제외한 1~2,000자입니다. 일반 대화의 `mode`는 `development`입니다. 번호는 1부터 시작합니다. `numbers`와 `text` 중 하나만 보냅니다. 점수형 두 번째 문항의 요청 예시입니다.
+일반 대화와 테스트 문장은 앞뒤 공백을 제외한 1~2,000자입니다. 번호는 1부터 시작합니다. `numbers`와 `text` 중 하나만 보냅니다. 점수형 두 번째 문항의 요청 예시입니다.
 
 ```json
 {
@@ -139,8 +157,11 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -D
 ## 자동 검증
 
 ```powershell
+$env:CHAT_MODE = 'development'
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m pip check
+Get-ChildItem -LiteralPath frontend/js -Filter *.js | ForEach-Object { node --check $_.FullName }
+node --check tests/browser.mjs
 ```
 
 Python 테스트는 임시 로컬 서버로 API와 정적 경로를 검증하고 콘텐츠 오류, 선택 인식, 다섯 유형의 결과, 점수 경계와 사용자 간 분리를 확인합니다. 실제 Kiwi 분석, 원문 위치, 품사, 규칙별 표현 탐지와 중복 분석 방지, 모델 미연결, 검증 실패, 판단 보류, 레이블 매핑과 점수도 확인합니다. 원본이나 모델이 없는 환경에서는 해당 로컬 파일을 요구하는 테스트만 건너뜁니다.
@@ -148,7 +169,7 @@ Python 테스트는 임시 로컬 서버로 API와 정적 경로를 검증하고
 브라우저 검증은 선택 사항입니다. Windows에 Chrome과 Node.js 22가 있으면 서버가 실행되는 동안 별도 PowerShell에서 아래 명령을 실행합니다. 다른 포트를 사용한다면 숫자를 바꾸세요. Chrome 경로가 다르면 `CHROME_PATH` 환경변수로 실행 파일을 지정합니다.
 
 ```powershell
-node tests/browser.mjs 8004 --require-model --require-e5
+node tests/browser.mjs 8003 --require-model --require-e5
 ```
 
 미연결 환경도 검증하려면 해당 옵션 `--require-model` 또는 `--require-e5`를 생략하세요. 별도의 임시 프로필에서 데스크톱과 모바일 크기로 전송, 키 입력, 오류 복구, 테스트 시작·수정·중단·이어 하기, 중복 클릭, 결과, 초기화를 확인합니다. 앱 실행 자체에는 Node.js가 필요 없습니다.
@@ -173,7 +194,8 @@ node tests/browser.mjs 8004 --require-model --require-e5
 | `backend/nlp/embeddings.py` | E5 CPU 추론과 정적 의미 검색 |
 | `backend/nlp/topics.py`, `data/topics/` | 대표 발화와 주제 분류, 판정 및 추천 설정 |
 | `backend/services/recommendations.py`, `frontend/js/recommendations.js` | 발화별 후보 채점과 현재 페이지의 노출 제어 |
-| `backend/rag/retrieval.py` | 허가된 자료 검색과 출처 처리 인터페이스 |
-| `backend/services/chat.py`, `backend/chatbot/` | 현재 개발 응답과 향후 생성 모델 연결. 프롬프트는 `prompts/`에 별도 관리 |
+| `backend/rag/retrieval.py` | 공개 자료 검증, E5 검색, 문헌 연결, 프롬프트용 요약 |
+| `backend/services/chat.py`, `backend/services/safety.py` | 일반 대화 분기와 로컬 안전 안내 |
+| `backend/chatbot/` | 개발 답변, OpenAI Responses API, 사용 한도와 `prompts/`의 지시문 |
 
 개인화 기능을 도입할 때는 `calculate_result()`가 만든 기본 결과를 유지하고, `submit_answer()` 이후 서비스에서 현재 세션의 필요한 문맥과 함께 별도 설명을 생성할 수 있습니다. 지금은 일반 대화 이력을 테스트 API에 보내지 않습니다. 자유 응답의 결과 카드는 입력 문장을 모아 보여 주고 미리 작성한 후속 질문을 제공합니다. 언어 분석은 별도 패널에서 볼 수 있습니다. 순위형은 지원하지 않습니다.

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>마음의 언어</title>
   <link rel="icon" href="/static/assets/icons/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/css/style.css">
-  <script src="/static/js/chat.js" type="module"></script>
+  <link rel="stylesheet" href="/static/css/style.css?v=7">
+  <script src="/static/js/chat.js?v=7" type="module"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -109,6 +109,11 @@
         <span id="paused-title"></span>
         <button id="resume">이어 하기</button><button id="stop">중단</button>
       </div>
+      <div id="ai-choice" hidden>
+        <label><input id="ai-consent" type="checkbox" autocomplete="off"> OpenAI 유료 대화 사용</label>
+        <span>현재 발화와 최근 AI 대화 최대 3쌍, 주제·감정 후보와 관련 자료를 OpenAI에 보냅니다. 개인정보는 적지 마세요.</span>
+        <span id="ai-usage" role="status"></span>
+      </div>
       <p id="status" role="status"></p>
       <form id="chat-form" autocomplete="off">
         <textarea id="message" rows="1" placeholder="메시지를 입력하세요" aria-label="메시지" aria-describedby="send-help" autocomplete="off" required disabled></textarea>
@@ -122,7 +127,7 @@
           <rect x="5" y="10" width="14" height="11" rx="3"/>
           <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>
         </svg>
-        대화와 결과는 새 대화를 시작하거나 새로고침하면 사라져요.
+        이 화면의 기록은 새 대화나 새로고침으로 지워져요.
       </p>
     </div>
   </main>
@@ -152,6 +157,10 @@
         <section>
           <h3>대화 주제와 추천</h3>
           <div id="analysis-semantic"></div>
+        </section>
+        <section>
+          <h3>심리학 자료 검색 <span id="rag-status"></span></h3>
+          <div id="analysis-rag"></div>
         </section>
         <section>
           <h3>종합 감정 분석 <span id="fusion-status"></span></h3>
@@ -189,7 +198,6 @@
           </div>
           <p class="analysis-note">위치는 0부터 센 시작점과 글자 수예요. 활용된 말의 형태소는 위치가 겹칠 수 있어요.</p>
         </section>
-        <p class="analysis-note inactive">자료 검색은 아직 연결되지 않았어요.</p>
       </div>
     </div>
   </aside>

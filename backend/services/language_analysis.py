@@ -20,9 +20,9 @@ def analyze_text(text: str, *, during_test: bool = False) -> LanguageAnalysis:
     hits = detect(text, sentences, tokens)
     contexts = analyze_context(text, sentences, tokens, expressions, hits)
     fusion = fuse(emotion, hits, contexts)
-    topic, choice, model = analyze_semantics(text, fusion, during_test)
+    topic, choice, model, retrieval = analyze_semantics(text, fusion, during_test)
     return LanguageAnalysis(
-        topic_classification=topic, test_recommendation=choice,
+        rag_retrieval=retrieval, topic_classification=topic, test_recommendation=choice,
         text=text,
         sentences=sentences,
         morphology=tokens,
@@ -38,8 +38,8 @@ def analyze_text(text: str, *, during_test: bool = False) -> LanguageAnalysis:
             "emotion_fusion": "rules" if contexts is not None else None,
             "emotion_classification": emotion.model if emotion else None,
             "topic_classification": "cosine" if topic else None,
-            "embeddings": model, "test_recommendation": "weighted" if topic else None,
-            "rag_retrieval": None,
+            "embeddings": model, "test_recommendation": "weighted" if choice.score is not None else None,
+            "rag_retrieval": "e5" if retrieval.status in ("matched", "no_match") else None,
         },
     )
 

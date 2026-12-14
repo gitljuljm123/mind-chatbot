@@ -1,9 +1,14 @@
-"""분석, 검색, 응답 생성을 연결할 진입점. 요청 간 대화 상태를 보관하지 않는다."""
-
+"""Keep dialogue generation separate from analysis and test scoring."""
 from backend.chatbot.development import development_reply
-from backend.schemas.chat import ChatResponse
+from backend.chatbot.openai_chat import generate
+from backend.schemas.chat import ChatRequest, ChatResponse
+from backend.schemas.language import LanguageAnalysis
+from backend.services.safety import SAFETY_REPLY, is_crisis
 
 
-async def reply_to(message: str) -> ChatResponse:
-    # 현재는 키 유무에 관계없이 로컬 개발 응답만 사용한다.
-    return ChatResponse(reply=development_reply(message))
+async def reply_to(request: ChatRequest, analysis: LanguageAnalysis | None) -> ChatResponse:
+    if is_crisis(request.message):
+        return ChatResponse(mode="safety", reply=SAFETY_REPLY)
+    if request.session:
+        return await generate(request, analysis)
+    return ChatResponse(reply=development_reply(request.message))

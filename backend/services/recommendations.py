@@ -5,14 +5,11 @@ from threading import Lock
 
 from backend.nlp.embeddings import MODEL, SemanticIndex, get_encoder
 from backend.nlp.topics import TopicIndex, settings
-from backend.schemas.language import Recommendation
+from backend.rag.retrieval import retrieve
+from backend.schemas.language import Recommendation, Retrieval
+from backend.services.safety import is_crisis
 from backend.services.test_catalog import load_tests
 
-CRISIS = re.compile(
-    r"자살|자해|극단적(?:인)?선택|목숨을?(?:끊|버리|버려)|죽(?:고|어버|었으면|을|으려|겠|는법|자|기위해)"
-    r"|살(?:고|기)싶지(?:가)?않|살기(?:가)?싫|살아가기싫|삶을?끝|다끝내고싶|스스로목숨|세상을?떠나|뛰어내리|뛰어내릴|사라지고싶|죽이(?:고|려)|죽일거"
-    r"|suicid|killmyself|endmylife|wanttodie"
-)
 SMALL_TALK = re.compile(r"날씨|점심|아침밥|저녁밥|맛있|맛있었|밥먹|메뉴|몇시|기온|미세먼지")
 DECLINE = re.compile(r"(?:추천|테스트)(?:은|는|을|를|좀)?(?:하지마|하지말|그만|싫|괜찮|안할|안해|나중|필요없|원하지않|말아|받기싫)|^나중에할게")
 INTEREST = re.compile(r"궁금|싶|고민|어떻|할까|뭘|고르|골라|찾아|찾고|알고|돌아보|추천|테스트|힘들|지쳐|어려|스트레스")
@@ -60,7 +57,7 @@ def explanation(topic, matches):
 
 def recommend(text, fusion, topic, keywords, tests, scores):
     compact = re.sub(r"[\W_]+", "", text.lower())
-    if CRISIS.search(compact):
+    if is_crisis(text):
         return Recommendation(hold_reason="위기 가능성이 있는 표현으로 추천을 보류했어요.")
     if DECLINE.search(compact):
         return Recommendation(declined=True, hold_reason="추천을 원하지 않으셔서 쉬어 갈게요.")
@@ -99,22 +96,27 @@ def recommend(text, fusion, topic, keywords, tests, scores):
 
 def analyze_semantics(text, fusion, during_test=False):
     """No user input or query vector is retained after this call."""
+    if is_crisis(text):
+        return (None, Recommendation(hold_reason="위기 가능성이 있는 표현으로 추천을 보류했어요."),
+                None, Retrieval(status="skipped", reason="안전 안내를 우선해 검색을 생략했어요."))
+    unavailable = Retrieval(status="unavailable", reason="문장 임베딩 미연결로 검색을 쉬어 갈게요.")
     offline = Recommendation(hold_reason="문장 임베딩 모델이 연결되지 않았어요.")
     try:
         encoder = get_encoder()
         if encoder is None:
-            return None, offline, None
+            return None, offline, None, unavailable
         query = encoder.query(text)
     except Exception:
-        return None, offline, None
+        return None, offline, None, unavailable
+    retrieval = retrieve(text, encoder, query, during_test)
     try:
         with _lock:
             topics = _topics(encoder)
         result = topics.classify(query)
     except Exception:
-        return None, Recommendation(hold_reason="주제 자료를 사용할 수 없어요."), MODEL
+        return None, Recommendation(hold_reason="주제 자료를 사용할 수 없어요."), MODEL, retrieval
     if during_test:
-        return result, Recommendation(hold_reason="테스트 진행 중이에요."), MODEL
+        return result, Recommendation(hold_reason="테스트 진행 중이에요."), MODEL, retrieval
     try:
         with _lock:
             tests, index = _catalog(encoder)
@@ -122,4 +124,4 @@ def analyze_semantics(text, fusion, during_test=False):
                            tests, index.scores(query))
     except Exception:
         choice = Recommendation(hold_reason="추천 자료를 사용할 수 없어요.")
-    return result, choice, MODEL
+    return result, choice, MODEL, retrieval
