@@ -47,41 +47,41 @@ let currentCard = null;
 let answerRows = [];
 let chatDraft = "";
 let pending = null;
-const consent = $("#ai-consent");
-const aiChoice = $("#ai-choice");
+const aiNotice = $("#ai-notice");
 const usage = $("#ai-usage");
 let aiSession = null;
+let checkingSession = false;
 let sessionVersion = 0;
 const context = [];
 
-function clearContext() {
-  context.length = 0;
-  $(".mode").textContent = consent?.checked ? "OpenAI 대화" : "개발 모드";
-}
-
 async function resetAI() {
   const version = ++sessionVersion;
-  if (!consent || !aiChoice) return;
-  consent.checked = false;
+  checkingSession = true;
   aiSession = null;
-  aiChoice.hidden = true;
-  if (usage) usage.textContent = "";
-  clearContext();
+  context.length = 0;
+  usage.textContent = "";
+  $(".mode").textContent = "연결 확인 중";
+  aiNotice.textContent = "";
+  updateComposer();
+  let token;
   try {
-    const data = await requestJSON("/api/chat/session", { method: "POST" });
-    if (version !== sessionVersion) return;
-    aiSession = data.session;
-    aiChoice.hidden = !aiSession;
+    const data = await requestJSON("/api/chat/session", {
+      method: "POST", signal: AbortSignal.timeout(10000),
+    });
+    token = data.session;
   } catch {
-    // The optional AI endpoint must never disable local chat.
+    // 세션을 받지 못해도 심리테스트와 로컬 분석은 유지한다.
   }
-}
-
-consent?.addEventListener("change", clearContext);
-
-function stopAI() {
-  if (consent) consent.checked = false;
-  clearContext();
+  if (version !== sessionVersion) return;
+  checkingSession = false;
+  aiSession = token || null;
+  $(".mode").textContent = aiSession ? "OpenAI 대화" : "AI 미연결";
+  if (!aiSession) {
+    aiNotice.textContent = token === null
+      ? "API 키와 서버 설정을 확인해 주세요. 언어 분석과 테스트는 이용할 수 있어요."
+      : "AI 연결을 확인하지 못했어요. 새 대화를 누르면 다시 확인해요.";
+  }
+  updateComposer();
 }
 
 async function requestJSON(path, options) {
@@ -97,7 +97,10 @@ async function requestJSON(path, options) {
 
 function updateComposer(status = "") {
   const active = session?.phase === "active";
-  if (consent) consent.disabled = Boolean(pending) || active;
+  const connecting = checkingSession && !active;
+  for (const starter of document.querySelectorAll("#starters button:not(#pick-test)")) {
+    starter.disabled = !config || checkingSession;
+  }
   input.disabled = !config || session?.phase === "intro";
   input.readOnly = Boolean(pending);
   if (currentCard) {
@@ -113,7 +116,8 @@ function updateComposer(status = "") {
   input.style.height = input.scrollHeight + "px";
   const text = input.value.trim();
   const tooLong = Array.from(text).length > config?.message_limit;
-  $("#send").disabled = input.disabled || !text || tooLong || Boolean(pending);
+  $("#send").disabled = input.disabled || connecting || !text || tooLong || Boolean(pending);
+  $("#status").classList.toggle("sr-only", Boolean(pending));
   $("#status").textContent = tooLong ? config.message_limit + "자 이내로 입력해 주세요." : status;
   $("#continuation").hidden = session?.phase !== "paused";
   $("#resume").disabled = Boolean(pending);
@@ -277,6 +281,12 @@ function resetChat() {
 async function post(path, body, success, failure) {
   const controller = new AbortController();
   pending = controller;
+  const waiting = element("div", "message waiting");
+  waiting.setAttribute("aria-hidden", "true");
+  waiting.append(element("p", "", "•••"));
+  messages.append(waiting);
+  controller.signal.addEventListener("abort", () => waiting.remove(), { once: true });
+  scrollArea.scrollTop = scrollArea.scrollHeight;
   updateComposer("답변을 기다리고 있어요…");
   const hint = setTimeout(() => {
     if (pending === controller) updateComposer("처음에는 모델과 자료를 준비하느라 시간이 걸려요. 잠시만 기다려 주세요.");
@@ -298,10 +308,11 @@ async function post(path, body, success, failure) {
     pending = null;
     failure?.();
     const notice = controller.signal.aborted ? "응답 대기 시간이 지났어요." : "전송하지 못했어요.";
-    updateComposer(body.session ? "AI 응답을 확인하지 못해 유료 대화를 껐어요. 요청이 처리됐을 수 있어요."
+    updateComposer(body.session ? "AI 응답을 확인하지 못했어요. 이미 비용이 발생했을 수 있어요. 자동으로 다시 전송하지 않아요."
       : reason.hint || notice + " 입력을 확인한 뒤 다시 보내 주세요.");
     return;
   } finally {
+    waiting.remove();
     clearTimeout(hint);
     clearTimeout(deadline);
   }
@@ -354,11 +365,12 @@ function sendMessage(text) {
     sendAnswer({ text }, true);
     return;
   }
+  if (checkingSession) return;
   beginConversation();
   dismissSuggestion();
   const row = addMessage("user", text);
   input.value = "";
-  const ai = consent?.checked && aiSession;
+  const ai = aiSession;
   const saved = ai ? null : existingAnalysis(text);
   const body = ai ? { message: text, session: aiSession, context } : { message: text };
   post(saved ? "/api/chat" : "/api/chat?analyze=true", body, data => {
@@ -370,9 +382,9 @@ function sendMessage(text) {
         assistant: Array.from(data.reply).slice(0, 400).join("") });
       if (context.length > 3) context.shift();
     } else if (ai) {
-      stopAI();
+      context.length = 0;
     }
-    if (ai && usage && data.usage) {
+    if (ai && data.usage) {
       const {requests, tokens, estimated_usd} = data.usage;
       usage.textContent = `이번 세션 · ${requests}회 · ${tokens}토큰 · 예상 ${estimated_usd}달러 (예약분 포함)`;
     }
@@ -386,7 +398,7 @@ function sendMessage(text) {
       return "이 문장의 언어 분석을 완료하지 못했어요.";
     }
   }, () => {
-    if (ai) stopAI();
+    if (ai) context.length = 0;
     row.remove();
     input.value = text;
   });
@@ -402,9 +414,23 @@ form.addEventListener("submit", event => {
   event.preventDefault();
   sendMessage(input.value.trim());
 });
-for (const button of document.querySelectorAll("#starters button")) {
+for (const button of document.querySelectorAll("#starters button:not(#pick-test)")) {
   button.addEventListener("click", () => sendMessage(button.textContent.trim()));
 }
+$("#pick-test").addEventListener("click", () => {
+  if (mobile.matches) {
+    $("#all-tests").click();
+    return;
+  }
+  if (!catalog.length) {
+    $("#test-list button")?.focus();
+    updateComposer("왼쪽에서 테스트 목록을 확인해 주세요.");
+    return;
+  }
+  $("#quick-list").replaceChildren(...catalog.map(t => catalogItem(t, openTest, false, true)));
+  $("#quick-list button").focus({ preventScroll: true });
+  $("#quick").scrollIntoView({ block: "nearest" });
+});
 category.addEventListener("change", renderCatalog);
 $("#new-chat").addEventListener("click", resetChat);
 $("#mobile-new").addEventListener("click", resetChat);
@@ -450,11 +476,7 @@ async function init() {
     config = await requestJSON("/api/config");
     document.title = config.name;
     for (const name of document.querySelectorAll(".app-name")) name.textContent = config.name;
-    const [first, ...rest] = config.greeting.split("\n");
-    $("#greeting").textContent = first;
-    $("#invitation").textContent = rest.join("\n");
-    for (const button of document.querySelectorAll("#starters button")) button.disabled = false;
-    updateComposer();
+    $("#pick-test").disabled = false;
     resetAI();
     await loadCatalog();
   } catch {

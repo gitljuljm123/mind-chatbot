@@ -31,7 +31,8 @@ function picture(path, fallback = "image_choice") {
     frame.replaceChildren(icon(fallback), "이미지 준비 중");
   };
   if (!path) {
-    placeholder();
+    frame.classList.add("fallback", "type-art", fallback);
+    frame.append(icon(fallback));
   } else {
     const image = new Image();
     image.alt = "";

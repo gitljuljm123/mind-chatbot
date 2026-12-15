@@ -1,4 +1,4 @@
-"""Only this module may send ordinary chat to OpenAI, after explicit opt-in."""
+"""Only this module may send ordinary chat to OpenAI, with a server-issued session."""
 import asyncio
 import json
 import logging
@@ -44,7 +44,7 @@ def clean(text):
 
 
 def make_input(request, analysis: LanguageAnalysis | None):
-    # Redact before trimming. The browser only supplies previous opted-in turns.
+    # Redact before trimming. The browser only supplies previous successful AI turns.
     context = [{"사용자": clean(t.user)[:240], "응답": clean(t.assistant)[:240]}
                for t in request.context[-3:]]
     hints = {}
@@ -61,7 +61,7 @@ def make_input(request, analysis: LanguageAnalysis | None):
 
 
 def fallback(reason):
-    return ChatResponse(mode="fallback", reply=reason + " 자동으로 다시 전송하지 않아요. 개발 모드로 계속할 수 있어요.")
+    return ChatResponse(mode="fallback", reply=reason + " 자동으로 다시 전송하지 않아요.")
 
 
 async def _send(payload, system):

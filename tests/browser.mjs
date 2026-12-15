@@ -8,6 +8,11 @@ import { once } from "node:events";
 import assert from "node:assert/strict";
 
 const base = "http://127.0.0.1:" + Number(process.argv[2] || 8000);
+// 서버에서 유료 세션을 발급할 수 있으면 브라우저 자체를 시작하지 않는다.
+const probe = await fetch(base + "/api/chat/session", { method: "POST", redirect: "error" });
+if (!probe.ok || (await probe.json()).session !== null) {
+  throw Error("유료 호출 방지를 위해 중단합니다. README의 키 없는 별도 검증 서버를 사용하세요.");
+}
 const profile = mkdtempSync(join(tmpdir(), "mind-check-"));
 const chrome = spawn(process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", [
   "--headless", "--no-first-run", "--no-default-browser-check", "--disable-background-networking",
@@ -97,7 +102,7 @@ async function checkChatResponse() {
     const response = await run("received");
     assert.equal(response.status, 200);
     assert.equal(response.mode, "development");
-    assert.match(response.reply, /개발 모드/);
+    assert.match(response.reply, /AI 대화를 연결하지 못했어요/);
     assert.equal(await run("Array.from(document.querySelectorAll('.assistant p')).at(-1).innerText"), response.reply);
     assert.equal(await run("by('#analysis-source').innerText"), message);
     assert.equal(await run("count('#analysis-tokens tr')"), response.tokens);
@@ -115,7 +120,7 @@ async function checkChatResponse() {
         }
       });
     }
-    console.log("PASS HTTP 200, 개발 답변과 열린 분석 패널 대조", i === 0 ? "기본" : "검색 영역 누락");
+    console.log("PASS HTTP 200, 미연결 안내와 열린 분석 패널 대조", i === 0 ? "기본" : "검색 영역 누락");
   }
   await run(`by('#analysis-semantic').closest('section').after(oldSection);
     window.fetch = async () => Response.json({reply:""});`);
@@ -151,8 +156,10 @@ async function checkChatResponse() {
     : new Promise(resolve => { window.finishOldChat = () => resolve(Response.json({reply:"늦은 응답"})) })`);
   await type("전송 도중 초기화");
   await enter();
+  assert.ok(await run("by('.waiting p').innerText === '•••' && by('#send').disabled"));
   await wait("by('#message').readOnly");
   await click("#new-chat");
+  assert.equal(await run("count('.waiting')"), 0);
   await run("finishOldChat(); window.fetch = originalChatFetch");
   await delay(100);
   assert.equal(await run("count('.message') + count('#analysis-history option')"), 0);
@@ -349,28 +356,27 @@ async function checkAnalysis() {
   console.log("PASS 언어 분석 패널, 감정 태그·점수와 API 대조, 선택 변경, 자유 응답, 분석 재사용, 번호·선택 구분, 긴 문장, 초기화");
 }
 
-async function checkConsent() {
+async function checkAutomaticAI(samples) {
   // Intercept every chat call here. Never send a paid request from this test.
-  await run(`window.beforeConsentFetch = window.fetch;
+  await run(`window.beforeAIFetch = window.fetch;
     window.mockChats = [];
     window.fetch = async (url, opts) => {
       if (url === "/api/chat/session") return Response.json({session:"a".repeat(48)});
       if (url.startsWith("/api/chat")) {
         const body = JSON.parse(opts.body);
         window.mockChats.push(body);
-        const local = await window.beforeConsentFetch(url, {...opts, body:JSON.stringify({message:body.message})});
+        const local = await window.beforeAIFetch(url, {...opts, body:JSON.stringify({message:body.message})});
         const data = await local.json();
         if (!body.session || data.mode === 'safety') return Response.json(data);
         if (body.message === '한도 확인') return Response.json({...data, mode:'fallback', reply:'한도에 도달했어요.'});
         return Response.json({...data, mode:"openai", reply:"면접 이야기였군요. 더 들려주세요.",
           usage:{requests:mockChats.length, tokens:200, estimated_usd:"0.000033"}});
       }
-      return window.beforeConsentFetch(url, opts);
+      return window.beforeAIFetch(url, opts);
     };`);
   await click("#new-chat");
-  await wait("!by('#ai-choice').hidden");
-  assert.ok(!await run("by('#ai-consent').checked"));
-  await click("#ai-consent");
+  await wait("by('.mode').textContent === 'OpenAI 대화'");
+  assert.ok(await run("!by('#ai-consent') && !by('#ai-choice').checkVisibility()"));
   for (const text of ["면접이 걱정돼요", "그 이야기예요", "더 이야기해요", "준비하고 있어요", "마음이 복잡해요"]) {
     await type(text);
     await enter();
@@ -380,11 +386,12 @@ async function checkConsent() {
   assert.equal(await run("mockChats[4].context.length"), 3);
   assert.equal(await run("mockChats[4].context[0].user"), "그 이야기예요");
   assert.match(await run("by('#ai-usage').textContent"), /5회.*200토큰.*0.000033달러/);
+  assert.ok(await run("by('#ai-usage').checkVisibility() && !by('#ai-notice').textContent"));
   assert.match(await run("by('#messages .assistant:last-of-type').textContent"), /면접 이야기/);
   await click("#toggle-analysis");
   assert.equal(await run("by('#analysis-source').innerText"), "마음이 복잡해요");
   await click("#close-analysis");
-  await click(".catalog-item[data-test-id=woodland_house]");
+  await click(samples ? ".catalog-item[data-test-id=woodland_house]" : ".catalog-item[data-test-id=forest_house]");
   await click(".intro .primary");
   await type("마음이 복잡해요");
   await enter();
@@ -398,10 +405,9 @@ async function checkConsent() {
   await viewport(320, 640);
   await layout();
   await click("#mobile-new");
-  await wait("!by('#ai-choice').hidden");
-  assert.ok(!await run("by('#ai-consent').checked"));
+  await wait("by('.mode').textContent === 'OpenAI 대화'");
+  assert.ok(await run("!by('#ai-consent') && !by('#ai-choice').checkVisibility()"));
   assert.equal(await run("by('#ai-usage').textContent"), "");
-  await click("#ai-consent");
   await type("새로운 이야기");
   await click("#send");
   await wait("mockChats.length === 6 && !by('#message').readOnly");
@@ -409,24 +415,30 @@ async function checkConsent() {
   await type("한도 확인");
   await enter();
   await wait("!by('#message').readOnly");
-  assert.ok(await run("!by('#ai-consent').checked"));
+  assert.equal(await run("by('.mode').textContent"), "OpenAI 대화");
   assert.match(await run("by('#messages').lastChild.textContent"), /한도/);
-  await type("다시 개발 모드");
+  await type("새로운 질문");
   await enter();
   await wait("!by('#message').readOnly");
-  assert.deepEqual(await run("mockChats[7]"), {message:"다시 개발 모드"});
-  await click("#ai-consent");
+  assert.deepEqual(await run("mockChats[7]"), {message:"새로운 질문", session:"a".repeat(48), context:[]});
   await type("자해할 것 같아요");
   await enter();
   await wait("!by('#message').readOnly");
-  assert.equal(await run("mockChats[8].context.length"), 0);
-  assert.ok(await run("!by('#ai-consent').checked"));
+  assert.equal(await run("mockChats[8].context.length"), 1);
+  assert.equal(await run("by('.mode').textContent"), "OpenAI 대화");
   assert.match(await run("by('#messages').lastChild.textContent"), /안전/);
   await layout();
-  await run("window.fetch = window.beforeConsentFetch");
+  await type("다음 이야기");
+  await enter();
+  await wait("!by('#message').readOnly");
+  assert.deepEqual(await run("mockChats[9].context"), []);
+  assert.ok(await run("mockChats.every(body => body.session === 'a'.repeat(48))"));
+  await run("window.fetch = window.beforeAIFetch");
   await viewport(1440, 900);
   await click("#new-chat");
-  console.log("PASS 모의 AI 문맥 3쌍, 분석·사용량, 테스트 답변 분리, 모바일, 한도·위기와 초기화");
+  await wait("by('.mode').textContent === 'AI 미연결'");
+  assert.ok(await run("by('#ai-notice').checkVisibility() && by('#ai-notice').textContent.includes('API 키')"));
+  console.log("PASS 자동 연결, 모의 AI 문맥 3쌍, 분석·사용량, 테스트 답변 분리, 모바일, 한도·위기와 초기화");
 }
 
 async function checkSuggestions() {
@@ -521,25 +533,139 @@ async function checkSuggestions() {
   console.log("PASS E5, 상위 주제, 추천·거절·주제 변경, 재사용, 일시 정지, 완료·중복 제외, 초기화, 위기 보류");
 }
 
+async function checkFinalTests() {
+  const ids = ["extraversion_scale", "rainy_day_umbrella", "mind_emotion_cards",
+    "desert_companion", "love_expression", "self_esteem_scale", "forest_house"];
+  assert.deepEqual(await run("Array.from(document.querySelectorAll('.catalog-item'), b=>b.dataset.testId)"), ids);
+  async function start(id) {
+    if (await run("innerWidth <= 850")) await click("#open-menu");
+    await click(".catalog-item[data-test-id=" + id + "]");
+    await click(".intro .primary");
+  }
+  await type("걱정이 많아서 마음이 너무 무거워요");
+  await enter();
+  await wait("count('.inspect') === 1");
+  await click("#toggle-analysis");
+  await checkEmotion();
+  const online = await run("by('#analysis-semantic').textContent.includes('임베딩 연결')");
+  if (online) {
+    assert.equal(await run("by('.suggestion h2').textContent"), "지금 내 마음의 감정 카드");
+    await click("#close-analysis");
+    await click(".suggestion .primary");
+  } else {
+    assert.ok(!process.argv.includes("--require-e5"));
+    await click("#close-analysis");
+    await start(ids[2]);
+  }
+  for (const n of [1, 4, 8]) await click(".option:nth-child(" + n + ")");
+  assert.ok(await run("by('.option:nth-child(2)').disabled"));
+  await click(".confirm");
+  await wait("count('.result h2') === 3");
+  assert.ok(await run("count('.result .tags span') && count('.related') && by('#messages').lastChild.matches('.assistant')"));
+  await click(".related");
+  await click(".intro .actions button");
+  await click("#new-chat");
+  for (const id of [ids[0], ids[5]]) {
+    await start(id);
+    for (let q=1; q<=10; q++) {
+      await wait("by('progress')?.value === " + q);
+      if (q===2) {
+        await click(".back");
+        await click(".option");
+        await wait("by('progress')?.value === 2");
+        await click(".pause");
+        await click("#resume");
+      }
+      await click(".option");
+    }
+    await wait("count('.result') === 1");
+    assert.ok((await run("by('.result .eyebrow').textContent")).includes(id===ids[0] ? "합계 30점" : "합계 15점"));
+    await click("#new-chat");
+  }
+  for (const id of [ids[1], ids[4]]) {
+    await start(id);
+    await click(".option");
+    await wait("count('.result') === 1");
+    await click("#new-chat");
+  }
+  await start(ids[3]);
+  await wait("count('.option img')===5 && [...document.querySelectorAll('.option img')].every(i=>i.naturalWidth>0 && i.checkVisibility())");
+  assert.deepEqual(await run("Array.from(document.querySelectorAll('.option img'),i=>i.src.split('/').pop())"),
+    ["lion.png","horse.png","cow.png","sheep.png","monkey.png"]);
+  assert.deepEqual(await run("Array.from(document.querySelectorAll('.option strong'),i=>i.textContent)"),
+    ["사자","말","소","양","원숭이"]);
+  await layout();
+  await viewport(390,844);
+  await layout();
+  await click(".option:nth-child(5)");
+  await wait("by('.result img')?.naturalWidth > 0");
+  assert.match(await run("by('.result h2').innerText"), /원숭이/);
+  await click("#mobile-new");
+  await start(ids[6]);
+  for (const [i, text] of ["작은 집", "조용한 방", "창가에 앉아요"].entries()) {
+    await type(text);
+    await enter();
+    await wait(i===2 ? "count('.result')===1" : "by('progress')?.value===" + (i+2));
+  }
+  assert.equal(await run("count('.summary p')"), 3);
+  await viewport(320,640);
+  await layout();
+  await click("#mobile-new");
+  assert.equal(await run("count('.message')"), 0);
+  assert.deepEqual(errors, []);
+  console.log("PASS 최종 7종, 추천·감정·관련 결과, 양 척도 수정 및 합계, 동물 5개, 모바일 자유 응답");
+}
+
 async function check() {
   await viewport(1440, 900);
+  await call("Page.enable");
   await call("Page.addScriptToEvaluateOnNewDocument", {source: `
     const networkFetch = window.fetch;
     window.fetch = (url, opts) => {
+      if (url === '/api/chat/session') return Promise.resolve(Response.json({session:null}));
       if (url.startsWith('/api/chat') && opts?.body && JSON.parse(opts.body).session) {
         throw Error('브라우저 테스트에서 외부 AI 요청 차단');
       }
       return networkFetch(url, opts);
     };
+    window.offlineGuard = true;
   `});
   await call("Page.navigate", { url: base });
   await wait("document.querySelectorAll('.catalog-item').length >= 5");
+  assert.equal(await run("window.offlineGuard"), true);
+  await wait("document.querySelector('.mode').textContent === 'AI 미연결'");
   await run("window.by = s => document.querySelector(s); window.count = s => document.querySelectorAll(s).length; void 0");
   await layout();
+  await wait("by('.character').naturalWidth > 0");
+  assert.ok(await run("by('.character').src.endsWith('/sprout.svg') && by('.brand img').src.endsWith('/mark.svg')"));
+  assert.equal(await run("by('#greeting').textContent"), "오늘은 어떤 하루를 보내셨나요?");
+  assert.deepEqual(await run("[...document.querySelectorAll('#starters button')].map(b=>b.textContent.trim())"),
+    ["오늘 기분이 좋아요", "요즘 고민이 있어요", "심리테스트를 해 보고 싶어요"]);
+  await click("#pick-test");
+  const samples = process.argv.includes("--samples");
+  assert.equal(await run("count('.preview')"), samples ? 5 : 7);
+  await click(".preview");
+  assert.ok(await run("by('#welcome').hidden && by('.intro').checkVisibility()"));
+  await click("#new-chat");
+  for (const [width, height] of [[320,640], [390,844], [1024,768], [1440,900]]) {
+    await viewport(width, height);
+    const size = await run("by('.character').getBoundingClientRect().toJSON()");
+    assert.ok(size.width >= 170 && size.width <= 290);
+    assert.ok(Math.abs(size.height - size.width * 206 / 344) < 1);
+    assert.ok(await run("by('.mode').checkVisibility() && by('#welcome').checkVisibility() && by('#analysis-panel').hidden"));
+    await layout();
+    if (width === 390) {
+      await click("#pick-test");
+      assert.ok(await run("by('#sidebar').classList.contains('open') && !count('.message')"));
+      await click("#close-menu");
+    }
+  }
+  console.log("PASS 새싹 이미지와 비율, 테스트 바로가기, 모바일 목록과 초기화");
   await checkChatResponse();
+  await checkAutomaticAI(samples);
+  if (!samples) return checkFinalTests();
   await checkAnalysis();
   await checkSuggestions();
-  await checkConsent();
   assert.equal(await run("count('#category option')"), 8);
   await run("by('#category').value='감정'; by('#category').dispatchEvent(new Event('change'))");
   assert.equal(await run("count('.catalog-item[data-test-id=today_cards]')"), 1);
@@ -549,6 +675,9 @@ async function check() {
   await click("#new-chat");
   await click("#starters button");
   await wait("count('.assistant') === 2");
+  assert.ok(await run("!count('.waiting') && by('#welcome').hidden"));
+  const avatar = await run("(() => { const s=getComputedStyle(by('.assistant'),'::before');return [s.backgroundImage,parseInt(s.width),s.borderRadius] })()");
+  assert.ok(avatar[0].includes("mascot.png") && avatar[1] >= 40 && avatar[1] <= 48 && avatar[2] === "50%");
   await type("첫 줄");
   await enter(true);
   await run("by('#message').dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', isComposing:true}))");
@@ -560,6 +689,7 @@ async function check() {
   await click("#send");
   await wait("by('#status').textContent.includes('전송하지')");
   assert.equal(await run("by('#message').value"), "복원");
+  assert.equal(await run("count('.waiting')"), 0);
   await run("window.fetch = window.savedFetch");
   await click("#send");
   await wait("count('.assistant') === 4");
@@ -584,7 +714,7 @@ async function check() {
   await layout();
   await type("후속 대화");
   await enter();
-  await wait("by('#messages').lastChild.textContent.includes('개발 모드')");
+  await wait("by('#messages').lastChild.textContent.includes('AI 대화를 연결하지')");
   await click(".retry");
   await click(".intro .primary");
   await run("const first = by('.option'); first.click(); first.click()");

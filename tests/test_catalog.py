@@ -6,9 +6,12 @@ from tempfile import TemporaryDirectory
 from backend.services import test_catalog
 
 
+SAMPLES = Path(__file__).parent / "fixtures/sample_tests"
+
+
 class TestCatalog(unittest.TestCase):
     def test_example(self):
-        catalog = test_catalog.load_tests()
+        catalog = test_catalog.load_tests(SAMPLES)
         self.assertTrue(catalog)
         for item in catalog.values():
             for question in item.questions:
@@ -21,7 +24,7 @@ class TestCatalog(unittest.TestCase):
                 self.assertIn(band.result_id, item.results)
 
     def test_missing_result(self):
-        example = test_catalog.load_tests()["free_hour"].model_dump()
+        example = test_catalog.load_tests(SAMPLES)["free_hour"].model_dump()
         example["questions"][0]["choices"][0]["result_id"] = "missing"
         with TemporaryDirectory() as folder:
             path = Path(folder) / "broken.json"
@@ -30,7 +33,7 @@ class TestCatalog(unittest.TestCase):
                 test_catalog.load_tests(Path(folder))
 
     def test_duplicate_id(self):
-        example = next(iter(test_catalog.load_tests().values())).model_dump_json()
+        example = next(iter(test_catalog.load_tests(SAMPLES).values())).model_dump_json()
         with TemporaryDirectory() as folder:
             for name in ("first.json", "second.json"):
                 (Path(folder) / name).write_text(example, encoding="utf-8")
@@ -52,13 +55,13 @@ class TestCatalog(unittest.TestCase):
     def test_invalid_score_ranges(self):
         for index, bound, value in ((0, "min", -1), (1, "min", 3), (1, "min", 1),
                                     (1, "max", 1), (2, "max", 5), (2, "max", 7)):
-            data = test_catalog.load_tests()["rest_habits"].model_dump()
+            data = test_catalog.load_tests(SAMPLES)["rest_habits"].model_dump()
             data["ranges"][index][bound] = value
             with self.subTest(index=index, bound=bound, value=value):
                 self.assert_broken(data, "점수 구간")
 
     def test_schema_and_related_tests(self):
-        item = test_catalog.load_tests()["today_cards"]
+        item = test_catalog.load_tests(SAMPLES)["today_cards"]
         for field, value in (("schema_version", 1), ("type", "ranking"), ("category", "기타"),
                              ("unknown", 10), ("image", "https://example.com/a.jpg"),
                              ("image", "../a.jpg"), ("title", "  ")):
@@ -69,12 +72,12 @@ class TestCatalog(unittest.TestCase):
 
     def test_invalid_selection_limits(self):
         for low, high in ((0, 1), (2, 1), (1, 7)):
-            data = test_catalog.load_tests()["today_cards"].model_dump()
+            data = test_catalog.load_tests(SAMPLES)["today_cards"].model_dump()
             data["questions"][0].update(min_select=low, max_select=high)
             self.assert_broken(data, "형식 오류")
 
     def test_inconsistent_question_data(self):
-        catalog = test_catalog.load_tests()
+        catalog = test_catalog.load_tests(SAMPLES)
         for test_id, change in (("rest_habits", {"score": None}), ("rest_habits", {"score": True}),
                                 ("landscape", {"score": 3}), ("free_hour", {"result_id": None})):
             data = catalog[test_id].model_dump()
@@ -88,7 +91,7 @@ class TestCatalog(unittest.TestCase):
         self.assert_broken(data, "결과 ID")
 
     def test_documented_example_can_be_added_by_json_alone(self):
-        from backend.config import ROOT_DIR, TESTS_DIR
+        from backend.config import ROOT_DIR
         from backend.schemas.test_answer import Answer, Submission
         from backend.services.test_progress import submit_answer
 
@@ -96,7 +99,7 @@ class TestCatalog(unittest.TestCase):
         example = guide.split("```json\n", 1)[1].split("```", 1)[0]
         with TemporaryDirectory() as folder:
             directory = Path(folder)
-            for file in TESTS_DIR.glob("*.json"):
+            for file in SAMPLES.glob("*.json"):
                 (directory / file.name).write_bytes(file.read_bytes())
             (directory / "quiet_time.json").write_text(example, encoding="utf-8")
             item = test_catalog.load_tests(directory)["quiet_time"]

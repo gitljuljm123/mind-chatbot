@@ -81,10 +81,13 @@ class LocalE5Tests(unittest.TestCase):
             self.assertEqual(result.primary, row["label"])
 
     def test_reason_and_hold(self):
-        text = "요즘 스트레스로 지치고 피곤해서 쉬고 싶어요"
+        tests, index = rec._catalog(self.encoder)
+        self.assertEqual(len(tests), 7)
+        self.assertEqual(index.matrix.shape, (7, 384))
+        text = "걱정이 많아서 마음이 너무 무거워요"
         item = analyze_text(text).test_recommendation
-        self.assertEqual(item.title, "일상 속 휴식 습관")
-        self.assertIn("지침", item.reason)
+        self.assertEqual(item.title, "지금 내 마음의 감정 카드")
+        self.assertIn("불안", item.reason)
         self.assertAlmostEqual(sum(item.weights.values()), 1)
         self.assertIsNone(analyze_text(text, during_test=True).test_recommendation.test_id)
         self.assertTrue(analyze_text("추천은 하지 말아줘. " + text).test_recommendation.declined)

@@ -31,7 +31,7 @@ def _limit(name, default, maximum):
         return 0  # Invalid limits must not silently enable spending.
 
 
-CHAT_MODE = os.getenv("CHAT_MODE", "development").strip().lower()
+CHAT_MODE = os.getenv("CHAT_MODE", "openai").strip().lower()
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna").strip()
 OUTPUT_LIMIT = _limit("OPENAI_MAX_OUTPUT_TOKENS", 256, 1024)
 REQUEST_LIMIT = _limit("AI_SESSION_REQUESTS", 12, 100)

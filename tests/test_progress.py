@@ -1,3 +1,4 @@
+from pathlib import Path
 import itertools
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -10,7 +11,7 @@ from backend.services.test_progress import submit_answer
 class ProgressTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = load_catalog()
+        cls.catalog = load_catalog(Path(__file__).parent / "fixtures/sample_tests")
 
     def play(self, name, *values):
         item = self.catalog[name]

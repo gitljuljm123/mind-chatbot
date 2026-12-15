@@ -1,6 +1,7 @@
 """Kiwi를 실제 실행해 원문 위치, 표현, 핵심 단어와 선택 인식을 검증한다."""
 
 import unittest
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
@@ -124,7 +125,7 @@ class AnalysisTests(unittest.TestCase):
 class ChoiceMorphologyTests(unittest.TestCase):
     def setUp(self):
         self.questions = (
-            load_catalog()["free_hour"].questions[0],
+            load_catalog(Path(__file__).parent / "fixtures/sample_tests")["free_hour"].questions[0],
             Question(id="activity", text="고르세요.", choices=[
                 Choice(text=x) for x in ("산책하기", "친구 만나기", "집에서 쉬기")
             ]),

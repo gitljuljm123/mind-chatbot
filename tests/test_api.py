@@ -18,6 +18,7 @@ from backend.api import routes
 from backend.chatbot import openai_chat
 from backend.chatbot.budget import Budget
 from backend.main import app
+from backend.services.test_catalog import load_tests as load_catalog
 
 
 class ApiTests(unittest.TestCase):
@@ -170,7 +171,7 @@ class ApiTests(unittest.TestCase):
 
     def test_private_files(self):
         for path in ("/.env", "/.env.example", "/backend/main.py", "/static/../.env.example",
-                     "/static/../backend/main.py", "/data/tests/free_hour.json",
+                     "/static/../backend/main.py", "/data/tests/01_extraversion_scale.json",
                      "/models/emotion_svm.joblib", "/data/training/raw/kote/train.tsv",
                      "/data/training/processed/emotion_svm.local.json"):
             with self.subTest(path=path):
@@ -192,6 +193,8 @@ class ApiTests(unittest.TestCase):
                     self.assertLessEqual(option.keys(), {"text", "image", "description"})
 
     def test_answer_endpoint(self):
+        self.enterContext(patch("backend.api.psychology_tests._catalog",
+                                return_value=load_catalog(config.ROOT_DIR / "tests/fixtures/sample_tests")))
         path = "/api/tests/rest_habits/answer"
         previous = []
         for question_id, text in (("break", "1번"), ("space", "네"), ("finish", "이틀")):
@@ -206,6 +209,8 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(data["result"]["sections"][0]["title"], "내게 맞는 쉼을 찾아가는 중")
 
     def test_reject_extra_and_invalid_submissions(self):
+        self.enterContext(patch("backend.api.psychology_tests._catalog",
+                                return_value=load_catalog(config.ROOT_DIR / "tests/fixtures/sample_tests")))
         choice = {"question_id": "activity", "numbers": [1]}
         payloads = [
             {}, {"answer": choice, "score": 50}, {"answer": choice, "result_id": "rest"},
@@ -224,6 +229,8 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(status, 404)
 
     def test_previous_answers_are_revalidated(self):
+        self.enterContext(patch("backend.api.psychology_tests._catalog",
+                                return_value=load_catalog(config.ROOT_DIR / "tests/fixtures/sample_tests")))
         for previous in ({"question_id": "break", "numbers": [9]},
                          {"question_id": "break", "numbers": [1], "score": 88}):
             status, _ = self.request("/api/tests/rest_habits/answer", {
@@ -268,7 +275,7 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(len(emotion["scores"]), 44)
         for path, payload in [
             ("/api/chat?analyze=true", {"message": text}),
-            ("/api/tests/woodland_house/answer?analyze=true",
+            ("/api/tests/forest_house/answer?analyze=true",
              {"answer": {"question_id": "outside", "text": text}}),
         ]:
             status, body = self.request(path, payload)
@@ -285,9 +292,9 @@ class ApiTests(unittest.TestCase):
         data = json.loads(body)
         self.assertEqual(data["modules"]["embeddings"], "intfloat/multilingual-e5-small")
         self.assertEqual(data["topic_classification"]["primary"], "일상·여가")
-        self.assertEqual(data["test_recommendation"]["title"], "나에게 한 시간이 생긴다면")
+        self.assertEqual(data["test_recommendation"]["title"], "숲속에서 발견한 집")
         self.assertNotIn("vector", data)
-        status, body = self.request("/api/tests/woodland_house/answer?analyze=true",
+        status, body = self.request("/api/tests/forest_house/answer?analyze=true",
                                     {"answer": {"question_id": "outside", "text": text}})
         self.assertEqual(status, 200)
         self.assertIsNone(json.loads(body)["analysis"]["test_recommendation"]["test_id"])
@@ -311,15 +318,15 @@ class ApiTests(unittest.TestCase):
         from backend.nlp.morphology import analyzer
 
         with patch.object(analyzer, "analyze", wraps=analyzer.analyze) as run:
-            path = "/api/tests/woodland_house/answer?analyze=true"
+            path = "/api/tests/forest_house/answer?analyze=true"
             payload = {"previous": [{"question_id": "outside", "text": "작은 집이에요."}],
-                       "answer": {"question_id": "window", "text": "빛이 보여요."}}
+                       "answer": {"question_id": "inside", "text": "빛이 보여요."}}
             status, body = self.request(path, payload)
             self.assertEqual(status, 200)
             self.assertEqual(json.loads(body)["analysis"]["text"], "빛이 보여요.")
             for answer in ({"numbers": [1]}, {"text": "1번"}):
-                status, body = self.request("/api/tests/free_hour/answer?analyze=true", {
-                    "answer": {"question_id": "activity", **answer}
+                status, body = self.request("/api/tests/rainy_day_umbrella/answer?analyze=true", {
+                    "answer": {"question_id": "umbrella_choice", **answer}
                 })
                 self.assertEqual(status, 200)
                 self.assertNotIn("analysis", json.loads(body))

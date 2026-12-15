@@ -1,12 +1,38 @@
+import asyncio
+import logging
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.api.routes import router
+from backend.chatbot.openai_chat import enabled
 from backend.config import APP_NAME, FRONTEND_DIR
+from backend.services.language_analysis import analyze_text
 
-app = FastAPI(title=APP_NAME)
+
+def warm_up():
+    # 공개 예문으로 기존 분석기와 공개 자료 인덱스만 준비한다.
+    try:
+        analyze_text("오늘은 어떤 하루를 보내셨나요?")
+        if enabled():
+            from openai import AsyncOpenAI  # noqa: F401 - SDK 로딩만 수행
+    except Exception:
+        logging.getLogger(__name__).warning("사전 준비를 마치지 못해 요청 시 초기화합니다.")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    preparation = asyncio.create_task(asyncio.to_thread(warm_up))
+    try:
+        yield
+    finally:
+        await preparation
+
+
+app = FastAPI(title=APP_NAME, lifespan=lifespan)
 app.include_router(router, prefix="/api")
 
 

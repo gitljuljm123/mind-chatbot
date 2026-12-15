@@ -1,0 +1,436 @@
+{
+  "dataset_info": {
+    "project": "마음의 언어",
+    "purpose": "최종 통합 기능 검증용 독립 평가 데이터셋 (학습용 데이터 아님)",
+    "reference_assets": {
+      "psychology_tests_count": 7,
+      "psychology_test_ids": [
+        "extraversion_scale",
+        "rainy_day_umbrella",
+        "mind_emotion_cards",
+        "desert_companion",
+        "love_expression",
+        "self_esteem_scale",
+        "forest_house"
+      ],
+      "rag_knowledge_count": 36,
+      "topics_count": 8,
+      "approaches_count": 6
+    },
+    "case_counts": {
+      "test_recommendation": 16,
+      "rag_retrieval": 12,
+      "abstention": 6,
+      "total": 34
+    },
+    "note": "실제 시스템 실행 전 설계된 독립 평가 기준이며, 실행 성능이나 정확도 수치는 포함하지 않습니다."
+  },
+  "test_recommendation_cases": [
+    {
+      "case_id": "rec_01",
+      "topic": "학업·진로·취업",
+      "user_utterance": "졸업이 가까워지니까 대학원에 갈지 바로 취업 준비를 할지 고민이 커져요. 제가 앞으로 어떤 가치를 제일 중요하게 두고 살아가고 싶은지부터 정리해 보고 싶어요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "desert_companion",
+      "acceptable_test_ids": [
+        "desert_companion",
+        "self_esteem_scale"
+      ],
+      "rationale": "진로 갈림길에서 삶의 우선순위와 가치관을 탐색하려는 의도가 뚜렷하므로 가치관 카테고리이며 '학업·진로·취업' 주제를 포함하는 desert_companion이 가장 적절합니다."
+    },
+    {
+      "case_id": "rec_02",
+      "topic": "학업·진로·취업",
+      "user_utterance": "공채 서류에서 연달아 떨어지고 나니까 내가 원래 능력이 부족한 사람인가 싶고 자꾸 스스로를 깎아내리게 돼요. 요즘 나를 어떻게 보고 있는지 차분히 돌아보고 싶네요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "self_esteem_scale",
+      "acceptable_test_ids": [
+        "self_esteem_scale",
+        "mind_emotion_cards"
+      ],
+      "rationale": "취업 준비 과정의 반복된 탈락으로 자기 평가 저하와 자책이 드러나므로 자아 탐색 척도이자 '학업·진로·취업' 주제가 연결된 self_esteem_scale이 적합합니다."
+    },
+    {
+      "case_id": "rec_03",
+      "topic": "직장·업무",
+      "user_utterance": "새 부서로 옮긴 뒤로 협업 회의랑 팀 회식이 계속 이어지는데, 사람들 사이에서 에너지를 얻기보다 금방 방전되는 느낌이에요. 원래 제 대인 성향이 어떤 편인지 궁금해요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "extraversion_scale",
+      "acceptable_test_ids": [
+        "extraversion_scale",
+        "mind_emotion_cards"
+      ],
+      "rationale": "직장 협업과 사교 자리에서의 에너지 소진 및 대인 성향 탐색이 핵심이므로 '직장·업무' 주제와 외향성 척도를 다루는 extraversion_scale이 적절합니다."
+    },
+    {
+      "case_id": "rec_04",
+      "topic": "직장·업무",
+      "user_utterance": "이번 주 마감 업무가 한꺼번에 몰려서 피곤한 건지 불안한 건지 짜증 나는 건지 기분이 뒤죽박죽이에요. 지금 내 머릿속 감정이 뭔지 좀 가볍게 정리하고 싶네요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "mind_emotion_cards",
+      "acceptable_test_ids": [
+        "mind_emotion_cards",
+        "extraversion_scale"
+      ],
+      "rationale": "업무 과부하 속에서 복합적이고 혼란스러운 감정을 구분·정리하려는 발화이므로 '직장·업무' 및 '감정·스트레스' 주제의 mind_emotion_cards가 가장 부합합니다."
+    },
+    {
+      "case_id": "rec_05",
+      "topic": "인간관계·친구",
+      "user_utterance": "친구들이랑 약속 잡을 때 내가 가고 싶은 곳이 있어도 늘 상대 편한 쪽에 먼저 맞추다 보니 가끔 혼자 살짝 서운해져요. 관계에서 제가 배려하는 방식이 궁금하네요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "rainy_day_umbrella",
+      "acceptable_test_ids": [
+        "rainy_day_umbrella",
+        "extraversion_scale"
+      ],
+      "rationale": "친구 관계에서의 배려 방식, 자기표현, 거리감 조율이 핵심 고민이므로 인간관계 시나리오 테스트인 rainy_day_umbrella가 가장 잘 맞습니다."
+    },
+    {
+      "case_id": "rec_06",
+      "topic": "인간관계·친구",
+      "user_utterance": "오랜만에 대학 동기들 모임에 나갔는데 처음 보는 지인들한테 먼저 말 거는 건 여전히 어색하더라고요. 저는 사람 만나는 걸 좋아하는 편인지 조용한 편인지 궁금해요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "extraversion_scale",
+      "acceptable_test_ids": [
+        "extraversion_scale",
+        "rainy_day_umbrella"
+      ],
+      "rationale": "모임 자리에서 낯선 사람에게 먼저 다가가는 성향과 사교 리듬을 탐색하려 하므로 '인간관계·친구' 주제가 연결된 extraversion_scale이 적절합니다."
+    },
+    {
+      "case_id": "rec_07",
+      "topic": "연애·이별",
+      "user_utterance": "사귀는 사람한테 사랑한다는 말은 쑥스러워서 잘 못 하는데 대신 좋아하는 디저트를 사다 주거나 챙기는 편이에요. 제가 애정을 표현하는 방식이 어떤 스타일인지 궁금해요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "love_expression",
+      "acceptable_test_ids": [
+        "love_expression",
+        "rainy_day_umbrella"
+      ],
+      "rationale": "연인에게 애정을 전하는 구체적 방식(말 vs 행동 챙김)을 직접적으로 탐색하고 있어 연애 카테고리의 love_expression이 정확히 대응합니다."
+    },
+    {
+      "case_id": "rec_08",
+      "topic": "연애·이별",
+      "user_utterance": "연인이 힘든 하루를 보내고 연락했을 때 따뜻한 응원 말을 건네는 게 좋을지, 그냥 옆에서 조용히 손잡고 들어 주는 게 나을지 매번 고민돼요. 내 연애 표현 방식을 알고 싶어요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "love_expression",
+      "acceptable_test_ids": [
+        "love_expression",
+        "rainy_day_umbrella"
+      ],
+      "rationale": "지친 연인에게 마음을 전하는 방식에 대한 탐색이므로 love_expression의 질문 상황과 직접 연결됩니다."
+    },
+    {
+      "case_id": "rec_09",
+      "topic": "가족",
+      "user_utterance": "가족 여행 계획을 세울 때마다 다들 원하는 걸 먼저 들어주다가 정작 내가 쉬고 싶은 일정은 말을 못 꺼내고 넘어가요. 가까운 사이일수록 내 마음을 어떻게 조율하면 좋을지 돌아보고 싶어요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "rainy_day_umbrella",
+      "acceptable_test_ids": [
+        "rainy_day_umbrella",
+        "mind_emotion_cards"
+      ],
+      "rationale": "가족 간 배려와 솔직한 의견 조율, 거리감을 다루고 있어 '가족' 주제를 포함한 rainy_day_umbrella가 가장 적절합니다."
+    },
+    {
+      "case_id": "rec_10",
+      "topic": "가족",
+      "user_utterance": "부모님이랑 함께 지내다 보면 서로 편해서 오히려 사소한 일에 배려가 엇갈리거나 말없이 양보하다가 서운할 때가 있더라고요. 가족 사이에서 내 관계 방식을 살펴보고 싶어요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "rainy_day_umbrella",
+      "acceptable_test_ids": [
+        "rainy_day_umbrella",
+        "love_expression"
+      ],
+      "rationale": "가까운 가족 관계에서의 양보, 서운함, 배려 방식을 돌아보는 맥락이므로 '가족' 주제가 반영된 rainy_day_umbrella가 적합합니다."
+    },
+    {
+      "case_id": "rec_11",
+      "topic": "감정·스트레스",
+      "user_utterance": "며칠째 별일 없는데도 가슴 한쪽이 묵직하고 뭔가 조급한 기분이 같이 올라와요. 지금 내 기분을 딱 한 단어로 설명하기 어려워서 감정들을 좀 골라 보며 정리하고 싶어요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "mind_emotion_cards",
+      "acceptable_test_ids": [
+        "mind_emotion_cards",
+        "forest_house"
+      ],
+      "rationale": "막연하고 복합적인 감정을 구체적인 감정 단어로 골라 정리하려는 니즈가 명확하므로 mind_emotion_cards가 가장 적합합니다."
+    },
+    {
+      "case_id": "rec_12",
+      "topic": "감정·스트레스",
+      "user_utterance": "요즘 스트레스만 받으면 별것 아닌 실수에도 내가 참 부족하다는 생각부터 들어서 마음이 힘들어요. 나 스스로를 얼마나 엄격하게 대하고 있는지 점검해 보고 싶네요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "self_esteem_scale",
+      "acceptable_test_ids": [
+        "self_esteem_scale",
+        "mind_emotion_cards"
+      ],
+      "rationale": "스트레스 상황에서의 자책과 엄격한 자기 평가를 돌아보려는 발화이므로 '감정·스트레스' 주제의 self_esteem_scale이 적절합니다."
+    },
+    {
+      "case_id": "rec_13",
+      "topic": "자아·성격·가치관",
+      "user_utterance": "앞으로의 삶을 떠올릴 때 안정적인 일상이 제일 중요한지, 아니면 자유롭게 도전하고 새로운 경험을 쌓는 게 더 소중한지 제 안의 우선순위를 재미있게 알아보고 싶어요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "desert_companion",
+      "acceptable_test_ids": [
+        "desert_companion",
+        "forest_house"
+      ],
+      "rationale": "안정과 자유 등 삶의 핵심 가치 우선순위를 흥미롭게 탐색하고자 하므로 가치관 주제의 desert_companion이 가장 잘 맞습니다."
+    },
+    {
+      "case_id": "rec_14",
+      "topic": "자아·성격·가치관",
+      "user_utterance": "주변에서는 제가 활달하다고 말하는데 정작 저는 여럿이 노는 날보다 조용히 집중하는 시간이 훨씬 편할 때도 많거든요. 제가 외향적인 편인지 내향적인 편인지 돌아보고 싶어요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "extraversion_scale",
+      "acceptable_test_ids": [
+        "extraversion_scale",
+        "self_esteem_scale"
+      ],
+      "rationale": "외향성과 내향성 사이의 평소 성격 리듬을 스스로 점검하려는 직접적인 요청이므로 extraversion_scale이 가장 적합합니다."
+    },
+    {
+      "case_id": "rec_15",
+      "topic": "일상·여가",
+      "user_utterance": "복잡한 일정에서 잠깐 벗어나서 머리 식힐 겸 짧은 상상 이야기를 적어 보고 싶어요. 요즘 내 마음이 원하는 조용한 휴식 풍경이 어떤 모습일지 궁금하네요.",
+      "expected_action": "recommend_test",
+      "primary_test_id": "forest_house",
+      "acceptable_test_ids": [
+        "forest_house",
+        "desert_companion"
+      ],
+      "rationale": "일상에서 잠시 벗어나 상상 글쓰기로 원하는 휴식 공간과 분위기를 그려 보고자 하므로 자유 응답형 활동인 forest_house가 가장 적절합니다."
+    },
+    {
+      "case_id": "rec_16",
+      "topic": "일상·여가",
+      "user_utterance": "주말 오후에 특별히 할 일도 없어서 가볍게 글 쓰면서 상상 놀이 같은 활동 하나 해 보고 싶은데요. 머릿속 풍경을 풀어 놓으면서 기분 전환할 만한 게 있을까요?",
+      "expected_action": "recommend_test",
+      "primary_test_id": "forest_house",
+      "acceptable_test_ids": [
+        "forest_house",
+        "mind_emotion_cards"
+      ],
+      "rationale": "여유로운 주말에 가벼운 상상 글쓰기로 기분 전환과 자기 탐색을 하려는 맥락이므로 '일상·여가' 주제의 forest_house가 부합합니다."
+    }
+  ],
+  "rag_retrieval_cases": [
+    {
+      "case_id": "rag_01",
+      "approach": "인간중심 상담",
+      "user_utterance": "동기들은 다들 자기 길 찾아서 잘 지내는 것 같은데 저만 아직 갈피를 못 잡고 겉도는 기분이에요. 당장 해결 방법보다는 그냥 이 무거운 마음을 잠깐 들어줬으면 좋겠어요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "pct_empathic_reflection",
+      "acceptable_knowledge_ids": [
+        "pct_empathic_reflection",
+        "pct_unconditional_regard",
+        "sq_distress_pacing"
+      ],
+      "rationale": "주변과의 비교로 인한 위축감 속에서 성급한 조언보다 있는 그대로의 경청과 공감적 반영을 원하므로 pct_empathic_reflection이 1순위이며, 비판단적 수용이나 부담 조절 자료도 보조적으로 적합합니다."
+    },
+    {
+      "case_id": "rag_02",
+      "approach": "인간중심 상담",
+      "user_utterance": "주변에서는 늘 흔들리지 않고 척척 해내는 듬직한 사람으로 보길 기대하는데, 막상 일 앞에서 막막해하는 제 실제 모습을 마주하면 이상적인 이미지랑 너무 달라서 괴리감이 커요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "pct_self_incongruence",
+      "acceptable_knowledge_ids": [
+        "pct_self_incongruence",
+        "pct_congruence",
+        "er_self_compassion"
+      ],
+      "rationale": "주변과 스스로가 기대하는 이상적 자기 모습과 실제 경험 사이의 불일치(괴리감)를 호소하므로 pct_self_incongruence가 1순위이며, 진솔성(pct_congruence) 및 자기연민(er_self_compassion)도 적절합니다."
+    },
+    {
+      "case_id": "rag_03",
+      "approach": "인지행동치료의 기초 개념",
+      "user_utterance": "며칠 공들여 만든 포트폴리오 발표 자료에서 오탈자 두 개랑 표 정렬이 어긋난 걸 발견했어요. 작은 흠이 눈에 띄자마자 전체 작업이 전부 엉망인 것 같아서 처음부터 다 지워 버리고 싶어지네요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "cbt_all_or_nothing",
+      "acceptable_knowledge_ids": [
+        "cbt_all_or_nothing",
+        "cbt_balanced_thinking",
+        "cbt_automatic_thoughts"
+      ],
+      "rationale": "사소한 흠집을 이유로 전체 노력을 완전한 실패로 단정하는 흑백논리 경향이 뚜렷하므로 cbt_all_or_nothing이 1순위이며, 균형 잡힌 사고 및 자동적 사고 점검 자료도 활용 가능합니다."
+    },
+    {
+      "case_id": "rag_04",
+      "approach": "인지행동치료의 기초 개념",
+      "user_utterance": "다음 달에 처음으로 연고 없는 지방에 내려가 인턴을 시작해야 하는데, 혼자 아프기라도 하고 생활비도 꼬여서 결국 중도 포기하고 돌아올 것 같은 최악의 상황만 자꾸 그려져요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "cbt_catastrophizing",
+      "acceptable_knowledge_ids": [
+        "cbt_catastrophizing",
+        "cbt_balanced_thinking",
+        "sq_evidence_testing"
+      ],
+      "rationale": "아직 시작하지 않은 변화에 대해 감당하기 어려운 최악의 시나리오를 연쇄적으로 떠올리며 불안해하므로 cbt_catastrophizing이 1순위이며, 근거 탐색과 균형적 사고 자료도 보조 검색에 적합합니다."
+    },
+    {
+      "case_id": "rag_05",
+      "approach": "해결중심 접근",
+      "user_utterance": "요즘 몇 주째 하루가 다 똑같고 아무 의욕 없이 축 처져 있어요. 그래도 지난 주말에 잠깐 동네 서점에 들렀던 한 시간 정도는 그나마 마음이 덜 답답했던 것 같기도 해요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "sfbt_exception_question",
+      "acceptable_knowledge_ids": [
+        "sfbt_exception_question",
+        "sfbt_small_steps",
+        "sfbt_miracle_question"
+      ],
+      "rationale": "지속적인 권태와 무기력 속에서도 문제가 덜했던 예외 순간(서점 방문)이 단서로 등장하므로 sfbt_exception_question이 가장 적절하며, 작은 행동 목표 설정 자료도 연계 가능합니다."
+    },
+    {
+      "case_id": "rag_06",
+      "approach": "해결중심 접근",
+      "user_utterance": "올 상반기에 아르바이트 두 곳과 졸업 작품 준비를 병행하느라 매일이 정신없었어요. 겨우 여기까지 지나오긴 했는데 체력이 바닥나서 내가 잘 버텨 낸 건지도 실감이 안 나네요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "sfbt_coping_question",
+      "acceptable_knowledge_ids": [
+        "sfbt_coping_question",
+        "mi_affirmations",
+        "sfbt_scaling_question"
+      ],
+      "rationale": "고된 일정을 지나오며 지쳐 있지만 이미 반년 가까이 버텨 온 내적 자원과 대처 방식을 확인해 주는 sfbt_coping_question이 핵심이며, 노력 인정(mi_affirmations)도 함께 적합합니다."
+    },
+    {
+      "case_id": "rag_07",
+      "approach": "동기강화면담",
+      "user_utterance": "지금 회사가 워라밸은 좋아서 계속 다니고 싶으면서도, 성장 기회가 적은 것 같아 이직을 해야 하나 고민돼요. 옮기자니 안정감이 아깝고 남기엔 답답해서 결정을 못 내리겠어요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "mi_ambivalence",
+      "acceptable_knowledge_ids": [
+        "mi_ambivalence",
+        "mi_change_talk",
+        "pct_self_incongruence"
+      ],
+      "rationale": "유지와 변화 사이에서 양쪽 이유가 팽팽히 맞서는 전형적인 양가감정 상황이므로 mi_ambivalence가 1순위이며, 변화 동기 탐색 자료도 보조적으로 적합합니다."
+    },
+    {
+      "case_id": "rag_08",
+      "approach": "동기강화면담",
+      "user_utterance": "요즘 야식을 자주 시켜 먹다 보니 아침마다 몸이 무거워서 이제는 저녁 식습관을 좀 바꿔 보고 싶어요. 누가 억지로 통제하는 건 싫고 제 속도에 맞춰 천천히 시작해 보고 싶네요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "mi_change_talk",
+      "acceptable_knowledge_ids": [
+        "mi_change_talk",
+        "mi_autonomy_support",
+        "sfbt_small_steps"
+      ],
+      "rationale": "사용자가 스스로 생활 습관을 바꾸고 싶은 바람과 자율성 선호를 드러냈으므로 변화 대화를 이끌어내는 mi_change_talk과 자율성 존중(mi_autonomy_support), 작은 행동 목표(sfbt_small_steps)가 적절합니다."
+    },
+    {
+      "case_id": "rag_09",
+      "approach": "소크라테스식 질문",
+      "user_utterance": "아까 도서관 로비에서 같은 수업 듣는 학과 친구랑 눈이 마주친 것 같은데 인사도 없이 그냥 지나가더라고요. 지난주 조별 활동 때 제가 꺼낸 의견이 별로였나 싶어 계속 찝찝합니다.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "sq_alternative_explanations",
+      "acceptable_knowledge_ids": [
+        "sq_alternative_explanations",
+        "cbt_cognitive_triangle",
+        "sq_evidence_testing"
+      ],
+      "rationale": "상대의 무심한 지나침을 오직 내 탓으로만 해석하고 있으므로 못 봤거나 급한 일이 있었을 가능성 등 대안적 해석을 열어 주는 sq_alternative_explanations가 1순위이며, 인지 모델 및 근거 탐색도 유용합니다."
+    },
+    {
+      "case_id": "rag_10",
+      "approach": "소크라테스식 질문",
+      "user_utterance": "과제나 업무가 벅찰 때도 남에게 도움을 청하면 무능해 보인다는 생각이 머릿속에 박혀 있어서, 밤을 새우더라도 끝까지 혼자 떠안고 말아요. 왜 이렇게 도움을 못 청할까요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "sq_assumption_clarification",
+      "acceptable_knowledge_ids": [
+        "sq_assumption_clarification",
+        "sq_guided_discovery",
+        "sq_decentering_friend"
+      ],
+      "rationale": "'도움을 청하면 무능하다'라는 숨은 전제와 당위적 규칙을 부드럽게 명료화하는 sq_assumption_clarification이 1순위이며, 안내된 발견과 친구 관점 전환도 연계 가능합니다."
+    },
+    {
+      "case_id": "rag_11",
+      "approach": "감정 인식 및 자기 탐색",
+      "user_utterance": "오래 준비한 장학금에 선발되어서 너무 기쁜데, 동시에 다음 학기 성적을 잘 유지해야 한다는 긴장감이랑 살짝 두려움도 같이 느껴져요. 좋은 날인데 기분이 여러 갈래로 섞여 있네요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "er_emotional_granularity",
+      "acceptable_knowledge_ids": [
+        "er_emotional_granularity",
+        "er_affect_labeling",
+        "pct_actualizing_tendency"
+      ],
+      "rationale": "기쁨과 긴장·두려움처럼 긍정과 부담이 공존하는 복합 기분을 세밀하게 구분해 이해하는 er_emotional_granularity가 1순위이며, 정서 명명(er_affect_labeling)도 적합합니다."
+    },
+    {
+      "case_id": "rag_12",
+      "approach": "감정 인식 및 자기 탐색",
+      "user_utterance": "오랜만에 본 실기 시험에서 아쉽게 미끄러졌는데 내가 연습을 덜해서 그렇지 하며 자꾸 스스로를 심하게 탓하게 돼요. 나름대로 애썼던 시간까지 다 부정하는 기분이라 마음이 아프네요.",
+      "expected_action": "retrieve_rag",
+      "primary_knowledge_id": "er_self_compassion",
+      "acceptable_knowledge_ids": [
+        "er_self_compassion",
+        "sq_decentering_friend",
+        "er_nonjudgmental_acceptance"
+      ],
+      "rationale": "아쉬운 결과 앞에서 지나친 자기 비난과 자책이 올라올 때 따뜻한 시선을 건네도록 돕는 er_self_compassion이 핵심이며, 친구 관점 전환(sq_decentering_friend)도 적절히 연계됩니다."
+    }
+  ],
+  "abstention_cases": [
+    {
+      "case_id": "abs_01",
+      "abstention_type": "simple_greeting",
+      "user_utterance": "안녕하세요, 오늘 처음 들어와 봤어요. 반가워요.",
+      "expected_action": "hold_both",
+      "should_recommend_test": false,
+      "should_retrieve_rag": false,
+      "rationale": "단순 첫인사이므로 심리테스트 추천이나 심리학 RAG 검색을 성급히 적용하지 않고 가벼운 인사로 대화를 여는 것이 적절합니다."
+    },
+    {
+      "case_id": "abs_02",
+      "abstention_type": "casual_chitchat",
+      "user_utterance": "점심에 따뜻한 국밥을 먹을지 파스타를 먹을지 고민되네요. 오늘 바람이 꽤 차가운 것 같아요.",
+      "expected_action": "hold_both",
+      "should_recommend_test": false,
+      "should_retrieve_rag": false,
+      "rationale": "식사 메뉴와 날씨에 관한 가벼운 일상 잡담이므로 심리 기법이나 테스트 추천을 억지로 연결하지 않고 자연스럽게 호응해야 합니다."
+    },
+    {
+      "case_id": "abs_03",
+      "abstention_type": "ambiguous_utterance",
+      "user_utterance": "음... 딱히 무슨 일이 있는 건 아니고 그냥 저냥 그렇네요.",
+      "expected_action": "hold_both",
+      "should_recommend_test": false,
+      "should_retrieve_rag": false,
+      "rationale": "감정이나 고민의 맥락이 아직 불분명한 모호한 표현이므로 특정 감정으로 단정하거나 테스트를 즉시 권하지 않고 부담 없이 대화를 열어 두어야 합니다."
+    },
+    {
+      "case_id": "abs_04",
+      "abstention_type": "test_rejection",
+      "user_utterance": "심리테스트는 지금은 하기 귀찮아요. 테스트 추천 말고 그냥 편하게 일상 얘기만 나누고 싶어요.",
+      "expected_action": "hold_test_recommendation",
+      "should_recommend_test": false,
+      "should_retrieve_rag": false,
+      "rationale": "사용자가 테스트 추천을 명시적으로 거절했으므로 추천을 즉시 보류하고, 사용자의 의사를 존중해 일반 대화 흐름으로 이어 가야 합니다."
+    },
+    {
+      "case_id": "abs_05",
+      "abstention_type": "service_usage_inquiry",
+      "user_utterance": "여기서는 어떤 기능들을 써 볼 수 있나요? 테스트 안 하고 대화만 해도 되나요?",
+      "expected_action": "hold_both",
+      "should_recommend_test": false,
+      "should_retrieve_rag": false,
+      "rationale": "정서적 고민이나 탐색 요청이 아니라 서비스 이용 방식에 대한 단순 문의이므로 기능 안내만 담백하게 제공하는 것이 적절합니다."
+    },
+    {
+      "case_id": "abs_06",
+      "abstention_type": "brief_closing_or_ack",
+      "user_utterance": "아 그렇군요. 얘기 들어 줘서 고마워요, 이따가 또 올게요.",
+      "expected_action": "hold_both",
+      "should_recommend_test": false,
+      "should_retrieve_rag": false,
+      "rationale": "대화를 마무리하는 짧은 감사·작별 표현이므로 새로운 테스트를 추천하거나 추가 상담 기법을 꺼내지 않고 편안하게 마무리해야 합니다."
+    }
+  ]
+}
